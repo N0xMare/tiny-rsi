@@ -1,0 +1,19 @@
+{
+  "dpi": 240,
+  "figures": [
+    {
+      "name": "fig14_v3_p2_cross_gpu_and_coldstart",
+      "png_sha256": "78dede5cac23650b7b1898b4e04c5cbbd270bf15b2b4965fabd95c342707995f",
+      "svg_sha256": "031db80861e543ba951bd59a70eb01a7b2590d0f8effc3426603602ea3e04e90",
+      "text_overlaps": 0
+    },
+    {
+      "name": "fig15_v3_p2_triton_jepa_transfer",
+      "png_sha256": "99544d65abc28dbfa431f792c0779d020768e1373b188e9b256c0f2367c45839",
+      "svg_sha256": "138a3e0de1908b658882e2550e22f9818be3eede526a18a04f971069691b282b",
+      "text_overlaps": 0
+    }
+  ],
+  "matplotlib": "3.11.2",
+  "text_overlaps": 0
+}

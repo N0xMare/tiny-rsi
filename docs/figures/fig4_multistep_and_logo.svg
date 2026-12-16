@@ -1,0 +1,288 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1016" viewBox="0 0 1500 1016" role="img" aria-labelledby="t d" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">V2-B multi-step open-loop latent planning and V2-C multi-GPU LOGO transfer</title>
+<desc id="d">Per-horizon open-loop regret, offline ranking/validity vs v1, live Colab L4 search, and leave-one-GPU-architecture-out regret@H4 per fold.</desc>
+<rect x="0" y="0" width="1500" height="1016" fill="#ffffff"/>
+<text x="28" y="36" font-size="20" fill="#111827" font-weight="700">Multi-step open-loop latent planning (V2-B) &amp; leave-one-GPU-architecture-out transfer (V2-C)</text>
+<text x="28" y="58" font-size="12.5" fill="#4b5563">A: test-OOD top-1 latent-rollout regret vs planning horizon (solid = test OOD, dashed = val). B: offline test-OOD row Spearman / validity AUROC vs v1 (mean ± std over seeds).</text>
+<text x="28" y="75" font-size="12.5" fill="#4b5563">C: live search on Colab A100 (same 60 OOD kernels) — bars = geomean speedup, badge = wall % of BEAM=4. D: LOGO regret@H4 on the held-out architecture, per fold &amp; cohort.</text>
+<text x="28" y="138" font-size="15" fill="#111827" font-weight="800">A</text>
+<text x="48" y="138" font-size="14.5" fill="#111827" font-weight="650">Open-loop regret vs planning horizon</text>
+<line x1="90" y1="462" x2="480" y2="462" stroke="#e5e7eb" stroke-width="1"/>
+<text x="83" y="466" font-size="11" fill="#4b5563" text-anchor="end">0.00</text>
+<line x1="90" y1="389.5" x2="480" y2="389.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="83" y="393.5" font-size="11" fill="#4b5563" text-anchor="end">0.05</text>
+<line x1="90" y1="317" x2="480" y2="317" stroke="#e5e7eb" stroke-width="1"/>
+<text x="83" y="321" font-size="11" fill="#4b5563" text-anchor="end">0.10</text>
+<line x1="90" y1="244.5" x2="480" y2="244.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="83" y="248.5" font-size="11" fill="#4b5563" text-anchor="end">0.15</text>
+<line x1="90" y1="172" x2="480" y2="172" stroke="#e5e7eb" stroke-width="1"/>
+<text x="83" y="176" font-size="11" fill="#4b5563" text-anchor="end">0.20</text>
+<text x="42" y="317" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="500" transform="rotate(-90 42 317)">top-1 regret ↓</text>
+<line x1="131.05" y1="172" x2="131.05" y2="462" stroke="#e5e7eb" stroke-width="1"/>
+<text x="131.05" y="478" font-size="11" fill="#4b5563" text-anchor="middle">H1</text>
+<line x1="233.68" y1="172" x2="233.68" y2="462" stroke="#e5e7eb" stroke-width="1"/>
+<text x="233.68" y="478" font-size="11" fill="#4b5563" text-anchor="middle">H2</text>
+<line x1="336.32" y1="172" x2="336.32" y2="462" stroke="#e5e7eb" stroke-width="1"/>
+<text x="336.32" y="478" font-size="11" fill="#4b5563" text-anchor="middle">H3</text>
+<line x1="438.95" y1="172" x2="438.95" y2="462" stroke="#e5e7eb" stroke-width="1"/>
+<text x="438.95" y="478" font-size="11" fill="#4b5563" text-anchor="middle">H4</text>
+<text x="285" y="498" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="500">planning horizon (open-loop latent steps)</text>
+<path d="M131.05 409.36 L233.68 330.38 L336.32 258.06 L438.95 216.91" fill="none" stroke="#1d4ed8" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M131.05 438.9 L233.68 403.21 L336.32 385.89 L438.95 346.92" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<circle cx="131.05" cy="409.36" r="4.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="233.68" cy="330.38" r="4.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="336.32" cy="258.06" r="4.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="438.95" cy="216.91" r="4.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+<line x1="40" y1="514.75" x2="56" y2="514.75" stroke="#1d4ed8" stroke-width="2.4"/>
+<text x="61" y="518" font-size="10.5" fill="#111827">ms_scratch_uniform_s42 (OOD H1–4 0.1092)</text>
+<path d="M131.05 423.49 L233.68 344.4 L336.32 267.05 L438.95 223.63" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M131.05 445.46 L233.68 406.86 L336.32 378.74 L438.95 346.67" fill="none" stroke="#0f766e" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<circle cx="131.05" cy="423.49" r="4.2" fill="#0f766e" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="233.68" cy="344.4" r="4.2" fill="#0f766e" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="336.32" cy="267.05" r="4.2" fill="#0f766e" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="438.95" cy="223.63" r="4.2" fill="#0f766e" stroke="#ffffff" stroke-width="1.4"/>
+<line x1="40" y1="530.75" x2="56" y2="530.75" stroke="#0f766e" stroke-width="2.4"/>
+<text x="61" y="534" font-size="10.5" fill="#111827">ms_ssl_hw-upweight_s42 (OOD H1–4 0.1016)</text>
+<path d="M131.05 425.66 L233.68 331.93 L336.32 260.61 L438.95 216.13" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M131.05 442.85 L233.68 409.67 L336.32 394.35 L438.95 353.68" fill="none" stroke="#d97706" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<circle cx="131.05" cy="425.66" r="4.2" fill="#d97706" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="233.68" cy="331.93" r="4.2" fill="#d97706" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="336.32" cy="260.61" r="4.2" fill="#d97706" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="438.95" cy="216.13" r="4.2" fill="#d97706" stroke="#ffffff" stroke-width="1.4"/>
+<line x1="40" y1="546.75" x2="56" y2="546.75" stroke="#d97706" stroke-width="2.4"/>
+<text x="61" y="550" font-size="10.5" fill="#111827">ms_ssl_uniform_s42 (OOD H1–4 0.1058)</text>
+<path d="M131.05 416.31 L233.68 336.53 L336.32 263.46 L438.95 234.34" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M131.05 448.73 L233.68 394.46 L336.32 378.75 L438.95 344.71" fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<circle cx="131.05" cy="416.31" r="4.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="233.68" cy="336.53" r="4.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="336.32" cy="263.46" r="4.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="438.95" cy="234.34" r="4.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4"/>
+<line x1="40" y1="562.75" x2="56" y2="562.75" stroke="#7c3aed" stroke-width="2.4"/>
+<text x="61" y="566" font-size="10.5" fill="#111827">ms_ssl_uniform_s43 (OOD H1–4 0.1030)</text>
+<path d="M131.05 420.27 L233.68 342.58 L336.32 274.31 L438.95 235.35" fill="none" stroke="#0ea5e9" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M131.05 441.73 L233.68 407.56 L336.32 383.58 L438.95 344.88" fill="none" stroke="#0ea5e9" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<circle cx="131.05" cy="420.27" r="4.2" fill="#0ea5e9" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="233.68" cy="342.58" r="4.2" fill="#0ea5e9" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="336.32" cy="274.31" r="4.2" fill="#0ea5e9" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="438.95" cy="235.35" r="4.2" fill="#0ea5e9" stroke="#ffffff" stroke-width="1.4"/>
+<line x1="40" y1="578.75" x2="56" y2="578.75" stroke="#0ea5e9" stroke-width="2.4"/>
+<text x="61" y="582" font-size="10.5" fill="#111827">ms_ssl_uniform_s44 (OOD H1–4 0.0992)</text>
+<line x1="90" y1="462" x2="480" y2="462" stroke="#9ca3af" stroke-width="1.2"/>
+<line x1="90" y1="172" x2="90" y2="462" stroke="#9ca3af" stroke-width="1.2"/>
+<text x="540" y="138" font-size="15" fill="#111827" font-weight="800">B</text>
+<text x="560" y="138" font-size="14.5" fill="#111827" font-weight="650">Offline test-OOD ranking &amp; validity</text>
+<line x1="600" y1="462" x2="770" y2="462" stroke="#e5e7eb" stroke-width="1"/>
+<text x="593" y="466" font-size="11" fill="#4b5563" text-anchor="end">0.68</text>
+<line x1="600" y1="389.5" x2="770" y2="389.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="593" y="393.5" font-size="11" fill="#4b5563" text-anchor="end">0.70</text>
+<line x1="600" y1="317" x2="770" y2="317" stroke="#e5e7eb" stroke-width="1"/>
+<text x="593" y="321" font-size="11" fill="#4b5563" text-anchor="end">0.72</text>
+<line x1="600" y1="244.5" x2="770" y2="244.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="593" y="248.5" font-size="11" fill="#4b5563" text-anchor="end">0.74</text>
+<line x1="600" y1="172" x2="770" y2="172" stroke="#e5e7eb" stroke-width="1"/>
+<text x="593" y="176" font-size="11" fill="#4b5563" text-anchor="end">0.76</text>
+<text x="685" y="164" font-size="11.5" fill="#111827" text-anchor="middle" font-weight="650">row Spearman ρ ↑</text>
+<rect x="606.8" y="359.63" width="28.9" height="102.37" fill="#0ea5e9" rx="2"/>
+<text x="624.75" y="355.63" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 624.75 355.63)">0.7082</text>
+<rect x="649.3" y="320.31" width="28.9" height="141.69" fill="#1d4ed8" rx="2"/>
+<text x="667.25" y="316.31" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 667.25 316.31)">0.7191</text>
+<rect x="691.8" y="287.89" width="28.9" height="174.11" fill="#0f766e" rx="2"/>
+<line x1="706.25" y1="297.84" x2="706.25" y2="277.94" stroke="#111827" stroke-width="1.1"/>
+<text x="709.75" y="273.94" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 709.75 273.94)">0.7280</text>
+<rect x="734.3" y="374.08" width="28.9" height="87.92" fill="#d97706" rx="2"/>
+<text x="752.25" y="370.08" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 752.25 370.08)">0.7043</text>
+<line x1="600" y1="462" x2="770" y2="462" stroke="#9ca3af" stroke-width="1.2"/>
+<line x1="600" y1="172" x2="600" y2="462" stroke="#9ca3af" stroke-width="1.2"/>
+<line x1="840" y1="462" x2="1010" y2="462" stroke="#e5e7eb" stroke-width="1"/>
+<text x="833" y="466" font-size="11" fill="#4b5563" text-anchor="end">0.850</text>
+<line x1="840" y1="404" x2="1010" y2="404" stroke="#e5e7eb" stroke-width="1"/>
+<text x="833" y="408" font-size="11" fill="#4b5563" text-anchor="end">0.875</text>
+<line x1="840" y1="346" x2="1010" y2="346" stroke="#e5e7eb" stroke-width="1"/>
+<text x="833" y="350" font-size="11" fill="#4b5563" text-anchor="end">0.900</text>
+<line x1="840" y1="288" x2="1010" y2="288" stroke="#e5e7eb" stroke-width="1"/>
+<text x="833" y="292" font-size="11" fill="#4b5563" text-anchor="end">0.925</text>
+<line x1="840" y1="230" x2="1010" y2="230" stroke="#e5e7eb" stroke-width="1"/>
+<text x="833" y="234" font-size="11" fill="#4b5563" text-anchor="end">0.950</text>
+<line x1="840" y1="172" x2="1010" y2="172" stroke="#e5e7eb" stroke-width="1"/>
+<text x="833" y="176" font-size="11" fill="#4b5563" text-anchor="end">0.975</text>
+<text x="925" y="164" font-size="11.5" fill="#111827" text-anchor="middle" font-weight="650">validity AUROC ↑</text>
+<rect x="846.8" y="343.03" width="28.9" height="118.97" fill="#0ea5e9" rx="2"/>
+<text x="864.75" y="339.03" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 864.75 339.03)">0.9013</text>
+<rect x="889.3" y="337.03" width="28.9" height="124.97" fill="#1d4ed8" rx="2"/>
+<text x="907.25" y="333.03" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 907.25 333.03)">0.9039</text>
+<rect x="931.8" y="274.65" width="28.9" height="187.35" fill="#0f766e" rx="2"/>
+<line x1="946.25" y1="311.18" x2="946.25" y2="238.11" stroke="#111827" stroke-width="1.1"/>
+<text x="949.75" y="234.11" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 949.75 234.11)">0.9308</text>
+<rect x="974.3" y="300.42" width="28.9" height="161.58" fill="#d97706" rx="2"/>
+<text x="992.25" y="296.42" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 992.25 296.42)">0.9196</text>
+<line x1="840" y1="462" x2="1010" y2="462" stroke="#9ca3af" stroke-width="1.2"/>
+<line x1="840" y1="172" x2="840" y2="462" stroke="#9ca3af" stroke-width="1.2"/>
+<rect x="560" y="509.5" width="14" height="9.5" fill="#0ea5e9" rx="2"/>
+<text x="581" y="518" font-size="10.5" fill="#111827">v1 Graph-JEPA latent_rollout</text>
+<rect x="560" y="525.5" width="14" height="9.5" fill="#1d4ed8" rx="2"/>
+<text x="581" y="534" font-size="10.5" fill="#111827">v1 Graph-JEPA encoder_score</text>
+<rect x="560" y="541.5" width="14" height="9.5" fill="#0f766e" rx="2"/>
+<text x="581" y="550" font-size="10.5" fill="#111827">V2-MultiStep SSL latent_rollout (3 seeds)</text>
+<rect x="560" y="557.5" width="14" height="9.5" fill="#d97706" rx="2"/>
+<text x="581" y="566" font-size="10.5" fill="#111827">V2-MultiStep scratch latent_rollout (1 seed)</text>
+<text x="1050" y="138" font-size="15" fill="#111827" font-weight="800">C</text>
+<text x="1070" y="138" font-size="14.5" fill="#111827" font-weight="650">Live search · Colab A100 · n=60</text>
+<line x1="1110" y1="462" x2="1470" y2="462" stroke="#e5e7eb" stroke-width="1"/>
+<text x="1103" y="466" font-size="11" fill="#4b5563" text-anchor="end">0×</text>
+<line x1="1110" y1="389.5" x2="1470" y2="389.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="1103" y="393.5" font-size="11" fill="#4b5563" text-anchor="end">1×</text>
+<line x1="1110" y1="317" x2="1470" y2="317" stroke="#e5e7eb" stroke-width="1"/>
+<text x="1103" y="321" font-size="11" fill="#4b5563" text-anchor="end">2×</text>
+<line x1="1110" y1="244.5" x2="1470" y2="244.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="1103" y="248.5" font-size="11" fill="#4b5563" text-anchor="end">3×</text>
+<line x1="1110" y1="172" x2="1470" y2="172" stroke="#e5e7eb" stroke-width="1"/>
+<text x="1103" y="176" font-size="11" fill="#4b5563" text-anchor="end">4×</text>
+<line x1="1110" y1="389.5" x2="1470" y2="389.5" stroke="#6b7280" stroke-width="1.1" stroke-dasharray="4 3"/>
+<rect x="1124.4" y="273.94" width="43.2" height="188.06" fill="#db2777" rx="2"/>
+<text x="1149.5" y="269.94" font-size="10" fill="#111827" font-weight="650" transform="rotate(-90 1149.5 269.94)">2.594×</text>
+<rect x="1120.4" y="468" width="51.2" height="17" fill="#f3f4f6" rx="8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="1146" y="480" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="600">13.9%</text>
+<rect x="1196.4" y="277.39" width="43.2" height="184.61" fill="#7c3aed" rx="2"/>
+<text x="1221.5" y="273.39" font-size="10" fill="#111827" font-weight="650" transform="rotate(-90 1221.5 273.39)">2.546×</text>
+<rect x="1192.4" y="468" width="51.2" height="17" fill="#f3f4f6" rx="8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="1218" y="480" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="600">19.4%</text>
+<rect x="1268.4" y="261.58" width="43.2" height="200.42" fill="#1d4ed8" rx="2"/>
+<text x="1293.5" y="257.58" font-size="10" fill="#111827" font-weight="650" transform="rotate(-90 1293.5 257.58)">2.764×</text>
+<rect x="1264.4" y="468" width="51.2" height="17" fill="#f3f4f6" rx="8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="1290" y="480" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="600">19.8%</text>
+<rect x="1340.4" y="300.18" width="43.2" height="161.82" fill="#d97706" rx="2"/>
+<text x="1365.5" y="296.18" font-size="10" fill="#111827" font-weight="650" transform="rotate(-90 1365.5 296.18)">2.232×</text>
+<rect x="1336.4" y="468" width="51.2" height="17" fill="#f3f4f6" rx="8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="1362" y="480" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="600">29.7%</text>
+<rect x="1412.4" y="277.34" width="43.2" height="184.66" fill="#92400e" rx="2"/>
+<text x="1437.5" y="273.34" font-size="10" fill="#111827" font-weight="650" transform="rotate(-90 1437.5 273.34)">2.547×</text>
+<rect x="1408.4" y="468" width="51.2" height="17" fill="#f3f4f6" rx="8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="1434" y="480" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="600">47.7%</text>
+<line x1="1110" y1="462" x2="1470" y2="462" stroke="#9ca3af" stroke-width="1.2"/>
+<line x1="1110" y1="172" x2="1110" y2="462" stroke="#9ca3af" stroke-width="1.2"/>
+<rect x="1070" y="513.5" width="14" height="9.5" fill="#db2777" rx="2"/>
+<text x="1091" y="522" font-size="10.5" fill="#111827">V2-B latent_rollout K=4 (open loop)</text>
+<rect x="1070" y="529.5" width="14" height="9.5" fill="#7c3aed" rx="2"/>
+<text x="1091" y="538" font-size="10.5" fill="#111827">V2-B encoder_score K=4 (same ckpt)</text>
+<rect x="1070" y="545.5" width="14" height="9.5" fill="#1d4ed8" rx="2"/>
+<text x="1091" y="554" font-size="10.5" fill="#111827">v1 Graph-JEPA encoder K=4</text>
+<rect x="1070" y="561.5" width="14" height="9.5" fill="#d97706" rx="2"/>
+<text x="1091" y="570" font-size="10.5" fill="#111827">B2_AB2 K=4</text>
+<rect x="1070" y="577.5" width="14" height="9.5" fill="#92400e" rx="2"/>
+<text x="1091" y="586" font-size="10.5" fill="#111827">B2_AB2 K=8</text>
+<text x="28" y="628" font-size="15" fill="#111827" font-weight="800">D</text>
+<text x="48" y="628" font-size="14.5" fill="#111827" font-weight="650">LOGO: regret@H4 on the held-out GPU architecture (mean ± std over seeds) · 36/36 runs, 4 complete fold(s)</text>
+<line x1="90" y1="912" x2="1460" y2="912" stroke="#e5e7eb" stroke-width="1"/>
+<text x="83" y="916" font-size="11" fill="#4b5563" text-anchor="end">0.000</text>
+<line x1="90" y1="828.67" x2="1460" y2="828.67" stroke="#e5e7eb" stroke-width="1"/>
+<text x="83" y="832.67" font-size="11" fill="#4b5563" text-anchor="end">0.200</text>
+<line x1="90" y1="745.33" x2="1460" y2="745.33" stroke="#e5e7eb" stroke-width="1"/>
+<text x="83" y="749.33" font-size="11" fill="#4b5563" text-anchor="end">0.400</text>
+<line x1="90" y1="662" x2="1460" y2="662" stroke="#e5e7eb" stroke-width="1"/>
+<text x="83" y="666" font-size="11" fill="#4b5563" text-anchor="end">0.600</text>
+<text x="42" y="787" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="500" transform="rotate(-90 42 787)">regret@H4 ↓</text>
+<rect x="126.62" y="854.97" width="30" height="57.03" fill="#0f766e" rx="2"/>
+<line x1="141.62" y1="865.17" x2="141.62" y2="844.77" stroke="#111827" stroke-width="1.1"/>
+<text x="145.12" y="840.77" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 145.12 840.77)">0.1369 (s=3)</text>
+<rect x="160.62" y="854.76" width="30" height="57.24" fill="#1d4ed8" rx="2"/>
+<line x1="175.62" y1="861.07" x2="175.62" y2="848.45" stroke="#111827" stroke-width="1.1"/>
+<text x="179.12" y="844.45" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 179.12 844.45)">0.1374 (s=3)</text>
+<rect x="194.62" y="867.98" width="30" height="44.02" fill="#d97706" rx="2"/>
+<line x1="209.62" y1="869.43" x2="209.62" y2="866.54" stroke="#111827" stroke-width="1.1"/>
+<text x="213.12" y="862.54" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 213.12 862.54)">0.1056 (s=3)</text>
+<text x="175.62" y="928" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">sm_120 → sm_80</text>
+<text x="175.62" y="942" font-size="9.5" fill="#6b7280" text-anchor="middle">double OOD · k=262</text>
+<line x1="261.25" y1="912" x2="261.25" y2="956" stroke="#e5e7eb" stroke-width="1"/>
+<rect x="297.88" y="884.24" width="30" height="27.76" fill="#0f766e" rx="2"/>
+<line x1="312.88" y1="888.34" x2="312.88" y2="880.14" stroke="#111827" stroke-width="1.1"/>
+<text x="316.38" y="876.14" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 316.38 876.14)">0.0666 (s=3)</text>
+<rect x="331.88" y="882.62" width="30" height="29.38" fill="#1d4ed8" rx="2"/>
+<line x1="346.88" y1="884.53" x2="346.88" y2="880.71" stroke="#111827" stroke-width="1.1"/>
+<text x="350.38" y="876.71" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 350.38 876.71)">0.0705 (s=3)</text>
+<rect x="365.88" y="889.22" width="30" height="22.78" fill="#d97706" rx="2"/>
+<line x1="380.88" y1="890.85" x2="380.88" y2="887.6" stroke="#111827" stroke-width="1.1"/>
+<text x="384.38" y="883.6" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 384.38 883.6)">0.0547 (s=3)</text>
+<text x="346.88" y="928" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">sm_120 → sm_80</text>
+<text x="346.88" y="942" font-size="9.5" fill="#6b7280" text-anchor="middle">same kernels, new GPU · k=88</text>
+<line x1="432.5" y1="912" x2="432.5" y2="956" stroke="#e5e7eb" stroke-width="1"/>
+<rect x="469.12" y="884.38" width="30" height="27.62" fill="#0f766e" rx="2"/>
+<line x1="484.12" y1="887.17" x2="484.12" y2="881.6" stroke="#111827" stroke-width="1.1"/>
+<text x="487.62" y="877.6" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 487.62 877.6)">0.0663 (s=3)</text>
+<rect x="503.12" y="882.26" width="30" height="29.74" fill="#1d4ed8" rx="2"/>
+<line x1="518.12" y1="883.48" x2="518.12" y2="881.04" stroke="#111827" stroke-width="1.1"/>
+<text x="521.62" y="877.04" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 521.62 877.04)">0.0714 (s=3)</text>
+<rect x="537.12" y="887.79" width="30" height="24.21" fill="#d97706" rx="2"/>
+<line x1="552.12" y1="889.43" x2="552.12" y2="886.15" stroke="#111827" stroke-width="1.1"/>
+<text x="555.62" y="882.15" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 555.62 882.15)">0.0581 (s=3)</text>
+<text x="518.12" y="928" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">sm_120 → sm_89</text>
+<text x="518.12" y="942" font-size="9.5" fill="#6b7280" text-anchor="middle">double OOD · k=162</text>
+<line x1="603.75" y1="912" x2="603.75" y2="956" stroke="#e5e7eb" stroke-width="1"/>
+<rect x="640.38" y="896.42" width="30" height="15.58" fill="#0f766e" rx="2"/>
+<line x1="655.38" y1="896.95" x2="655.38" y2="895.89" stroke="#111827" stroke-width="1.1"/>
+<text x="658.88" y="891.89" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 658.88 891.89)">0.0374 (s=3)</text>
+<rect x="674.38" y="896.78" width="30" height="15.22" fill="#1d4ed8" rx="2"/>
+<line x1="689.38" y1="897.68" x2="689.38" y2="895.88" stroke="#111827" stroke-width="1.1"/>
+<text x="692.88" y="891.88" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 692.88 891.88)">0.0365 (s=3)</text>
+<rect x="708.38" y="890.46" width="30" height="21.54" fill="#d97706" rx="2"/>
+<line x1="723.38" y1="893.83" x2="723.38" y2="887.09" stroke="#111827" stroke-width="1.1"/>
+<text x="726.88" y="883.09" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 726.88 883.09)">0.0517 (s=3)</text>
+<text x="689.38" y="928" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">sm_120 → sm_89</text>
+<text x="689.38" y="942" font-size="9.5" fill="#6b7280" text-anchor="middle">same kernels, new GPU · k=88</text>
+<line x1="775" y1="912" x2="775" y2="956" stroke="#e5e7eb" stroke-width="1"/>
+<rect x="811.62" y="886.59" width="30" height="25.41" fill="#0f766e" rx="2"/>
+<line x1="826.62" y1="888.34" x2="826.62" y2="884.84" stroke="#111827" stroke-width="1.1"/>
+<text x="830.12" y="880.84" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 830.12 880.84)">0.0610 (s=3)</text>
+<rect x="845.62" y="883.17" width="30" height="28.83" fill="#1d4ed8" rx="2"/>
+<line x1="860.62" y1="884.95" x2="860.62" y2="881.4" stroke="#111827" stroke-width="1.1"/>
+<text x="864.12" y="877.4" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 864.12 877.4)">0.0692 (s=3)</text>
+<rect x="879.62" y="887.33" width="30" height="24.67" fill="#d97706" rx="2"/>
+<line x1="894.62" y1="890.2" x2="894.62" y2="884.46" stroke="#111827" stroke-width="1.1"/>
+<text x="898.12" y="880.46" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 898.12 880.46)">0.0592 (s=3)</text>
+<text x="860.62" y="928" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">sm_120+sm_80 → sm_89</text>
+<text x="860.62" y="942" font-size="9.5" fill="#6b7280" text-anchor="middle">double OOD · k=162</text>
+<line x1="946.25" y1="912" x2="946.25" y2="956" stroke="#e5e7eb" stroke-width="1"/>
+<rect x="982.88" y="895.17" width="30" height="16.83" fill="#0f766e" rx="2"/>
+<line x1="997.88" y1="896.39" x2="997.88" y2="893.95" stroke="#111827" stroke-width="1.1"/>
+<text x="1001.38" y="889.95" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 1001.38 889.95)">0.0404 (s=3)</text>
+<rect x="1016.88" y="892.77" width="30" height="19.23" fill="#1d4ed8" rx="2"/>
+<line x1="1031.88" y1="893.64" x2="1031.88" y2="891.9" stroke="#111827" stroke-width="1.1"/>
+<text x="1035.38" y="887.9" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 1035.38 887.9)">0.0462 (s=3)</text>
+<rect x="1050.88" y="891.56" width="30" height="20.44" fill="#d97706" rx="2"/>
+<line x1="1065.88" y1="895.74" x2="1065.88" y2="887.38" stroke="#111827" stroke-width="1.1"/>
+<text x="1069.38" y="883.38" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 1069.38 883.38)">0.0491 (s=3)</text>
+<text x="1031.88" y="928" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">sm_120+sm_80 → sm_89</text>
+<text x="1031.88" y="942" font-size="9.5" fill="#6b7280" text-anchor="middle">same kernels, new GPU · k=88</text>
+<line x1="1117.5" y1="912" x2="1117.5" y2="956" stroke="#e5e7eb" stroke-width="1"/>
+<rect x="1154.12" y="811.58" width="30" height="100.42" fill="#0f766e" rx="2"/>
+<line x1="1169.12" y1="827.18" x2="1169.12" y2="795.98" stroke="#111827" stroke-width="1.1"/>
+<text x="1172.62" y="791.98" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 1172.62 791.98)">0.2410 (s=3)</text>
+<rect x="1188.12" y="813.94" width="30" height="98.06" fill="#1d4ed8" rx="2"/>
+<line x1="1203.12" y1="836.95" x2="1203.12" y2="790.93" stroke="#111827" stroke-width="1.1"/>
+<text x="1206.62" y="786.93" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 1206.62 786.93)">0.2353 (s=3)</text>
+<rect x="1222.12" y="784.38" width="30" height="127.62" fill="#d97706" rx="2"/>
+<line x1="1237.12" y1="840.17" x2="1237.12" y2="728.59" stroke="#111827" stroke-width="1.1"/>
+<text x="1240.62" y="724.59" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 1240.62 724.59)">0.3063 (s=3)</text>
+<text x="1203.12" y="928" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">sm_120+sm_89 → sm_80</text>
+<text x="1203.12" y="942" font-size="9.5" fill="#6b7280" text-anchor="middle">double OOD · k=262</text>
+<line x1="1288.75" y1="912" x2="1288.75" y2="956" stroke="#e5e7eb" stroke-width="1"/>
+<rect x="1325.38" y="837.73" width="30" height="74.27" fill="#0f766e" rx="2"/>
+<line x1="1340.38" y1="854.2" x2="1340.38" y2="821.26" stroke="#111827" stroke-width="1.1"/>
+<text x="1343.88" y="817.26" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 1343.88 817.26)">0.1782 (s=3)</text>
+<rect x="1359.38" y="858.48" width="30" height="53.52" fill="#1d4ed8" rx="2"/>
+<line x1="1374.38" y1="875.86" x2="1374.38" y2="841.09" stroke="#111827" stroke-width="1.1"/>
+<text x="1377.88" y="837.09" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 1377.88 837.09)">0.1285 (s=3)</text>
+<rect x="1393.38" y="835.54" width="30" height="76.46" fill="#d97706" rx="2"/>
+<line x1="1408.38" y1="855.52" x2="1408.38" y2="815.57" stroke="#111827" stroke-width="1.1"/>
+<text x="1411.88" y="811.57" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 1411.88 811.57)">0.1835 (s=3)</text>
+<text x="1374.38" y="928" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">sm_120+sm_89 → sm_80</text>
+<text x="1374.38" y="942" font-size="9.5" fill="#6b7280" text-anchor="middle">same kernels, new GPU · k=88</text>
+<line x1="90" y1="912" x2="1460" y2="912" stroke="#9ca3af" stroke-width="1.2"/>
+<line x1="90" y1="662" x2="90" y2="912" stroke="#9ca3af" stroke-width="1.2"/>
+<rect x="90" y="967" width="14" height="10" fill="#0f766e" rx="2"/>
+<text x="111" y="976" font-size="11" fill="#111827">JEPA_SSL</text>
+<rect x="190.98" y="967" width="14" height="10" fill="#1d4ed8" rx="2"/>
+<text x="211.98" y="976" font-size="11" fill="#111827">JEPA_scratch</text>
+<rect x="313.3" y="967" width="14" height="10" fill="#d97706" rx="2"/>
+<text x="334.3" y="976" font-size="11" fill="#111827">B2_AB2</text>
+<text x="28" y="1004" font-size="10" fill="#6b7280">Source: runs/v2/multistep/**/summary.json (+ v2_multistep_summary.json), runs/phase2 offline rows, runs/v2/selective_{5060ti,l4,a100}/search_bench_*.json, runs/v2/logo/results/*/report.json; SHA-256 in figures_manifest.json</text>
+</svg>

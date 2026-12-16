@@ -1,0 +1,220 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1036" viewBox="0 0 1480 1036" role="img" aria-labelledby="t d" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">v2.1-H3/H4: real-model end-to-end speedups of the atomic tinygrad PRs and 2nd-order RSI closure</title>
+<desc id="d">Grouped log bars of whole-model @TinyJit step speedups per branch on RTX 5060 Ti and Tesla T4, and horizontal bars of the RSI closure ladder vs stock heuristic.</desc>
+<defs><pattern id="t4h0" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)"><rect width="6" height="6" fill="#ffffff"/><line x1="0" y1="0" x2="0" y2="6" stroke="#dc2626" stroke-width="3"/></pattern></defs>
+<rect x="0" y="0" width="1480" height="1036" fill="#ffffff"/>
+<text x="28" y="36" font-size="20" fill="#111827" font-weight="700">v2.1-H3/H4 — Atomic tinygrad PRs on real models, and 2nd-order RSI closure on top of the Round-3 heuristic</text>
+<text x="28" y="58" font-size="12.5" fill="#4b5563">A, B: median whole-model @TinyJit step time over timed repeats, 96 MiB L2 scrub, BEAM=0, vs unmodified tinygrad master. Outline bar = excluded row (allclose or clock-drift fail).</text>
+<text x="28" y="75" font-size="12.5" fill="#4b5563">C: geomean over the same 60 held-out OOD kernels on RTX 5060 Ti; every number is a measured run, compounded bars are measured directly against the stock heuristic.</text>
+<text x="32" y="138" font-size="15" fill="#111827" font-weight="800">A</text>
+<text x="52" y="138" font-size="14.5" fill="#111827" font-weight="650">RTX 5060 Ti (sm_120, DEV=CUDA): 3 atomic PRs + combined v21-r3-cap-guarded, bf16 and fp32</text>
+<line x1="100" y1="403.49" x2="1380" y2="403.49" stroke="#e5e7eb" stroke-width="1"/>
+<text x="93" y="407.49" font-size="11" fill="#4b5563" text-anchor="end">0.9×</text>
+<line x1="100" y1="382.01" x2="1380" y2="382.01" stroke="#e5e7eb" stroke-width="1"/>
+<text x="93" y="386.01" font-size="11" fill="#4b5563" text-anchor="end">1×</text>
+<line x1="100" y1="362.58" x2="1380" y2="362.58" stroke="#e5e7eb" stroke-width="1"/>
+<text x="93" y="366.58" font-size="11" fill="#4b5563" text-anchor="end">1.1×</text>
+<line x1="100" y1="336.52" x2="1380" y2="336.52" stroke="#e5e7eb" stroke-width="1"/>
+<text x="93" y="340.52" font-size="11" fill="#4b5563" text-anchor="end">1.25×</text>
+<line x1="100" y1="299.35" x2="1380" y2="299.35" stroke="#e5e7eb" stroke-width="1"/>
+<text x="93" y="303.35" font-size="11" fill="#4b5563" text-anchor="end">1.5×</text>
+<line x1="100" y1="240.7" x2="1380" y2="240.7" stroke="#e5e7eb" stroke-width="1"/>
+<text x="93" y="244.7" font-size="11" fill="#4b5563" text-anchor="end">2×</text>
+<line x1="100" y1="195.21" x2="1380" y2="195.21" stroke="#e5e7eb" stroke-width="1"/>
+<text x="93" y="199.21" font-size="11" fill="#4b5563" text-anchor="end">2.5×</text>
+<text x="52" y="292" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="500" transform="rotate(-90 52 292)">whole-block step speedup vs stock (log)</text>
+<line x1="100" y1="382.01" x2="1380" y2="382.01" stroke="#111827" stroke-width="1.3"/>
+<text x="1384" y="386.01" font-size="10" fill="#6b7280">stock 1.0×</text>
+<rect x="117" y="364.54" width="30" height="17.46" fill="#1d4ed8" rx="1.5"/>
+<text x="135.4" y="360.54" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 135.4 360.54)">1.09×</text>
+<rect x="149" y="381.94" width="30" height="0.8" fill="#0ea5e9" rx="1.5"/>
+<rect x="181" y="382.01" width="30" height="0.8" fill="#7c3aed" rx="1.5"/>
+<rect x="213" y="364.6" width="30" height="17.4" fill="#0f766e" rx="1.5"/>
+<text x="231.4" y="360.6" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 231.4 360.6)">1.09×</text>
+<text x="180" y="427" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">Llama decode</text>
+<text x="180" y="440" font-size="10" fill="#6b7280" text-anchor="middle">bf16</text>
+<line x1="260" y1="412" x2="260" y2="442" stroke="#e5e7eb" stroke-width="1"/>
+<rect x="277" y="367.49" width="30" height="14.51" fill="#1d4ed8" rx="1.5"/>
+<text x="295.4" y="363.49" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 295.4 363.49)">1.07×</text>
+<rect x="309" y="381.67" width="30" height="0.8" fill="#0ea5e9" rx="1.5"/>
+<rect x="341" y="381.78" width="30" height="0.8" fill="#7c3aed" rx="1.5"/>
+<rect x="373" y="367.76" width="30" height="14.24" fill="#0f766e" rx="1.5"/>
+<text x="391.4" y="363.76" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 391.4 363.76)">1.07×</text>
+<text x="340" y="427" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">Llama decode</text>
+<text x="340" y="440" font-size="10" fill="#6b7280" text-anchor="middle">fp32</text>
+<line x1="420" y1="412" x2="420" y2="442" stroke="#e5e7eb" stroke-width="1"/>
+<rect x="437" y="382.01" width="30" height="0.8" fill="#1d4ed8" rx="1.5"/>
+<rect x="469" y="382.01" width="30" height="1.5" fill="#0ea5e9" rx="1.5"/>
+<text x="487.4" y="378.01" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 487.4 378.01)">0.99×</text>
+<rect x="501" y="381.88" width="30" height="0.8" fill="#7c3aed" rx="1.5"/>
+<rect x="533" y="382.01" width="30" height="0.8" fill="#0f766e" rx="1.5"/>
+<text x="500" y="427" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">Llama prefill</text>
+<text x="500" y="440" font-size="10" fill="#6b7280" text-anchor="middle">bf16</text>
+<line x1="580" y1="412" x2="580" y2="442" stroke="#e5e7eb" stroke-width="1"/>
+<rect x="597" y="382.01" width="30" height="0.8" fill="#1d4ed8" rx="1.5"/>
+<rect x="629" y="382.01" width="30" height="0.97" fill="#0ea5e9" rx="1.5"/>
+<rect x="661" y="381.32" width="30" height="0.8" fill="#7c3aed" rx="1.5"/>
+<rect x="693" y="382.01" width="30" height="0.8" fill="#0f766e" rx="1.5"/>
+<text x="660" y="427" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">Llama prefill</text>
+<text x="660" y="440" font-size="10" fill="#6b7280" text-anchor="middle">fp32</text>
+<line x1="740" y1="412" x2="740" y2="442" stroke="#e5e7eb" stroke-width="1"/>
+<rect x="757" y="382.01" width="30" height="0.8" fill="#1d4ed8" rx="1.5"/>
+<rect x="789" y="307.69" width="30" height="74.32" fill="#ffffff" rx="1.5" stroke="#0ea5e9" stroke-width="1.1"/>
+<text x="807.4" y="303.69" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 807.4 303.69)">1.44×</text>
+<rect x="821" y="382.01" width="30" height="1.14" fill="#7c3aed" rx="1.5"/>
+<text x="839.4" y="378.01" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 839.4 378.01)">0.99×</text>
+<rect x="853" y="306.52" width="30" height="75.49" fill="#ffffff" rx="1.5" stroke="#0f766e" stroke-width="1.1"/>
+<text x="871.4" y="302.52" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 871.4 302.52)">1.45×</text>
+<text x="820" y="427" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">ResNet-18 train</text>
+<text x="820" y="440" font-size="10" fill="#6b7280" text-anchor="middle">bf16</text>
+<line x1="900" y1="412" x2="900" y2="442" stroke="#e5e7eb" stroke-width="1"/>
+<rect x="917" y="382.01" width="30" height="0.8" fill="#1d4ed8" rx="1.5"/>
+<rect x="949" y="382.01" width="30" height="0.8" fill="#0ea5e9" rx="1.5"/>
+<rect x="981" y="381.72" width="30" height="0.8" fill="#7c3aed" rx="1.5"/>
+<rect x="1013" y="381.97" width="30" height="0.8" fill="#0f766e" rx="1.5"/>
+<text x="980" y="427" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">ResNet-18 train</text>
+<text x="980" y="440" font-size="10" fill="#6b7280" text-anchor="middle">fp32</text>
+<line x1="1060" y1="412" x2="1060" y2="442" stroke="#e5e7eb" stroke-width="1"/>
+<rect x="1077" y="359.13" width="30" height="22.88" fill="#1d4ed8" rx="1.5"/>
+<text x="1095.4" y="355.13" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 1095.4 355.13)">1.12×</text>
+<rect x="1109" y="359.6" width="30" height="22.41" fill="#ffffff" rx="1.5" stroke="#0ea5e9" stroke-width="1.1"/>
+<text x="1127.4" y="355.6" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 1127.4 355.6)">1.12×</text>
+<rect x="1141" y="381.98" width="30" height="0.8" fill="#7c3aed" rx="1.5"/>
+<rect x="1173" y="217.49" width="30" height="164.52" fill="#ffffff" rx="1.5" stroke="#0f766e" stroke-width="1.1"/>
+<text x="1191.4" y="213.49" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 1191.4 213.49)">2.24×</text>
+<text x="1140" y="427" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">MNIST convnet train</text>
+<text x="1140" y="440" font-size="10" fill="#6b7280" text-anchor="middle">bf16</text>
+<line x1="1220" y1="412" x2="1220" y2="442" stroke="#e5e7eb" stroke-width="1"/>
+<rect x="1237" y="370.66" width="30" height="11.35" fill="#1d4ed8" rx="1.5"/>
+<text x="1255.4" y="366.66" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 1255.4 366.66)">1.06×</text>
+<rect x="1269" y="381.81" width="30" height="0.8" fill="#0ea5e9" rx="1.5"/>
+<rect x="1301" y="382.01" width="30" height="0.8" fill="#7c3aed" rx="1.5"/>
+<rect x="1333" y="370.5" width="30" height="11.51" fill="#0f766e" rx="1.5"/>
+<text x="1351.4" y="366.5" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 1351.4 366.5)">1.06×</text>
+<text x="1300" y="427" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">MNIST convnet train</text>
+<text x="1300" y="440" font-size="10" fill="#6b7280" text-anchor="middle">fp32</text>
+<line x1="100" y1="412" x2="1380" y2="412" stroke="#9ca3af" stroke-width="1.2"/>
+<line x1="100" y1="172" x2="100" y2="412" stroke="#9ca3af" stroke-width="1.2"/>
+<rect x="100" y="459" width="14" height="10" fill="#1d4ed8" rx="2"/>
+<text x="121" y="468" font-size="11" fill="#111827">pr1-coalesced-group-reduce · geomean 1.041× (8/8 valid)</text>
+<rect x="453.76" y="459" width="14" height="10" fill="#0ea5e9" rx="2"/>
+<text x="474.76" y="468" font-size="11" fill="#111827">pr2-tc-multi-reduce · geomean 0.998× (6/8 valid)</text>
+<rect x="100" y="477" width="14" height="10" fill="#7c3aed" rx="2"/>
+<text x="121" y="486" font-size="11" fill="#111827">pr3-tc-padded-fallback · geomean 1.000× (8/8 valid)</text>
+<rect x="431.65" y="477" width="14" height="10" fill="#0f766e" rx="2"/>
+<text x="452.65" y="486" font-size="11" fill="#111827">v21-r3-cap-guarded · geomean 1.035× (6/8 valid)</text>
+<text x="100" y="508" font-size="11" fill="#4b5563">Non-additive: mnist_convnet_train:bf16 combined 2.241× vs product of atomic PRs 1.249× (PR1 1.119× · PR2 1.116× · PR3 1.000×).</text>
+<text x="100" y="526" font-size="11" fill="#4b5563">Outline bf16 training rows: all bf16 weight outputs pass allclose; the f32 loss differs by 0.13–0.67% vs the strict 0.1% f32 rtol, so they are excluded.</text>
+<text x="32" y="576" font-size="15" fill="#111827" font-weight="800">B</text>
+<text x="52" y="576" font-size="14.5" fill="#111827" font-weight="650">Tesla T4 (sm_75, Colab): before vs after the PR1 outer-product guard</text>
+<line x1="100" y1="798.91" x2="860" y2="798.91" stroke="#e5e7eb" stroke-width="1"/>
+<text x="93" y="802.91" font-size="11" fill="#4b5563" text-anchor="end">0.2×</text>
+<line x1="100" y1="768.43" x2="860" y2="768.43" stroke="#e5e7eb" stroke-width="1"/>
+<text x="93" y="772.43" font-size="11" fill="#4b5563" text-anchor="end">0.3×</text>
+<line x1="100" y1="730.04" x2="860" y2="730.04" stroke="#e5e7eb" stroke-width="1"/>
+<text x="93" y="734.04" font-size="11" fill="#4b5563" text-anchor="end">0.5×</text>
+<line x1="100" y1="704.75" x2="860" y2="704.75" stroke="#e5e7eb" stroke-width="1"/>
+<text x="93" y="708.75" font-size="11" fill="#4b5563" text-anchor="end">0.7×</text>
+<line x1="100" y1="677.94" x2="860" y2="677.94" stroke="#e5e7eb" stroke-width="1"/>
+<text x="93" y="681.94" font-size="11" fill="#4b5563" text-anchor="end">1×</text>
+<line x1="100" y1="647.46" x2="860" y2="647.46" stroke="#e5e7eb" stroke-width="1"/>
+<text x="93" y="651.46" font-size="11" fill="#4b5563" text-anchor="end">1.5×</text>
+<line x1="100" y1="625.84" x2="860" y2="625.84" stroke="#e5e7eb" stroke-width="1"/>
+<text x="93" y="629.84" font-size="11" fill="#4b5563" text-anchor="end">2×</text>
+<text x="52" y="720" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="500" transform="rotate(-90 52 720)">whole-block step speedup vs stock (log)</text>
+<line x1="100" y1="677.94" x2="860" y2="677.94" stroke="#111827" stroke-width="1.3"/>
+<text x="864" y="681.94" font-size="10" fill="#6b7280">stock 1.0×</text>
+<rect x="132" y="677.42" width="30" height="0.8" fill="#ffffff" rx="1.5" stroke="#dc2626" stroke-width="1.1"/>
+<text x="150.4" y="673.42" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 150.4 673.42)">1.01×</text>
+<rect x="164" y="677.94" width="30" height="6.34" fill="#ffffff" rx="1.5" stroke="#0f766e" stroke-width="1.1"/>
+<text x="182.4" y="688.28" font-size="9.5" fill="#111827" text-anchor="end" font-weight="600" transform="rotate(-90 182.4 688.28)">0.92×</text>
+<rect x="196" y="677.94" width="30" height="12.18" fill="#d97706" rx="1.5"/>
+<text x="214.4" y="694.12" font-size="9.5" fill="#111827" text-anchor="end" font-weight="600" transform="rotate(-90 214.4 694.12)">0.85×</text>
+<rect x="228" y="676.79" width="30" height="1.15" fill="#ffffff" rx="1.5" stroke="#1d4ed8" stroke-width="1.1"/>
+<text x="246.4" y="672.79" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 246.4 672.79)">1.02×</text>
+<text x="195" y="845" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">Llama decode</text>
+<text x="195" y="858" font-size="10" fill="#6b7280" text-anchor="middle">sm_75</text>
+<line x1="290" y1="830" x2="290" y2="860" stroke="#e5e7eb" stroke-width="1"/>
+<rect x="322" y="677.94" width="30" height="124.13" fill="url(#t4h0)" rx="1.5" stroke="#dc2626" stroke-width="1.1"/>
+<text x="340.4" y="673.94" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 340.4 673.94)">0.19×</text>
+<rect x="354" y="677.94" width="30" height="1.48" fill="#0f766e" rx="1.5"/>
+<text x="372.4" y="683.42" font-size="9.5" fill="#111827" text-anchor="end" font-weight="600" transform="rotate(-90 372.4 683.42)">0.98×</text>
+<rect x="386" y="677.94" width="30" height="0.8" fill="#d97706" rx="1.5"/>
+<rect x="418" y="677.94" width="30" height="0.8" fill="#ffffff" rx="1.5" stroke="#1d4ed8" stroke-width="1.1"/>
+<text x="385" y="845" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">Llama prefill</text>
+<text x="385" y="858" font-size="10" fill="#6b7280" text-anchor="middle">sm_75</text>
+<line x1="480" y1="830" x2="480" y2="860" stroke="#e5e7eb" stroke-width="1"/>
+<rect x="512" y="677.75" width="30" height="0.8" fill="#ffffff" rx="1.5" stroke="#dc2626" stroke-width="1.1"/>
+<rect x="544" y="676.23" width="30" height="1.71" fill="#0f766e" rx="1.5"/>
+<text x="562.4" y="672.23" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 562.4 672.23)">1.02×</text>
+<rect x="576" y="626.77" width="30" height="51.17" fill="#ffffff" rx="1.5" stroke="#d97706" stroke-width="1.1"/>
+<text x="594.4" y="622.77" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 594.4 622.77)">1.98×</text>
+<rect x="608" y="677.89" width="30" height="0.8" fill="#ffffff" rx="1.5" stroke="#1d4ed8" stroke-width="1.1"/>
+<text x="575" y="845" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">ResNet-18 train</text>
+<text x="575" y="858" font-size="10" fill="#6b7280" text-anchor="middle">sm_75</text>
+<line x1="670" y1="830" x2="670" y2="860" stroke="#e5e7eb" stroke-width="1"/>
+<rect x="702" y="677.94" width="30" height="5.22" fill="url(#t4h0)" rx="1.5" stroke="#dc2626" stroke-width="1.1"/>
+<text x="720.4" y="687.16" font-size="9.5" fill="#111827" text-anchor="end" font-weight="600" transform="rotate(-90 720.4 687.16)">0.93×</text>
+<rect x="734" y="676.02" width="30" height="1.92" fill="#0f766e" rx="1.5"/>
+<text x="752.4" y="672.02" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 752.4 672.02)">1.03×</text>
+<rect x="766" y="631.07" width="30" height="46.87" fill="#d97706" rx="1.5"/>
+<text x="784.4" y="627.07" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 784.4 627.07)">1.87×</text>
+<rect x="798" y="676.18" width="30" height="1.76" fill="#1d4ed8" rx="1.5"/>
+<text x="816.4" y="672.18" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 816.4 672.18)">1.02×</text>
+<text x="765" y="845" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">MNIST convnet train</text>
+<text x="765" y="858" font-size="10" fill="#6b7280" text-anchor="middle">sm_75</text>
+<line x1="100" y1="830" x2="860" y2="830" stroke="#9ca3af" stroke-width="1.2"/>
+<line x1="100" y1="610" x2="100" y2="830" stroke="#9ca3af" stroke-width="1.2"/>
+<rect x="100" y="877" width="14" height="10" fill="url(#t4h0)" rx="2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="121" y="886" font-size="11" fill="#111827">pre-fix combined fp32 · geomean 0.423× (2/4 valid)</text>
+<rect x="100" y="894" width="14" height="10" fill="#0f766e" rx="2"/>
+<text x="121" y="903" font-size="11" fill="#111827">post-fix combined fp32 · geomean 1.010× (3/4 valid)</text>
+<rect x="100" y="911" width="14" height="10" fill="#d97706" rx="2"/>
+<text x="121" y="920" font-size="11" fill="#111827">post-fix combined fp16 · geomean 1.165× (3/4 valid)</text>
+<rect x="100" y="928" width="14" height="10" fill="#1d4ed8" rx="2"/>
+<text x="121" y="937" font-size="11" fill="#111827">post-fix PR1 alone fp16 · geomean 1.024× (1/4 valid)</text>
+<text x="100" y="958" font-size="11" fill="#4b5563">T4 upstream tinygrad tests: 447/455 passed, 0 new failures vs master.</text>
+<text x="100" y="976" font-size="11" fill="#4b5563">Apple M1 Max (DEV=METAL): 15/15 valid rows, geomean 1.0009×, 0 significant regressions; capability predicate keeps Metal on master's path.</text>
+<text x="940" y="576" font-size="15" fill="#111827" font-weight="800">C</text>
+<text x="960" y="576" font-size="14.5" fill="#111827" font-weight="650">2nd-order RSI closure (60 OOD kernels)</text>
+<line x1="1150" y1="616" x2="1150" y2="816" stroke="#e5e7eb" stroke-width="1"/>
+<text x="1150" y="832" font-size="11" fill="#4b5563" text-anchor="middle">1×</text>
+<line x1="1206.15" y1="616" x2="1206.15" y2="816" stroke="#e5e7eb" stroke-width="1"/>
+<text x="1206.15" y="832" font-size="11" fill="#4b5563" text-anchor="middle">1.5×</text>
+<line x1="1245.99" y1="616" x2="1245.99" y2="816" stroke="#e5e7eb" stroke-width="1"/>
+<text x="1245.99" y="832" font-size="11" fill="#4b5563" text-anchor="middle">2×</text>
+<line x1="1302.14" y1="616" x2="1302.14" y2="816" stroke="#e5e7eb" stroke-width="1"/>
+<text x="1302.14" y="832" font-size="11" fill="#4b5563" text-anchor="middle">3×</text>
+<line x1="1341.97" y1="616" x2="1341.97" y2="816" stroke="#e5e7eb" stroke-width="1"/>
+<text x="1341.97" y="832" font-size="11" fill="#4b5563" text-anchor="middle">4×</text>
+<text x="1260" y="852" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="500">geomean speedup vs stock heuristic (log)</text>
+<text x="1142" y="632.5" font-size="10.5" fill="#111827" text-anchor="end">stock tinygrad heuristic</text>
+<rect x="1150" y="621.5" width="0.8" height="14" fill="#64748b" rx="1.5"/>
+<text x="1155" y="632.5" font-size="10" fill="#4b5563">1.000×</text>
+<text x="1142" y="657.5" font-size="10.5" fill="#111827" text-anchor="end">Round-3 heuristic (zero search)</text>
+<rect x="1150" y="646.5" width="67.63" height="14" fill="#0f766e" rx="1.5"/>
+<text x="1222.63" y="657.5" font-size="10" fill="#4b5563">1.630×</text>
+<text x="1142" y="682.5" font-size="10.5" fill="#111827" text-anchor="end">B1 LightGBM K=4 cal (stock)</text>
+<rect x="1150" y="671.5" width="146.14" height="14" fill="#64748b" rx="1.5"/>
+<text x="1301.14" y="682.5" font-size="10" fill="#4b5563">2.873× · 18.4% wall</text>
+<text x="1142" y="707.5" font-size="10.5" fill="#111827" text-anchor="end">stock BEAM=4 (numerics-valid n=58)</text>
+<rect x="1150" y="696.5" width="154.48" height="14" fill="#ffffff" rx="1.5" stroke="#64748b" stroke-width="1.4"/>
+<text x="1309.48" y="707.5" font-size="10" fill="#4b5563">3.051× · 100.0% wall</text>
+<text x="1142" y="732.5" font-size="10.5" fill="#111827" text-anchor="end">JEPA_AB2 K=4 on stock</text>
+<rect x="1150" y="721.5" width="171.01" height="14" fill="#1d4ed8" rx="1.5"/>
+<text x="1326.01" y="732.5" font-size="10" fill="#4b5563">3.438× · 12.3% wall</text>
+<text x="1142" y="757.5" font-size="10.5" fill="#111827" text-anchor="end" font-weight="600">R3 + B2_AB2 K=4</text>
+<rect x="1150" y="746.5" width="173.05" height="14" fill="#d97706" rx="1.5"/>
+<text x="1328.05" y="757.5" font-size="10" fill="#4b5563">3.489× · 14.5% wall</text>
+<text x="1142" y="782.5" font-size="10.5" fill="#111827" text-anchor="end" font-weight="600">R3 + JEPA_AB2 K=4</text>
+<rect x="1150" y="771.5" width="175.76" height="14" fill="#0f766e" rx="1.5"/>
+<text x="1330.76" y="782.5" font-size="10" fill="#4b5563">3.558× · 11.4% wall</text>
+<text x="1142" y="807.5" font-size="10.5" fill="#111827" text-anchor="end" font-weight="600">R3 + Selective-JEPA q0.90</text>
+<rect x="1150" y="796.5" width="178.44" height="14" fill="#0f766e" rx="1.5"/>
+<text x="1333.44" y="807.5" font-size="10" fill="#4b5563">3.628× · 16.2% wall</text>
+<line x1="1150" y1="816" x2="1370" y2="816" stroke="#9ca3af" stroke-width="1.2"/>
+<line x1="1150" y1="616" x2="1150" y2="816" stroke="#9ca3af" stroke-width="1.2"/>
+<text x="940" y="882" font-size="11" fill="#4b5563">Round-3 code absorbs 43.8% of stock BEAM=4's log-speedup; remaining BEAM=4 headroom 1.855×.</text>
+<text x="940" y="900" font-size="11" fill="#4b5563">Search models were not retrained for the new heuristic. Wall % is relative to BEAM=4 on the same kernels.</text>
+<text x="28" y="1024" font-size="10" fill="#6b7280">Source: runs/v21/real_model_e2e/, runs/v21/tier2_e2e/{t4,t4_final}/, runs/v21/metal/, runs/v21/h3_rsi_closure/, runs/v21/b1_live/, runs/phase2/search/beam4_cache_60.json; SHA-256 in figures_manifest.json</text>
+</svg>

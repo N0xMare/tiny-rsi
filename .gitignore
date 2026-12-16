@@ -1,0 +1,25 @@
+# Target compiler repo: separate git repo + own venv
+tinygrad-target/
+
+# Python
+**/.venv/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Release bundle staging output
+dist/
+
+# src generated data / run artifacts
+src/data/traces.lance/
+src/data/*.lance/
+src/data/*_corpus/
+src/data/*.lock
+src/runs/
+
+# Nix build outputs
+result
+result-*
+
+# NOTE: intentionally tracked: flake.lock, patches/, src/configs/, src/data/splits.json

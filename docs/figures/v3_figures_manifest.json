@@ -1,0 +1,19 @@
+{
+ "dpi": 240,
+ "figures": [
+  {
+   "name": "fig12_v3_asymptotic_pareto",
+   "png_sha256": "cb02a452c16467f461c68246f6577c02bca25535cb76d084260922622c5c31e7",
+   "svg_sha256": "b5e2fac0b440bf8d66379918bc3c62f3a5cf095f10541bf33dcb41f245e05486",
+   "text_overlaps": 0
+  },
+  {
+   "name": "fig13_v3_axis_ablation_and_triton",
+   "png_sha256": "2f075b67273f6938f0d6fdb6aad28b458452109f2b3a80e7016f014938f2fa1d",
+   "svg_sha256": "5e21044c0818650279e5dd5f3d8faeb2f0b9e8d8b7e2cbc10a7a1566d252655b",
+   "text_overlaps": 0
+  }
+ ],
+ "matplotlib": "3.11.2",
+ "text_overlaps": 0
+}

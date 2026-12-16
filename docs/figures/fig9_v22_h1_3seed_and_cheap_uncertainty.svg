@@ -1,0 +1,317 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="872" viewBox="0 0 1480 872" role="img" aria-labelledby="t d" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">v2.2 same-session 3-seed H1 causal replication and 1x cheap uncertainty baselines</title>
+<desc id="d">Left: live geomean speedup and bad-candidate rate (3-seed mean +- std) for 5 causal cells on Colab L4 and A100. Right: AURC of 1x / 5x / 10x uncertainty signals on val, test_ood and one-shot virgin OOD, and the live RTX 5060 Ti selective-search Pareto plane.</desc>
+<rect x="0" y="0" width="1480" height="872" fill="#ffffff"/>
+<text x="28" y="36" font-size="20" fill="#111827" font-weight="700">v2.2 — Same-session 3-seed H1 replication (left) and 1× cheap uncertainty baselines (right)</text>
+<text x="28" y="58" font-size="12.5" fill="#4b5563">Left: 5 cells × 3 seeds inside one Colab session per GPU (Colab L4, Colab A100); n=60 OOD kernels per run, bars = 3-seed mean, whiskers = ± sample std. Cell key under bars: SIGReg · Pφ (latent dynamics) · InvDyn.</text>
+<text x="28" y="75" font-size="12.5" fill="#4b5563">★ = significantly better than B2 on 180 matched (seed, kernel) pairs (two-sided Wilcoxon p&lt;0.05: log speedup in A1, per-pair bad fraction in A2). Right: AURC of regret vs signal (↓ better).</text>
+<text x="40" y="126" font-size="15" fill="#111827" font-weight="800">A1</text>
+<text x="62.85" y="126" font-size="14.5" fill="#111827" font-weight="650">Live geomean speedup vs heuristic (3-seed mean ± std)</text>
+<line x1="100" y1="356" x2="700" y2="356" stroke="#e5e7eb" stroke-width="1"/>
+<text x="93" y="360" font-size="11" fill="#4b5563" text-anchor="end">1×</text>
+<line x1="100" y1="314" x2="700" y2="314" stroke="#e5e7eb" stroke-width="1"/>
+<text x="93" y="318" font-size="11" fill="#4b5563" text-anchor="end">1.5×</text>
+<line x1="100" y1="272" x2="700" y2="272" stroke="#e5e7eb" stroke-width="1"/>
+<text x="93" y="276" font-size="11" fill="#4b5563" text-anchor="end">2×</text>
+<line x1="100" y1="230" x2="700" y2="230" stroke="#e5e7eb" stroke-width="1"/>
+<text x="93" y="234" font-size="11" fill="#4b5563" text-anchor="end">2.5×</text>
+<line x1="100" y1="188" x2="700" y2="188" stroke="#e5e7eb" stroke-width="1"/>
+<text x="93" y="192" font-size="11" fill="#4b5563" text-anchor="end">3×</text>
+<text x="52" y="256" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="500" transform="rotate(-90 52 256)">geomean speedup</text>
+<rect x="128.5" y="253.71" width="30" height="102.29" fill="#1d4ed8" rx="1.5"/>
+<line x1="143.5" y1="244.42" x2="143.5" y2="263" stroke="#111827" stroke-width="1.1"/>
+<line x1="140.5" y1="244.42" x2="146.5" y2="244.42" stroke="#111827" stroke-width="1.1"/>
+<line x1="140.5" y1="263" x2="146.5" y2="263" stroke="#111827" stroke-width="1.1"/>
+<text x="146.9" y="240.42" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 146.9 240.42)">2.218×</text>
+<rect x="161.5" y="238.39" width="30" height="117.61" fill="#d97706" rx="1.5"/>
+<line x1="176.5" y1="219.34" x2="176.5" y2="257.45" stroke="#111827" stroke-width="1.1"/>
+<line x1="173.5" y1="219.34" x2="179.5" y2="219.34" stroke="#111827" stroke-width="1.1"/>
+<line x1="173.5" y1="257.45" x2="179.5" y2="257.45" stroke="#111827" stroke-width="1.1"/>
+<text x="179.9" y="215.34" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 179.9 215.34)">2.400×</text>
+<text x="160" y="372" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">B2</text>
+<text x="160" y="385" font-size="10" fill="#6b7280" text-anchor="middle">✗ · ✗ · ✗</text>
+<rect x="248.5" y="237" width="30" height="119" fill="#1d4ed8" rx="1.5"/>
+<line x1="263.5" y1="233.56" x2="263.5" y2="240.44" stroke="#111827" stroke-width="1.1"/>
+<line x1="260.5" y1="233.56" x2="266.5" y2="233.56" stroke="#111827" stroke-width="1.1"/>
+<line x1="260.5" y1="240.44" x2="266.5" y2="240.44" stroke="#111827" stroke-width="1.1"/>
+<text x="266.9" y="229.56" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 266.9 229.56)">2.417×</text>
+<rect x="281.5" y="232.69" width="30" height="123.31" fill="#d97706" rx="1.5"/>
+<line x1="296.5" y1="217.76" x2="296.5" y2="247.61" stroke="#111827" stroke-width="1.1"/>
+<line x1="293.5" y1="217.76" x2="299.5" y2="217.76" stroke="#111827" stroke-width="1.1"/>
+<line x1="293.5" y1="247.61" x2="299.5" y2="247.61" stroke="#111827" stroke-width="1.1"/>
+<text x="299.9" y="213.76" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 299.9 213.76)">2.468×</text>
+<text x="280" y="372" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">B2+SIGReg</text>
+<text x="280" y="385" font-size="10" fill="#6b7280" text-anchor="middle">✓ · ✗ · ✗</text>
+<rect x="368.5" y="229.46" width="30" height="126.54" fill="#1d4ed8" rx="1.5"/>
+<line x1="383.5" y1="226.39" x2="383.5" y2="232.53" stroke="#111827" stroke-width="1.1"/>
+<line x1="380.5" y1="226.39" x2="386.5" y2="226.39" stroke="#111827" stroke-width="1.1"/>
+<line x1="380.5" y1="232.53" x2="386.5" y2="232.53" stroke="#111827" stroke-width="1.1"/>
+<text x="386.9" y="222.39" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 386.9 222.39)">2.506×</text>
+<text x="383.5" y="350" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="800">★</text>
+<rect x="401.5" y="222.42" width="30" height="133.58" fill="#d97706" rx="1.5"/>
+<line x1="416.5" y1="215.04" x2="416.5" y2="229.8" stroke="#111827" stroke-width="1.1"/>
+<line x1="413.5" y1="215.04" x2="419.5" y2="215.04" stroke="#111827" stroke-width="1.1"/>
+<line x1="413.5" y1="229.8" x2="419.5" y2="229.8" stroke="#111827" stroke-width="1.1"/>
+<text x="419.9" y="211.04" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 419.9 211.04)">2.590×</text>
+<text x="400" y="372" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">JEPA−InvDyn</text>
+<text x="400" y="385" font-size="10" fill="#6b7280" text-anchor="middle">✓ · ✓ · ✗</text>
+<rect x="488.5" y="239.03" width="30" height="116.97" fill="#1d4ed8" rx="1.5"/>
+<line x1="503.5" y1="234.34" x2="503.5" y2="243.72" stroke="#111827" stroke-width="1.1"/>
+<line x1="500.5" y1="234.34" x2="506.5" y2="234.34" stroke="#111827" stroke-width="1.1"/>
+<line x1="500.5" y1="243.72" x2="506.5" y2="243.72" stroke="#111827" stroke-width="1.1"/>
+<text x="506.9" y="230.34" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 506.9 230.34)">2.392×</text>
+<text x="503.5" y="350" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="800">★</text>
+<rect x="521.5" y="234.43" width="30" height="121.57" fill="#d97706" rx="1.5"/>
+<line x1="536.5" y1="227" x2="536.5" y2="241.86" stroke="#111827" stroke-width="1.1"/>
+<line x1="533.5" y1="227" x2="539.5" y2="227" stroke="#111827" stroke-width="1.1"/>
+<line x1="533.5" y1="241.86" x2="539.5" y2="241.86" stroke="#111827" stroke-width="1.1"/>
+<text x="539.9" y="223" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 539.9 223)">2.447×</text>
+<text x="520" y="372" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">JEPA−SIGReg</text>
+<text x="520" y="385" font-size="10" fill="#6b7280" text-anchor="middle">✗ · ✓ · ✓</text>
+<rect x="608.5" y="235.14" width="30" height="120.86" fill="#1d4ed8" rx="1.5"/>
+<line x1="623.5" y1="231.1" x2="623.5" y2="239.18" stroke="#111827" stroke-width="1.1"/>
+<line x1="620.5" y1="231.1" x2="626.5" y2="231.1" stroke="#111827" stroke-width="1.1"/>
+<line x1="620.5" y1="239.18" x2="626.5" y2="239.18" stroke="#111827" stroke-width="1.1"/>
+<text x="626.9" y="227.1" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 626.9 227.1)">2.439×</text>
+<text x="623.5" y="350" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="800">★</text>
+<rect x="641.5" y="225.39" width="30" height="130.61" fill="#d97706" rx="1.5"/>
+<line x1="656.5" y1="208" x2="656.5" y2="242.77" stroke="#111827" stroke-width="1.1"/>
+<line x1="653.5" y1="208" x2="659.5" y2="208" stroke="#111827" stroke-width="1.1"/>
+<line x1="653.5" y1="242.77" x2="659.5" y2="242.77" stroke="#111827" stroke-width="1.1"/>
+<text x="659.9" y="204" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 659.9 204)">2.555×</text>
+<text x="640" y="372" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">Full JEPA</text>
+<text x="640" y="385" font-size="10" fill="#6b7280" text-anchor="middle">✓ · ✓ · ✓</text>
+<line x1="100" y1="356" x2="700" y2="356" stroke="#9ca3af" stroke-width="1.2"/>
+<line x1="100" y1="156" x2="100" y2="356" stroke="#9ca3af" stroke-width="1.2"/>
+<text x="40" y="424" font-size="15" fill="#111827" font-weight="800">A2</text>
+<text x="66.3" y="424" font-size="14.5" fill="#111827" font-weight="650">Live bad-candidate rate (num-ok timed, slower than heuristic)</text>
+<line x1="100" y1="654" x2="700" y2="654" stroke="#e5e7eb" stroke-width="1"/>
+<text x="93" y="658" font-size="11" fill="#4b5563" text-anchor="end">0%</text>
+<line x1="100" y1="597.4" x2="700" y2="597.4" stroke="#e5e7eb" stroke-width="1"/>
+<text x="93" y="601.4" font-size="11" fill="#4b5563" text-anchor="end">10%</text>
+<line x1="100" y1="540.81" x2="700" y2="540.81" stroke="#e5e7eb" stroke-width="1"/>
+<text x="93" y="544.81" font-size="11" fill="#4b5563" text-anchor="end">20%</text>
+<line x1="100" y1="484.21" x2="700" y2="484.21" stroke="#e5e7eb" stroke-width="1"/>
+<text x="93" y="488.21" font-size="11" fill="#4b5563" text-anchor="end">30%</text>
+<text x="52" y="554" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="500" transform="rotate(-90 52 554)">bad candidates (%)</text>
+<rect x="128.5" y="547.31" width="30" height="106.69" fill="#1d4ed8" rx="1.5"/>
+<line x1="143.5" y1="539.57" x2="143.5" y2="555.06" stroke="#111827" stroke-width="1.1"/>
+<line x1="140.5" y1="539.57" x2="146.5" y2="539.57" stroke="#111827" stroke-width="1.1"/>
+<line x1="140.5" y1="555.06" x2="146.5" y2="555.06" stroke="#111827" stroke-width="1.1"/>
+<text x="146.9" y="535.57" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 146.9 535.57)">18.9%</text>
+<rect x="161.5" y="525.42" width="30" height="128.58" fill="#d97706" rx="1.5"/>
+<line x1="176.5" y1="506" x2="176.5" y2="544.84" stroke="#111827" stroke-width="1.1"/>
+<line x1="173.5" y1="506" x2="179.5" y2="506" stroke="#111827" stroke-width="1.1"/>
+<line x1="173.5" y1="544.84" x2="179.5" y2="544.84" stroke="#111827" stroke-width="1.1"/>
+<text x="179.9" y="502" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 179.9 502)">22.7%</text>
+<text x="160" y="670" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">B2</text>
+<text x="160" y="683" font-size="10" fill="#6b7280" text-anchor="middle">✗ · ✗ · ✗</text>
+<rect x="248.5" y="555.5" width="30" height="98.5" fill="#1d4ed8" rx="1.5"/>
+<line x1="263.5" y1="541.27" x2="263.5" y2="569.73" stroke="#111827" stroke-width="1.1"/>
+<line x1="260.5" y1="541.27" x2="266.5" y2="541.27" stroke="#111827" stroke-width="1.1"/>
+<line x1="260.5" y1="569.73" x2="266.5" y2="569.73" stroke="#111827" stroke-width="1.1"/>
+<text x="266.9" y="537.27" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 266.9 537.27)">17.4%</text>
+<rect x="281.5" y="534.43" width="30" height="119.57" fill="#d97706" rx="1.5"/>
+<line x1="296.5" y1="524.72" x2="296.5" y2="544.15" stroke="#111827" stroke-width="1.1"/>
+<line x1="293.5" y1="524.72" x2="299.5" y2="524.72" stroke="#111827" stroke-width="1.1"/>
+<line x1="293.5" y1="544.15" x2="299.5" y2="544.15" stroke="#111827" stroke-width="1.1"/>
+<text x="299.9" y="520.72" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 299.9 520.72)">21.1%</text>
+<text x="280" y="670" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">B2+SIGReg</text>
+<text x="280" y="683" font-size="10" fill="#6b7280" text-anchor="middle">✓ · ✗ · ✗</text>
+<rect x="368.5" y="571.83" width="30" height="82.17" fill="#1d4ed8" rx="1.5"/>
+<line x1="383.5" y1="560.57" x2="383.5" y2="583.09" stroke="#111827" stroke-width="1.1"/>
+<line x1="380.5" y1="560.57" x2="386.5" y2="560.57" stroke="#111827" stroke-width="1.1"/>
+<line x1="380.5" y1="583.09" x2="386.5" y2="583.09" stroke="#111827" stroke-width="1.1"/>
+<text x="386.9" y="556.57" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 386.9 556.57)">14.5%</text>
+<text x="383.5" y="648" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="800">★</text>
+<rect x="401.5" y="552.12" width="30" height="101.88" fill="#d97706" rx="1.5"/>
+<line x1="416.5" y1="545.12" x2="416.5" y2="559.13" stroke="#111827" stroke-width="1.1"/>
+<line x1="413.5" y1="545.12" x2="419.5" y2="545.12" stroke="#111827" stroke-width="1.1"/>
+<line x1="413.5" y1="559.13" x2="419.5" y2="559.13" stroke="#111827" stroke-width="1.1"/>
+<text x="419.9" y="541.12" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 419.9 541.12)">18.0%</text>
+<text x="416.5" y="648" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="800">★</text>
+<text x="400" y="670" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">JEPA−InvDyn</text>
+<text x="400" y="683" font-size="10" fill="#6b7280" text-anchor="middle">✓ · ✓ · ✗</text>
+<rect x="488.5" y="572.45" width="30" height="81.55" fill="#1d4ed8" rx="1.5"/>
+<line x1="503.5" y1="558.77" x2="503.5" y2="586.13" stroke="#111827" stroke-width="1.1"/>
+<line x1="500.5" y1="558.77" x2="506.5" y2="558.77" stroke="#111827" stroke-width="1.1"/>
+<line x1="500.5" y1="586.13" x2="506.5" y2="586.13" stroke="#111827" stroke-width="1.1"/>
+<text x="506.9" y="554.77" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 506.9 554.77)">14.4%</text>
+<rect x="521.5" y="566.69" width="30" height="87.31" fill="#d97706" rx="1.5"/>
+<line x1="536.5" y1="559.46" x2="536.5" y2="573.92" stroke="#111827" stroke-width="1.1"/>
+<line x1="533.5" y1="559.46" x2="539.5" y2="559.46" stroke="#111827" stroke-width="1.1"/>
+<line x1="533.5" y1="573.92" x2="539.5" y2="573.92" stroke="#111827" stroke-width="1.1"/>
+<text x="539.9" y="555.46" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 539.9 555.46)">15.4%</text>
+<text x="536.5" y="648" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="800">★</text>
+<text x="520" y="670" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">JEPA−SIGReg</text>
+<text x="520" y="683" font-size="10" fill="#6b7280" text-anchor="middle">✗ · ✓ · ✓</text>
+<rect x="608.5" y="573.6" width="30" height="80.4" fill="#1d4ed8" rx="1.5"/>
+<line x1="623.5" y1="568.08" x2="623.5" y2="579.13" stroke="#111827" stroke-width="1.1"/>
+<line x1="620.5" y1="568.08" x2="626.5" y2="568.08" stroke="#111827" stroke-width="1.1"/>
+<line x1="620.5" y1="579.13" x2="626.5" y2="579.13" stroke="#111827" stroke-width="1.1"/>
+<text x="626.9" y="564.08" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 626.9 564.08)">14.2%</text>
+<text x="623.5" y="648" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="800">★</text>
+<rect x="641.5" y="547.5" width="30" height="106.5" fill="#d97706" rx="1.5"/>
+<line x1="656.5" y1="533.85" x2="656.5" y2="561.15" stroke="#111827" stroke-width="1.1"/>
+<line x1="653.5" y1="533.85" x2="659.5" y2="533.85" stroke="#111827" stroke-width="1.1"/>
+<line x1="653.5" y1="561.15" x2="659.5" y2="561.15" stroke="#111827" stroke-width="1.1"/>
+<text x="659.9" y="529.85" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 659.9 529.85)">18.8%</text>
+<text x="640" y="670" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">Full JEPA</text>
+<text x="640" y="683" font-size="10" fill="#6b7280" text-anchor="middle">✓ · ✓ · ✓</text>
+<line x1="100" y1="654" x2="700" y2="654" stroke="#9ca3af" stroke-width="1.2"/>
+<line x1="100" y1="454" x2="100" y2="654" stroke="#9ca3af" stroke-width="1.2"/>
+<rect x="100" y="696.5" width="14" height="10.5" fill="#1d4ed8" rx="2"/>
+<text x="121" y="706" font-size="11.5" fill="#111827">Colab L4 (NVIDIA L4)</text>
+<rect x="267.28" y="696.5" width="14" height="10.5" fill="#d97706" rx="2"/>
+<text x="288.28" y="706" font-size="11.5" fill="#111827">Colab A100 (NVIDIA A100-SXM4-40GB)</text>
+<text x="100" y="726" font-size="10.5" fill="#4b5563">Colab L4: JEPA−SIGReg vs Full 0.981× (p=0.934); B2+SIGReg vs B2 1.090× (p=0.321)</text>
+<text x="100" y="741" font-size="10.5" fill="#4b5563">Colab A100: JEPA−SIGReg vs Full 0.960× (p=0.714); B2+SIGReg vs B2 1.030× (p=0.509)</text>
+<text x="810" y="126" font-size="15" fill="#111827" font-weight="800">B1</text>
+<text x="832.85" y="126" font-size="14.5" fill="#111827" font-weight="650">Offline AURC by signal family (3-seed mean ± std; ↓ better)</text>
+<line x1="860" y1="356" x2="1420" y2="356" stroke="#e5e7eb" stroke-width="1"/>
+<text x="853" y="360" font-size="11" fill="#4b5563" text-anchor="end">0.00</text>
+<line x1="860" y1="300.52" x2="1420" y2="300.52" stroke="#e5e7eb" stroke-width="1"/>
+<text x="853" y="304.52" font-size="11" fill="#4b5563" text-anchor="end">0.05</text>
+<line x1="860" y1="245.05" x2="1420" y2="245.05" stroke="#e5e7eb" stroke-width="1"/>
+<text x="853" y="249.05" font-size="11" fill="#4b5563" text-anchor="end">0.10</text>
+<line x1="860" y1="189.57" x2="1420" y2="189.57" stroke="#e5e7eb" stroke-width="1"/>
+<text x="853" y="193.57" font-size="11" fill="#4b5563" text-anchor="end">0.15</text>
+<text x="812" y="256" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="500" transform="rotate(-90 812 256)">AURC (regret)</text>
+<rect x="866.4" y="301.15" width="20.4" height="54.85" fill="#0f766e" rx="1.5"/>
+<text x="880" y="297.15" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 880 297.15)">0.0494</text>
+<rect x="889.8" y="259.35" width="20.4" height="96.65" fill="#1d4ed8" rx="1.5"/>
+<text x="903.4" y="255.35" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 903.4 255.35)">0.0871</text>
+<rect x="913.2" y="285.23" width="20.4" height="70.77" fill="#d97706" rx="1.5"/>
+<text x="926.8" y="281.23" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 926.8 281.23)">0.0638</text>
+<text x="900" y="372" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">JEPA div</text>
+<text x="900" y="385" font-size="10" fill="#6b7280" text-anchor="middle">1×</text>
+<rect x="946.4" y="285.06" width="20.4" height="70.94" fill="#0f766e" rx="1.5"/>
+<line x1="956.6" y1="278.03" x2="956.6" y2="292.08" stroke="#111827" stroke-width="1.1"/>
+<line x1="953.6" y1="278.03" x2="959.6" y2="278.03" stroke="#111827" stroke-width="1.1"/>
+<line x1="953.6" y1="292.08" x2="959.6" y2="292.08" stroke="#111827" stroke-width="1.1"/>
+<text x="960" y="274.03" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 960 274.03)">0.0639</text>
+<rect x="969.8" y="248.43" width="20.4" height="107.57" fill="#1d4ed8" rx="1.5"/>
+<line x1="980" y1="243.48" x2="980" y2="253.38" stroke="#111827" stroke-width="1.1"/>
+<line x1="977" y1="243.48" x2="983" y2="243.48" stroke="#111827" stroke-width="1.1"/>
+<line x1="977" y1="253.38" x2="983" y2="253.38" stroke="#111827" stroke-width="1.1"/>
+<text x="983.4" y="239.48" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 983.4 239.48)">0.0970</text>
+<rect x="993.2" y="284.91" width="20.4" height="71.09" fill="#d97706" rx="1.5"/>
+<line x1="1003.4" y1="281.56" x2="1003.4" y2="288.27" stroke="#111827" stroke-width="1.1"/>
+<line x1="1000.4" y1="281.56" x2="1006.4" y2="281.56" stroke="#111827" stroke-width="1.1"/>
+<line x1="1000.4" y1="288.27" x2="1006.4" y2="288.27" stroke="#111827" stroke-width="1.1"/>
+<text x="1006.8" y="277.56" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 1006.8 277.56)">0.0641</text>
+<text x="980" y="372" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">HeteroNLL</text>
+<text x="980" y="385" font-size="10" fill="#6b7280" text-anchor="middle">1×</text>
+<rect x="1026.4" y="278.68" width="20.4" height="77.32" fill="#0f766e" rx="1.5"/>
+<line x1="1036.6" y1="271.25" x2="1036.6" y2="286.11" stroke="#111827" stroke-width="1.1"/>
+<line x1="1033.6" y1="271.25" x2="1039.6" y2="271.25" stroke="#111827" stroke-width="1.1"/>
+<line x1="1033.6" y1="286.11" x2="1039.6" y2="286.11" stroke="#111827" stroke-width="1.1"/>
+<text x="1040" y="267.25" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 1040 267.25)">0.0697</text>
+<rect x="1049.8" y="256.01" width="20.4" height="99.99" fill="#1d4ed8" rx="1.5"/>
+<line x1="1060" y1="252.09" x2="1060" y2="259.93" stroke="#111827" stroke-width="1.1"/>
+<line x1="1057" y1="252.09" x2="1063" y2="252.09" stroke="#111827" stroke-width="1.1"/>
+<line x1="1057" y1="259.93" x2="1063" y2="259.93" stroke="#111827" stroke-width="1.1"/>
+<text x="1063.4" y="248.09" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 1063.4 248.09)">0.0901</text>
+<rect x="1073.2" y="277.32" width="20.4" height="78.68" fill="#d97706" rx="1.5"/>
+<line x1="1083.4" y1="273.02" x2="1083.4" y2="281.61" stroke="#111827" stroke-width="1.1"/>
+<line x1="1080.4" y1="273.02" x2="1086.4" y2="273.02" stroke="#111827" stroke-width="1.1"/>
+<line x1="1080.4" y1="281.61" x2="1086.4" y2="281.61" stroke="#111827" stroke-width="1.1"/>
+<text x="1086.8" y="269.02" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 1086.8 269.02)">0.0709</text>
+<text x="1060" y="372" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">Mahalanobis</text>
+<text x="1060" y="385" font-size="10" fill="#6b7280" text-anchor="middle">1×</text>
+<rect x="1106.4" y="286.24" width="20.4" height="69.76" fill="#0f766e" rx="1.5"/>
+<line x1="1116.6" y1="282.52" x2="1116.6" y2="289.96" stroke="#111827" stroke-width="1.1"/>
+<line x1="1113.6" y1="282.52" x2="1119.6" y2="282.52" stroke="#111827" stroke-width="1.1"/>
+<line x1="1113.6" y1="289.96" x2="1119.6" y2="289.96" stroke="#111827" stroke-width="1.1"/>
+<text x="1120" y="278.52" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 1120 278.52)">0.0629</text>
+<rect x="1129.8" y="255.93" width="20.4" height="100.07" fill="#1d4ed8" rx="1.5"/>
+<line x1="1140" y1="252.02" x2="1140" y2="259.84" stroke="#111827" stroke-width="1.1"/>
+<line x1="1137" y1="252.02" x2="1143" y2="252.02" stroke="#111827" stroke-width="1.1"/>
+<line x1="1137" y1="259.84" x2="1143" y2="259.84" stroke="#111827" stroke-width="1.1"/>
+<text x="1143.4" y="248.02" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 1143.4 248.02)">0.0902</text>
+<rect x="1153.2" y="279.53" width="20.4" height="76.47" fill="#d97706" rx="1.5"/>
+<line x1="1163.4" y1="273.41" x2="1163.4" y2="285.64" stroke="#111827" stroke-width="1.1"/>
+<line x1="1160.4" y1="273.41" x2="1166.4" y2="273.41" stroke="#111827" stroke-width="1.1"/>
+<line x1="1160.4" y1="285.64" x2="1166.4" y2="285.64" stroke="#111827" stroke-width="1.1"/>
+<text x="1166.8" y="269.41" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 1166.8 269.41)">0.0689</text>
+<text x="1140" y="372" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">MC-Dropout</text>
+<text x="1140" y="385" font-size="10" fill="#6b7280" text-anchor="middle">10×</text>
+<rect x="1186.4" y="273.75" width="20.4" height="82.25" fill="#0f766e" rx="1.5"/>
+<line x1="1196.6" y1="260.2" x2="1196.6" y2="287.3" stroke="#111827" stroke-width="1.1"/>
+<line x1="1193.6" y1="260.2" x2="1199.6" y2="260.2" stroke="#111827" stroke-width="1.1"/>
+<line x1="1193.6" y1="287.3" x2="1199.6" y2="287.3" stroke="#111827" stroke-width="1.1"/>
+<text x="1200" y="256.2" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 1200 256.2)">0.0741</text>
+<rect x="1209.8" y="219.24" width="20.4" height="136.76" fill="#1d4ed8" rx="1.5"/>
+<line x1="1220" y1="208" x2="1220" y2="230.48" stroke="#111827" stroke-width="1.1"/>
+<line x1="1217" y1="208" x2="1223" y2="208" stroke="#111827" stroke-width="1.1"/>
+<line x1="1217" y1="230.48" x2="1223" y2="230.48" stroke="#111827" stroke-width="1.1"/>
+<text x="1223.4" y="204" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 1223.4 204)">0.1233</text>
+<rect x="1233.2" y="270.23" width="20.4" height="85.77" fill="#d97706" rx="1.5"/>
+<line x1="1243.4" y1="259.09" x2="1243.4" y2="281.37" stroke="#111827" stroke-width="1.1"/>
+<line x1="1240.4" y1="259.09" x2="1246.4" y2="259.09" stroke="#111827" stroke-width="1.1"/>
+<line x1="1240.4" y1="281.37" x2="1246.4" y2="281.37" stroke="#111827" stroke-width="1.1"/>
+<text x="1246.8" y="255.09" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 1246.8 255.09)">0.0773</text>
+<text x="1220" y="372" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">Entropy</text>
+<text x="1220" y="385" font-size="10" fill="#6b7280" text-anchor="middle">1×</text>
+<rect x="1266.4" y="291.73" width="20.4" height="64.27" fill="#0f766e" rx="1.5"/>
+<text x="1280" y="287.73" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 1280 287.73)">0.0579</text>
+<rect x="1289.8" y="271.33" width="20.4" height="84.67" fill="#1d4ed8" rx="1.5"/>
+<text x="1303.4" y="267.33" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 1303.4 267.33)">0.0763</text>
+<rect x="1313.2" y="290.98" width="20.4" height="65.02" fill="#d97706" rx="1.5"/>
+<text x="1326.8" y="286.98" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 1326.8 286.98)">0.0586</text>
+<text x="1300" y="372" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">Ensemble</text>
+<text x="1300" y="385" font-size="10" fill="#6b7280" text-anchor="middle">5×</text>
+<rect x="1346.4" y="254.57" width="20.4" height="101.43" fill="#0f766e" rx="1.5"/>
+<text x="1360" y="250.57" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 1360 250.57)">0.0914</text>
+<rect x="1369.8" y="222.37" width="20.4" height="133.63" fill="#1d4ed8" rx="1.5"/>
+<text x="1383.4" y="218.37" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 1383.4 218.37)">0.1204</text>
+<rect x="1393.2" y="268.72" width="20.4" height="87.28" fill="#d97706" rx="1.5"/>
+<text x="1406.8" y="264.72" font-size="9" fill="#111827" font-weight="600" transform="rotate(-90 1406.8 264.72)">0.0787</text>
+<text x="1380" y="372" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">Random</text>
+<text x="1380" y="385" font-size="10" fill="#6b7280" text-anchor="middle">0×</text>
+<line x1="860" y1="356" x2="1420" y2="356" stroke="#9ca3af" stroke-width="1.2"/>
+<line x1="860" y1="156" x2="860" y2="356" stroke="#9ca3af" stroke-width="1.2"/>
+<rect x="860" y="399" width="14" height="10" fill="#0f766e" rx="2"/>
+<text x="881" y="408" font-size="11" fill="#111827">val (n=198)</text>
+<rect x="959.11" y="399" width="14" height="10" fill="#1d4ed8" rx="2"/>
+<text x="980.11" y="408" font-size="11" fill="#111827">test_ood (n=881)</text>
+<rect x="1091.55" y="399" width="14" height="10" fill="#d97706" rx="2"/>
+<text x="1112.55" y="408" font-size="11" fill="#111827">virgin_ood (n=240)</text>
+<text x="810" y="424" font-size="15" fill="#111827" font-weight="800">B2</text>
+<text x="836.3" y="424" font-size="14.5" fill="#111827" font-weight="650">Live 1× selective search, RTX 5060 Ti (expand_k=8, q0.90, n=60)</text>
+<line x1="860" y1="651.39" x2="1420" y2="651.39" stroke="#e5e7eb" stroke-width="1"/>
+<text x="853" y="655.39" font-size="11" fill="#4b5563" text-anchor="end">3.00×</text>
+<line x1="860" y1="593.3" x2="1420" y2="593.3" stroke="#e5e7eb" stroke-width="1"/>
+<text x="853" y="597.3" font-size="11" fill="#4b5563" text-anchor="end">3.20×</text>
+<line x1="860" y1="535.21" x2="1420" y2="535.21" stroke="#e5e7eb" stroke-width="1"/>
+<text x="853" y="539.21" font-size="11" fill="#4b5563" text-anchor="end">3.40×</text>
+<line x1="860" y1="477.12" x2="1420" y2="477.12" stroke="#e5e7eb" stroke-width="1"/>
+<text x="853" y="481.12" font-size="11" fill="#4b5563" text-anchor="end">3.60×</text>
+<text x="812" y="554" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="500" transform="rotate(-90 812 554)">geomean speedup</text>
+<line x1="951.47" y1="454" x2="951.47" y2="654" stroke="#e5e7eb" stroke-width="1"/>
+<text x="951.47" y="670" font-size="11" fill="#4b5563" text-anchor="middle">15%</text>
+<line x1="1089.55" y1="454" x2="1089.55" y2="654" stroke="#e5e7eb" stroke-width="1"/>
+<text x="1089.55" y="670" font-size="11" fill="#4b5563" text-anchor="middle">20%</text>
+<line x1="1227.64" y1="454" x2="1227.64" y2="654" stroke="#e5e7eb" stroke-width="1"/>
+<text x="1227.64" y="670" font-size="11" fill="#4b5563" text-anchor="middle">25%</text>
+<line x1="1365.72" y1="454" x2="1365.72" y2="654" stroke="#e5e7eb" stroke-width="1"/>
+<text x="1365.72" y="670" font-size="11" fill="#4b5563" text-anchor="middle">30%</text>
+<text x="1140" y="690" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="500">wall-clock as % of BEAM=4 (← cheaper)</text>
+<path d="M1022.62 486.08 L1024.88 492.06 L1031.27 492.36 L1026.28 496.37 L1027.97 502.54 L1022.62 499.03 L1017.27 502.54 L1018.96 496.37 L1013.96 492.36 L1020.36 492.06 Z" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M961.43 606.66 L973.75 606.66 L973.75 618.98 L961.43 618.98 Z" fill="#d97706" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M1272.87 592.89 L1281.27 601.29 L1272.87 609.69 L1264.47 601.29 Z" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="1034.62" y="491.18" font-size="10.5" fill="#1d4ed8" font-weight="650">1x JEPA div</text>
+<text x="1034.62" y="504.18" font-size="10" fill="#4b5563">3.538× · 344.2 s · esc 33/60</text>
+<text x="979.59" y="608.82" font-size="10.5" fill="#d97706" font-weight="650">1x B2 HeteroNLL sigma</text>
+<text x="979.59" y="621.82" font-size="10" fill="#4b5563">3.133× · 305.2 s · esc 13/60</text>
+<text x="1260.87" y="597.29" font-size="10.5" fill="#7c3aed" text-anchor="end" font-weight="650">1x B2 Mahalanobis</text>
+<text x="1260.87" y="610.29" font-size="10" fill="#4b5563" text-anchor="end">3.172× · 521.6 s · esc 32/60</text>
+<line x1="860" y1="654" x2="1420" y2="654" stroke="#9ca3af" stroke-width="1.2"/>
+<line x1="860" y1="454" x2="860" y2="654" stroke="#9ca3af" stroke-width="1.2"/>
+<text x="860" y="706" font-size="10.5" fill="#4b5563">JEPA strictly dominates: hetero_nll no (cheaper wall), mahalanobis yes</text>
+<text x="28" y="782" font-size="10.5" fill="#4b5563">val: JEPA div 0.0494 vs best 1×/10× family mc_dropout_std@mc_mean 0.0616; 5× ensemble 0.0579; 0 individual seeds below JEPA; 4/17 paired ΔAURC p&lt;0.05</text>
+<text x="28" y="798" font-size="10.5" fill="#4b5563">test_ood: JEPA div 0.0871 vs best 1×/10× family mc_dropout_std@mc_mean 0.0893; 5× ensemble 0.0763; 3 individual seeds below JEPA; 4/17 paired ΔAURC p&lt;0.05</text>
+<text x="28" y="814" font-size="10.5" fill="#4b5563">virgin_ood: JEPA div 0.0638 vs best 1×/10× family hetero_sigma 0.0641; 5× ensemble 0.0586; 3 individual seeds below JEPA; 0/17 paired ΔAURC p&lt;0.05</text>
+<text x="28" y="830" font-size="10.5" fill="#4b5563">CPU latency per 100 graphs (median): b2_ensemble_std 393.5 ms, hetero_sigma 78.8 ms, jepa_div 82.0 ms, mahalanobis 82.8 ms, mc_dropout_std 1240.1 ms, valid_entropy 79.0 ms</text>
+<text x="28" y="860" font-size="10" fill="#6b7280">Source: runs/v22/h1_3seed_live/{l4,a100}/, runs/v22/cheap_uncertainty/cheap_uncertainty.json, runs/v22/live_cheap_uncert/, runs/v2/selective_5060ti/; SHA-256 in figures_manifest.json</text>
+</svg>

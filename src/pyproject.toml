@@ -1,0 +1,35 @@
+[project]
+name = "tiny-rsi"
+version = "0.1.0"
+license = { text = "MIT" }
+description = "Schedule-JEPA world model + SIGReg + InvDyn over tinygrad OptOps schedules (tiny-rsi Tier 1)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "torch>=2.14,<2.15",
+  "numpy",
+  "lejepa",
+  "pylance",
+  "pyarrow",
+  "duckdb",
+  "lightgbm",
+  "scikit-learn",
+  "scipy",
+  "pytest",
+]
+
+[tool.uv]
+package = false
+
+# Blackwell (sm_120) wheels: PyTorch cu130 index (CUDA 13.0 runtime; driver 620.x / CUDA 13.5 compatible).
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu130" }
+# lejepa is not on PyPI; pinned to upstream commit.
+lejepa = { git = "https://github.com/galilai-group/lejepa", rev = "c293d291ca87cd4fddee9d3fffe4e914c7272052" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,16 @@
+{
+  "dpi": 240,
+  "figures": [
+    {
+      "name": "fig16_v31_baselines_and_ssl",
+      "nonfinite": false,
+      "png_sha256": "7860b06534e3c53e661a57195a64c0ef5fa7e3c8518defe8e491151e228712b0",
+      "svg_sha256": "af0b1db954f3a250abf5b0fc0ca2b0b7491a1f45151c60829c798f603b5f70b3",
+      "text_overlaps": 0
+    }
+  ],
+  "matplotlib": "3.11.2",
+  "nonfinite": false,
+  "resvg_py": "0.5.0",
+  "text_overlaps": 0
+}

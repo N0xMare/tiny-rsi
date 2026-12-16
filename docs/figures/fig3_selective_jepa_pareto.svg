@@ -1,0 +1,342 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1180" viewBox="0 0 1500 1180" role="img" aria-labelledby="t d" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">Epistemic uncertainty and the live Selective-JEPA Pareto frontier across GPUs</title>
+<desc id="d">Offline risk-coverage abstention curves from latent divergence, and live speedup vs wall-time per GPU target.</desc>
+<rect x="0" y="0" width="1500" height="1180" fill="#ffffff"/>
+<text x="28" y="36" font-size="20" fill="#111827" font-weight="700">Epistemic uncertainty → selective compute: latent divergence flags risky picks; Selective-JEPA spends search only where needed</text>
+<text x="28" y="58" font-size="12.5" fill="#4b5563">A: offline, n=881 test-OOD kernels, abstain on the highest-divergence kernels (rank-matched coverage). B–E: live geomean speedup vs heuristic.py vs total search wall-time as % of BEAM=4 on the same kernels, per GPU (recomputed per kernel).</text>
+<text x="28" y="75" font-size="12.5" fill="#4b5563">Selective = calibrated threshold on top-1 latent divergence (q90/q95 of validation divergence): expand_k widens top-K, escalate-BEAM hands the kernel to BEAM=4.</text>
+<text x="28" y="144" font-size="15" fill="#111827" font-weight="800">A</text>
+<text x="48" y="144" font-size="14.5" fill="#111827" font-weight="650">Risk–coverage: residual regret on covered kernels</text>
+<line x1="96" y1="512" x2="526" y2="512" stroke="#e5e7eb" stroke-width="1"/>
+<text x="89" y="516" font-size="11" fill="#4b5563" text-anchor="end">0.00</text>
+<line x1="96" y1="446" x2="526" y2="446" stroke="#e5e7eb" stroke-width="1"/>
+<text x="89" y="450" font-size="11" fill="#4b5563" text-anchor="end">0.05</text>
+<line x1="96" y1="380" x2="526" y2="380" stroke="#e5e7eb" stroke-width="1"/>
+<text x="89" y="384" font-size="11" fill="#4b5563" text-anchor="end">0.10</text>
+<line x1="96" y1="314" x2="526" y2="314" stroke="#e5e7eb" stroke-width="1"/>
+<text x="89" y="318" font-size="11" fill="#4b5563" text-anchor="end">0.15</text>
+<line x1="96" y1="248" x2="526" y2="248" stroke="#e5e7eb" stroke-width="1"/>
+<text x="89" y="252" font-size="11" fill="#4b5563" text-anchor="end">0.20</text>
+<line x1="96" y1="182" x2="526" y2="182" stroke="#e5e7eb" stroke-width="1"/>
+<text x="89" y="186" font-size="11" fill="#4b5563" text-anchor="end">0.25</text>
+<text x="48" y="347" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="500" transform="rotate(-90 48 347)">mean top-1 regret on covered kernels ↓</text>
+<line x1="128.09" y1="182" x2="128.09" y2="512" stroke="#e5e7eb" stroke-width="1"/>
+<text x="128.09" y="528" font-size="11" fill="#4b5563" text-anchor="middle">40%</text>
+<line x1="192.27" y1="182" x2="192.27" y2="512" stroke="#e5e7eb" stroke-width="1"/>
+<text x="192.27" y="528" font-size="11" fill="#4b5563" text-anchor="middle">50%</text>
+<line x1="256.45" y1="182" x2="256.45" y2="512" stroke="#e5e7eb" stroke-width="1"/>
+<text x="256.45" y="528" font-size="11" fill="#4b5563" text-anchor="middle">60%</text>
+<line x1="320.63" y1="182" x2="320.63" y2="512" stroke="#e5e7eb" stroke-width="1"/>
+<text x="320.63" y="528" font-size="11" fill="#4b5563" text-anchor="middle">70%</text>
+<line x1="384.81" y1="182" x2="384.81" y2="512" stroke="#e5e7eb" stroke-width="1"/>
+<text x="384.81" y="528" font-size="11" fill="#4b5563" text-anchor="middle">80%</text>
+<line x1="448.99" y1="182" x2="448.99" y2="512" stroke="#e5e7eb" stroke-width="1"/>
+<text x="448.99" y="528" font-size="11" fill="#4b5563" text-anchor="middle">90%</text>
+<line x1="513.16" y1="182" x2="513.16" y2="512" stroke="#e5e7eb" stroke-width="1"/>
+<text x="513.16" y="528" font-size="11" fill="#4b5563" text-anchor="middle">100%</text>
+<text x="311" y="548" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="500">coverage (fraction of OOD kernels the model answers)</text>
+<line x1="96" y1="298.14" x2="526" y2="298.14" stroke="#64748b" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M191.9 403.64 L320.85 375.76 L384.95 357.45 L449.06 332.84 L513.16 298.14" fill="none" stroke="#1d4ed8" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="191.9" cy="403.64" r="4.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="320.85" cy="375.76" r="4.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="384.95" cy="357.45" r="4.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="449.06" cy="332.84" r="4.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="513.16" cy="298.14" r="4.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+<path d="M191.9 405.75 L320.85 384.65 L384.95 373.84 L449.06 366.16 L513.16 343.52" fill="none" stroke="#0ea5e9" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M187.68 401.52 L196.13 401.52 L196.13 409.97 L187.68 409.97 Z" fill="#0ea5e9" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M316.62 380.43 L325.07 380.43 L325.07 388.88 L316.62 388.88 Z" fill="#0ea5e9" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M380.73 369.61 L389.18 369.61 L389.18 378.06 L380.73 378.06 Z" fill="#0ea5e9" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M444.83 361.94 L453.28 361.94 L453.28 370.38 L444.83 370.38 Z" fill="#0ea5e9" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M508.94 339.29 L517.39 339.29 L517.39 347.74 L508.94 347.74 Z" fill="#0ea5e9" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M191.9 338.25 L320.85 316.77 L384.95 311.19 L449.06 288.41 L513.16 249.89" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="191.9" y1="360.37" x2="191.9" y2="316.13" stroke="#0f766e" stroke-width="1.3"/>
+<path d="M191.9 332.73 L197.18 342.09 L186.62 342.09 Z" fill="#0f766e" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="320.85" y1="327.47" x2="320.85" y2="306.08" stroke="#0f766e" stroke-width="1.3"/>
+<path d="M320.85 311.25 L326.13 320.61 L315.57 320.61 Z" fill="#0f766e" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="384.95" y1="322.6" x2="384.95" y2="299.79" stroke="#0f766e" stroke-width="1.3"/>
+<path d="M384.95 305.67 L390.23 315.03 L379.67 315.03 Z" fill="#0f766e" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="449.06" y1="297.25" x2="449.06" y2="279.56" stroke="#0f766e" stroke-width="1.3"/>
+<path d="M449.06 282.89 L454.34 292.25 L443.78 292.25 Z" fill="#0f766e" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="513.16" y1="268.65" x2="513.16" y2="231.13" stroke="#0f766e" stroke-width="1.3"/>
+<path d="M513.16 244.37 L518.44 253.73 L507.88 253.73 Z" fill="#0f766e" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="96" y1="512" x2="526" y2="512" stroke="#9ca3af" stroke-width="1.2"/>
+<line x1="96" y1="182" x2="96" y2="512" stroke="#9ca3af" stroke-width="1.2"/>
+<circle cx="53" cy="564.75" r="5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+<text x="67" y="568" font-size="10.5" fill="#111827">Graph-JEPA latent-rollout divergence</text>
+<path d="M48.6 576.35 L57.4 576.35 L57.4 585.15 L48.6 585.15 Z" fill="#0ea5e9" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="67" y="584" font-size="10.5" fill="#111827">Graph-JEPA encoder-mode divergence</text>
+<path d="M53 591 L58.5 600.75 L47.5 600.75 Z" fill="#0f766e" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="67" y="600" font-size="10.5" fill="#111827">JEPA_SSL_finetune f=0.25 (mean ± std, 3 seeds)</text>
+<line x1="46" y1="612.75" x2="62" y2="612.75" stroke="#64748b" stroke-width="2.4" stroke-dasharray="5 3"/>
+<text x="67" y="616" font-size="10.5" fill="#111827">random abstention (= full-coverage mean 0.162)</text>
+<rect x="246.7" y="192" width="271.3" height="38" fill="#ffffff" rx="6" stroke="#e5e7eb" stroke-width="1" fill-opacity="0.95"/>
+<text x="254.7" y="208" font-size="10" fill="#4b5563">AURC 0.0871 vs random 0.1620 (oracle 0.0206)</text>
+<text x="254.7" y="223" font-size="10" fill="#4b5563">rel. gain 46.2% · 95% CI [0.0546, 0.0969] · p=0.0004</text>
+<text x="620" y="144" font-size="15" fill="#111827" font-weight="800">B</text>
+<text x="640" y="144" font-size="14.5" fill="#111827" font-weight="650">Live search configs per GPU: geomean speedup · wall % of BEAM=4</text>
+<text x="640" y="174" font-size="11" fill="#4b5563" font-weight="700">#</text>
+<text x="664" y="174" font-size="11" fill="#4b5563" font-weight="700">search config (tag from search_bench JSON)</text>
+<text x="1170" y="174" font-size="11" fill="#4b5563" text-anchor="end" font-weight="700">RTX 5060 Ti (n=60)</text>
+<text x="1320" y="174" font-size="11" fill="#4b5563" text-anchor="end" font-weight="700">Colab L4 (n=60)</text>
+<text x="1470" y="174" font-size="11" fill="#4b5563" text-anchor="end" font-weight="700">Colab A100 (n=60)</text>
+<line x1="640" y1="180" x2="1474" y2="180" stroke="#e5e7eb" stroke-width="1"/>
+<circle cx="647" cy="192" r="6.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+<text x="664" y="196" font-size="10.5" fill="#111827">Graph-JEPA K=8</text>
+<text x="1170" y="196" font-size="10.5" fill="#0f766e" text-anchor="end" font-weight="700">3.539× · 18.4%</text>
+<text x="1320" y="196" font-size="10.5" fill="#111827" text-anchor="end">2.586× · 21.5%</text>
+<text x="1470" y="196" font-size="10.5" fill="#0f766e" text-anchor="end" font-weight="700">2.978× · 27.5%</text>
+<circle cx="647" cy="211" r="6.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+<text x="664" y="215" font-size="10.5" fill="#111827">Graph-JEPA K=4</text>
+<text x="1170" y="215" font-size="10.5" fill="#0f766e" text-anchor="end" font-weight="700">3.438× · 12.3%</text>
+<text x="1320" y="215" font-size="10.5" fill="#0f766e" text-anchor="end" font-weight="700">2.626× · 15.1%</text>
+<text x="1470" y="215" font-size="10.5" fill="#0f766e" text-anchor="end" font-weight="700">2.764× · 19.8%</text>
+<path d="M647 222.53 L654.15 235.2 L639.85 235.2 Z" fill="#0ea5e9" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="664" y="234" font-size="10.5" fill="#111827">JEPA_SSL_ft K=4</text>
+<text x="1170" y="234" font-size="10.5" fill="#111827" text-anchor="end">2.993× · 13.6%</text>
+<text x="1320" y="234" font-size="10.5" fill="#111827" text-anchor="end">2.364× · 15.9%</text>
+<text x="1470" y="234" font-size="10.5" fill="#111827" text-anchor="end">2.328× · 23.3%</text>
+<path d="M647 241.53 L654.15 254.2 L639.85 254.2 Z" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="664" y="253" font-size="10.5" fill="#111827">V2-B MultiStep encoder_score K=4</text>
+<text x="1170" y="253" font-size="10.5" fill="#111827" text-anchor="end">3.136× · 12.7%</text>
+<text x="1320" y="253" font-size="10.5" fill="#111827" text-anchor="end">2.355× · 14.8%</text>
+<text x="1470" y="253" font-size="10.5" fill="#111827" text-anchor="end">2.546× · 19.4%</text>
+<path d="M647 260.52 L654.15 273.2 L639.85 273.2 Z" fill="#db2777" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="664" y="272" font-size="10.5" fill="#111827">V2-B MultiStep latent_rollout K=4</text>
+<text x="1170" y="272" font-size="10.5" fill="#0f766e" text-anchor="end" font-weight="700">2.970× · 8.1%</text>
+<text x="1320" y="272" font-size="10.5" fill="#0f766e" text-anchor="end" font-weight="700">2.408× · 11.2%</text>
+<text x="1470" y="272" font-size="10.5" fill="#0f766e" text-anchor="end" font-weight="700">2.594× · 13.9%</text>
+<path d="M641.28 281.28 L652.72 281.28 L652.72 292.72 L641.28 292.72 Z" fill="#d97706" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="664" y="291" font-size="10.5" fill="#111827">B2_AB2 K=8</text>
+<text x="1170" y="291" font-size="10.5" fill="#111827" text-anchor="end">3.486× · 26.0%</text>
+<text x="1320" y="291" font-size="10.5" fill="#111827" text-anchor="end">2.406× · 35.3%</text>
+<text x="1470" y="291" font-size="10.5" fill="#111827" text-anchor="end">2.547× · 47.7%</text>
+<path d="M641.28 300.28 L652.72 300.28 L652.72 311.72 L641.28 311.72 Z" fill="#d97706" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="664" y="310" font-size="10.5" fill="#111827">B2_AB2 K=4</text>
+<text x="1170" y="310" font-size="10.5" fill="#111827" text-anchor="end">3.297× · 16.7%</text>
+<text x="1320" y="310" font-size="10.5" fill="#111827" text-anchor="end">2.246× · 21.8%</text>
+<text x="1470" y="310" font-size="10.5" fill="#111827" text-anchor="end">2.232× · 29.7%</text>
+<path d="M647 317.2 L654.8 325 L647 332.8 L639.2 325 Z" fill="#0f766e" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="664" y="329" font-size="10.5" fill="#111827">Graph-JEPA K=4 + Sel. escalate-BEAM q90</text>
+<text x="1170" y="329" font-size="10.5" fill="#111827" text-anchor="end">3.286× · 73.8%</text>
+<text x="1320" y="329" font-size="10.5" fill="#6b7280" text-anchor="end">–</text>
+<text x="1470" y="329" font-size="10.5" fill="#6b7280" text-anchor="end">–</text>
+<path d="M647 336.2 L654.8 344 L647 351.8 L639.2 344 Z" fill="#0f766e" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="664" y="348" font-size="10.5" fill="#111827">Graph-JEPA K=4 + Sel. escalate-BEAM q95</text>
+<text x="1170" y="348" font-size="10.5" fill="#111827" text-anchor="end">3.241× · 58.4%</text>
+<text x="1320" y="348" font-size="10.5" fill="#6b7280" text-anchor="end">–</text>
+<text x="1470" y="348" font-size="10.5" fill="#6b7280" text-anchor="end">–</text>
+<path d="M647 355.2 L654.8 363 L647 370.8 L639.2 363 Z" fill="#0f766e" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="664" y="367" font-size="10.5" fill="#111827">Graph-JEPA K=4 + Sel. expand_k q90</text>
+<text x="1170" y="367" font-size="10.5" fill="#0f766e" text-anchor="end" font-weight="700">3.538× · 17.6%</text>
+<text x="1320" y="367" font-size="10.5" fill="#111827" text-anchor="end">2.592× · 20.3%</text>
+<text x="1470" y="367" font-size="10.5" fill="#0f766e" text-anchor="end" font-weight="700">2.842× · 25.6%</text>
+<path d="M647 374.2 L654.8 382 L647 389.8 L639.2 382 Z" fill="#0f766e" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="664" y="386" font-size="10.5" fill="#111827">Graph-JEPA K=4 + Sel. expand_k q95</text>
+<text x="1170" y="386" font-size="10.5" fill="#0f766e" text-anchor="end" font-weight="700">3.501× · 16.0%</text>
+<text x="1320" y="386" font-size="10.5" fill="#111827" text-anchor="end">2.624× · 20.1%</text>
+<text x="1470" y="386" font-size="10.5" fill="#111827" text-anchor="end">2.687× · 25.0%</text>
+<path d="M647 393.2 L654.8 401 L647 408.8 L639.2 401 Z" fill="#0f766e" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="664" y="405" font-size="10.5" fill="#111827">Graph-JEPA lat. K=4 + Sel. escalate-BEAM q90</text>
+<text x="1170" y="405" font-size="10.5" fill="#111827" text-anchor="end">3.114× · 70.8%</text>
+<text x="1320" y="405" font-size="10.5" fill="#6b7280" text-anchor="end">–</text>
+<text x="1470" y="405" font-size="10.5" fill="#6b7280" text-anchor="end">–</text>
+<path d="M647 412.2 L654.8 420 L647 427.8 L639.2 420 Z" fill="#db2777" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="664" y="424" font-size="10.5" fill="#111827">JEPA_SSL_ft K=4 + Sel. escalate-BEAM q90</text>
+<text x="1170" y="424" font-size="10.5" fill="#111827" text-anchor="end">3.209× · 74.3%</text>
+<text x="1320" y="424" font-size="10.5" fill="#6b7280" text-anchor="end">–</text>
+<text x="1470" y="424" font-size="10.5" fill="#6b7280" text-anchor="end">–</text>
+<path d="M647 431.2 L654.8 439 L647 446.8 L639.2 439 Z" fill="#db2777" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="664" y="443" font-size="10.5" fill="#111827">JEPA_SSL_ft K=4 + Sel. expand_k q90</text>
+<text x="1170" y="443" font-size="10.5" fill="#111827" text-anchor="end">3.151× · 18.3%</text>
+<text x="1320" y="443" font-size="10.5" fill="#111827" text-anchor="end">2.394× · 21.5%</text>
+<text x="1470" y="443" font-size="10.5" fill="#111827" text-anchor="end">2.419× · 30.7%</text>
+<path d="M647 449.55 L649.1 455.11 L655.04 455.39 L650.4 459.1 L651.97 464.84 L647 461.57 L642.03 464.84 L643.6 459.1 L638.96 455.39 L644.9 455.11 Z" fill="#64748b" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="664" y="462" font-size="10.5" fill="#111827">BEAM=4 (tinygrad stock search, valid kernels)</text>
+<text x="1170" y="462" font-size="10.5" fill="#111827" text-anchor="end">3.037× · 100.0%</text>
+<text x="1320" y="462" font-size="10.5" fill="#0f766e" text-anchor="end" font-weight="700">2.807× · 100.0%</text>
+<text x="1470" y="462" font-size="10.5" fill="#0f766e" text-anchor="end" font-weight="700">3.311× · 100.0%</text>
+<text x="640" y="485" font-size="10" fill="#6b7280" font-style="italic">bold teal = on that GPU's Pareto front (nothing both faster and cheaper); marker ids in the scatter panels = row order above</text>
+<text x="36" y="636" font-size="15" fill="#111827" font-weight="800">C</text>
+<text x="56" y="636" font-size="14.5" fill="#111827" font-weight="650">RTX 5060 Ti · n=60 · BEAM=4 valid 58</text>
+<line x1="96" y1="962" x2="490.67" y2="962" stroke="#e5e7eb" stroke-width="1"/>
+<text x="89" y="966" font-size="11" fill="#4b5563" text-anchor="end">2.8×</text>
+<line x1="96" y1="902" x2="490.67" y2="902" stroke="#e5e7eb" stroke-width="1"/>
+<text x="89" y="906" font-size="11" fill="#4b5563" text-anchor="end">3.0×</text>
+<line x1="96" y1="842" x2="490.67" y2="842" stroke="#e5e7eb" stroke-width="1"/>
+<text x="89" y="846" font-size="11" fill="#4b5563" text-anchor="end">3.2×</text>
+<line x1="96" y1="782" x2="490.67" y2="782" stroke="#e5e7eb" stroke-width="1"/>
+<text x="89" y="786" font-size="11" fill="#4b5563" text-anchor="end">3.4×</text>
+<line x1="96" y1="722" x2="490.67" y2="722" stroke="#e5e7eb" stroke-width="1"/>
+<text x="89" y="726" font-size="11" fill="#4b5563" text-anchor="end">3.6×</text>
+<line x1="96" y1="662" x2="490.67" y2="662" stroke="#e5e7eb" stroke-width="1"/>
+<text x="89" y="666" font-size="11" fill="#4b5563" text-anchor="end">3.8×</text>
+<text x="48" y="812" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="500" transform="rotate(-90 48 812)">geomean speedup ↑</text>
+<line x1="96" y1="662" x2="96" y2="962" stroke="#e5e7eb" stroke-width="1"/>
+<text x="96" y="978" font-size="11" fill="#4b5563" text-anchor="middle">0%</text>
+<line x1="174.93" y1="662" x2="174.93" y2="962" stroke="#e5e7eb" stroke-width="1"/>
+<text x="174.93" y="978" font-size="11" fill="#4b5563" text-anchor="middle">25%</text>
+<line x1="253.87" y1="662" x2="253.87" y2="962" stroke="#e5e7eb" stroke-width="1"/>
+<text x="253.87" y="978" font-size="11" fill="#4b5563" text-anchor="middle">50%</text>
+<line x1="332.8" y1="662" x2="332.8" y2="962" stroke="#e5e7eb" stroke-width="1"/>
+<text x="332.8" y="978" font-size="11" fill="#4b5563" text-anchor="middle">75%</text>
+<line x1="411.73" y1="662" x2="411.73" y2="962" stroke="#e5e7eb" stroke-width="1"/>
+<text x="411.73" y="978" font-size="11" fill="#4b5563" text-anchor="middle">100%</text>
+<line x1="490.67" y1="662" x2="490.67" y2="962" stroke="#e5e7eb" stroke-width="1"/>
+<text x="490.67" y="978" font-size="11" fill="#4b5563" text-anchor="middle">125%</text>
+<text x="293.33" y="998" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="500">wall-time, % of BEAM=4 ←</text>
+<path d="M121.57 911.15 L134.95 911.15 L134.95 770.58 L146.39 770.58 L146.39 751.56 L151.49 751.56 L151.49 740.65 L154.04 740.65 L154.04 740.28" fill="none" stroke="#0f766e" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<circle cx="121.57" cy="911.15" r="11" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+<path d="M121.57 902.87 L129.49 916.91 L113.65 916.91 Z" fill="#db2777" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M138.89 895.9 L146.81 909.94 L130.97 909.94 Z" fill="#0ea5e9" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M411.73 881.45 L414.06 887.6 L420.64 887.92 L415.5 892.03 L417.24 898.38 L411.73 894.77 L406.23 898.38 L407.97 892.03 L402.83 887.92 L409.41 887.6 Z" fill="#64748b" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M319.51 859.15 L328.15 867.79 L319.51 876.43 L310.87 867.79 Z" fill="#0f766e" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M136.24 852.97 L144.16 867.01 L128.32 867.01 Z" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M153.63 848.16 L162.27 856.8 L153.63 865.44 L144.99 856.8 Z" fill="#db2777" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M330.53 830.7 L339.17 839.34 L330.53 847.98 L321.89 839.34 Z" fill="#db2777" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M280.54 821.12 L289.18 829.76 L280.54 838.4 L271.9 829.76 Z" fill="#0f766e" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M329.14 807.7 L337.78 816.34 L329.14 824.98 L320.5 816.34 Z" fill="#0f766e" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M142.43 806.57 L155.1 806.57 L155.1 819.24 L142.43 819.24 Z" fill="#d97706" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<circle cx="134.95" cy="770.58" r="11" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+<circle cx="134.95" cy="770.58" r="7.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+<path d="M171.9 749.9 L184.57 749.9 L184.57 762.57 L171.9 762.57 Z" fill="#d97706" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<circle cx="146.39" cy="751.56" r="11" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+<path d="M146.39 742.92 L155.03 751.56 L146.39 760.2 L137.75 751.56 Z" fill="#0f766e" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<circle cx="151.49" cy="740.65" r="11" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+<path d="M151.49 732.01 L160.13 740.65 L151.49 749.29 L142.85 740.65 Z" fill="#0f766e" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<circle cx="154.04" cy="740.28" r="11" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+<circle cx="154.04" cy="740.28" r="7.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+<text x="166.04" y="744.28" font-size="10" fill="#1d4ed8" font-weight="700">1</text>
+<text x="139.49" y="744.65" font-size="10" fill="#0f766e" text-anchor="end" font-weight="700">10</text>
+<text x="146.39" y="738.56" font-size="10" fill="#0f766e" text-anchor="middle" font-weight="700">11</text>
+<text x="146.95" y="774.58" font-size="10" fill="#1d4ed8" font-weight="700">2</text>
+<text x="133.57" y="915.15" font-size="10" fill="#db2777" font-weight="700">5</text>
+<text x="190.23" y="760.24" font-size="10" fill="#d97706" font-weight="700">6</text>
+<text x="160.77" y="816.9" font-size="10" fill="#d97706" font-weight="700">7</text>
+<text x="341.14" y="820.34" font-size="10" fill="#0f766e" font-weight="700">8</text>
+<text x="292.54" y="833.76" font-size="10" fill="#0f766e" font-weight="700">9</text>
+<text x="342.53" y="843.34" font-size="10" fill="#db2777" font-weight="700">13</text>
+<text x="165.63" y="860.8" font-size="10" fill="#db2777" font-weight="700">14</text>
+<text x="148.24" y="865.25" font-size="10" fill="#7c3aed" font-weight="700">4</text>
+<text x="331.51" y="871.79" font-size="10" fill="#0f766e" font-weight="700">12</text>
+<text x="423.73" y="894.81" font-size="10" fill="#64748b" font-weight="700">B4</text>
+<text x="150.89" y="908.18" font-size="10" fill="#0ea5e9" font-weight="700">3</text>
+<line x1="96" y1="962" x2="490.67" y2="962" stroke="#9ca3af" stroke-width="1.2"/>
+<line x1="96" y1="662" x2="96" y2="962" stroke="#9ca3af" stroke-width="1.2"/>
+<text x="520.67" y="636" font-size="15" fill="#111827" font-weight="800">D</text>
+<text x="540.67" y="636" font-size="14.5" fill="#111827" font-weight="650">Colab L4 · n=60 · BEAM=4 valid 57</text>
+<line x1="580.67" y1="962" x2="975.33" y2="962" stroke="#e5e7eb" stroke-width="1"/>
+<text x="573.67" y="966" font-size="11" fill="#4b5563" text-anchor="end">2.0×</text>
+<line x1="580.67" y1="902" x2="975.33" y2="902" stroke="#e5e7eb" stroke-width="1"/>
+<text x="573.67" y="906" font-size="11" fill="#4b5563" text-anchor="end">2.2×</text>
+<line x1="580.67" y1="842" x2="975.33" y2="842" stroke="#e5e7eb" stroke-width="1"/>
+<text x="573.67" y="846" font-size="11" fill="#4b5563" text-anchor="end">2.4×</text>
+<line x1="580.67" y1="782" x2="975.33" y2="782" stroke="#e5e7eb" stroke-width="1"/>
+<text x="573.67" y="786" font-size="11" fill="#4b5563" text-anchor="end">2.6×</text>
+<line x1="580.67" y1="722" x2="975.33" y2="722" stroke="#e5e7eb" stroke-width="1"/>
+<text x="573.67" y="726" font-size="11" fill="#4b5563" text-anchor="end">2.8×</text>
+<line x1="580.67" y1="662" x2="975.33" y2="662" stroke="#e5e7eb" stroke-width="1"/>
+<text x="573.67" y="666" font-size="11" fill="#4b5563" text-anchor="end">3.0×</text>
+<line x1="580.67" y1="662" x2="580.67" y2="962" stroke="#e5e7eb" stroke-width="1"/>
+<text x="580.67" y="978" font-size="11" fill="#4b5563" text-anchor="middle">0%</text>
+<line x1="659.6" y1="662" x2="659.6" y2="962" stroke="#e5e7eb" stroke-width="1"/>
+<text x="659.6" y="978" font-size="11" fill="#4b5563" text-anchor="middle">25%</text>
+<line x1="738.53" y1="662" x2="738.53" y2="962" stroke="#e5e7eb" stroke-width="1"/>
+<text x="738.53" y="978" font-size="11" fill="#4b5563" text-anchor="middle">50%</text>
+<line x1="817.47" y1="662" x2="817.47" y2="962" stroke="#e5e7eb" stroke-width="1"/>
+<text x="817.47" y="978" font-size="11" fill="#4b5563" text-anchor="middle">75%</text>
+<line x1="896.4" y1="662" x2="896.4" y2="962" stroke="#e5e7eb" stroke-width="1"/>
+<text x="896.4" y="978" font-size="11" fill="#4b5563" text-anchor="middle">100%</text>
+<line x1="975.33" y1="662" x2="975.33" y2="962" stroke="#e5e7eb" stroke-width="1"/>
+<text x="975.33" y="978" font-size="11" fill="#4b5563" text-anchor="middle">125%</text>
+<text x="778" y="998" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="500">wall-time, % of BEAM=4 ←</text>
+<path d="M615.88 839.71 L628.25 839.71 L628.25 774.18 L896.4 774.18 L896.4 719.79" fill="none" stroke="#0f766e" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M643.05 881.88 L655.72 881.88 L655.72 894.55 L643.05 894.55 Z" fill="#d97706" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M627.35 847.34 L635.27 861.38 L619.43 861.38 Z" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M631.01 844.4 L638.93 858.44 L623.09 858.44 Z" fill="#0ea5e9" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M648.43 835.16 L657.07 843.8 L648.43 852.44 L639.79 843.8 Z" fill="#db2777" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M685.89 833.82 L698.57 833.82 L698.57 846.49 L685.89 846.49 Z" fill="#d97706" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<circle cx="615.88" cy="839.71" r="11" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+<path d="M615.88 831.43 L623.8 845.47 L607.96 845.47 Z" fill="#db2777" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<circle cx="648.39" cy="786.26" r="7.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+<path d="M644.73 775.76 L653.37 784.4 L644.73 793.04 L636.09 784.4 Z" fill="#0f766e" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M644.13 766.17 L652.77 774.81 L644.13 783.45 L635.49 774.81 Z" fill="#0f766e" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<circle cx="628.25" cy="774.18" r="11" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+<circle cx="628.25" cy="774.18" r="7.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="896.4" cy="719.79" r="11" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+<path d="M896.4 710.43 L898.73 716.58 L905.3 716.9 L900.17 721.01 L901.9 727.36 L896.4 723.75 L890.9 727.36 L892.63 721.01 L887.5 716.9 L894.07 716.58 Z" fill="#64748b" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="908.4" y="723.79" font-size="10" fill="#64748b" font-weight="700">B4</text>
+<text x="640.25" y="778.18" font-size="10" fill="#1d4ed8" font-weight="700">2</text>
+<text x="627.88" y="843.71" font-size="10" fill="#db2777" font-weight="700">5</text>
+<text x="656.13" y="778.81" font-size="10" fill="#0f766e" font-weight="700">11</text>
+<text x="632.73" y="788.4" font-size="10" fill="#0f766e" text-anchor="end" font-weight="700">10</text>
+<text x="648.39" y="806.26" font-size="10" fill="#1d4ed8" text-anchor="middle" font-weight="700">1</text>
+<text x="704.23" y="844.16" font-size="10" fill="#d97706" font-weight="700">6</text>
+<text x="660.43" y="847.8" font-size="10" fill="#db2777" font-weight="700">14</text>
+<text x="643.01" y="856.68" font-size="10" fill="#0ea5e9" font-weight="700">3</text>
+<text x="615.35" y="859.62" font-size="10" fill="#7c3aed" text-anchor="end" font-weight="700">4</text>
+<text x="661.39" y="892.21" font-size="10" fill="#d97706" font-weight="700">7</text>
+<line x1="580.67" y1="962" x2="975.33" y2="962" stroke="#9ca3af" stroke-width="1.2"/>
+<line x1="580.67" y1="662" x2="580.67" y2="962" stroke="#9ca3af" stroke-width="1.2"/>
+<text x="1005.33" y="636" font-size="15" fill="#111827" font-weight="800">E</text>
+<text x="1025.33" y="636" font-size="14.5" fill="#111827" font-weight="650">Colab A100 · n=60 · BEAM=4 valid 21</text>
+<line x1="1065.33" y1="962" x2="1460" y2="962" stroke="#e5e7eb" stroke-width="1"/>
+<text x="1058.33" y="966" font-size="11" fill="#4b5563" text-anchor="end">2.0×</text>
+<line x1="1065.33" y1="862" x2="1460" y2="862" stroke="#e5e7eb" stroke-width="1"/>
+<text x="1058.33" y="866" font-size="11" fill="#4b5563" text-anchor="end">2.5×</text>
+<line x1="1065.33" y1="762" x2="1460" y2="762" stroke="#e5e7eb" stroke-width="1"/>
+<text x="1058.33" y="766" font-size="11" fill="#4b5563" text-anchor="end">3.0×</text>
+<line x1="1065.33" y1="662" x2="1460" y2="662" stroke="#e5e7eb" stroke-width="1"/>
+<text x="1058.33" y="666" font-size="11" fill="#4b5563" text-anchor="end">3.5×</text>
+<line x1="1065.33" y1="662" x2="1065.33" y2="962" stroke="#e5e7eb" stroke-width="1"/>
+<text x="1065.33" y="978" font-size="11" fill="#4b5563" text-anchor="middle">0%</text>
+<line x1="1144.27" y1="662" x2="1144.27" y2="962" stroke="#e5e7eb" stroke-width="1"/>
+<text x="1144.27" y="978" font-size="11" fill="#4b5563" text-anchor="middle">25%</text>
+<line x1="1223.2" y1="662" x2="1223.2" y2="962" stroke="#e5e7eb" stroke-width="1"/>
+<text x="1223.2" y="978" font-size="11" fill="#4b5563" text-anchor="middle">50%</text>
+<line x1="1302.13" y1="662" x2="1302.13" y2="962" stroke="#e5e7eb" stroke-width="1"/>
+<text x="1302.13" y="978" font-size="11" fill="#4b5563" text-anchor="middle">75%</text>
+<line x1="1381.07" y1="662" x2="1381.07" y2="962" stroke="#e5e7eb" stroke-width="1"/>
+<text x="1381.07" y="978" font-size="11" fill="#4b5563" text-anchor="middle">100%</text>
+<line x1="1460" y1="662" x2="1460" y2="962" stroke="#e5e7eb" stroke-width="1"/>
+<text x="1460" y="978" font-size="11" fill="#4b5563" text-anchor="middle">125%</text>
+<text x="1262.67" y="998" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="500">wall-time, % of BEAM=4 ←</text>
+<path d="M1109.12 843.22 L1127.79 843.22 L1127.79 809.1 L1146.19 809.1 L1146.19 793.51 L1152.12 793.51 L1152.12 766.33 L1381.07 766.33 L1381.07 699.84" fill="none" stroke="#0f766e" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M1152.75 909.26 L1165.42 909.26 L1165.42 921.93 L1152.75 921.93 Z" fill="#d97706" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M1138.8 888.07 L1146.72 902.11 L1130.88 902.11 Z" fill="#0ea5e9" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M1162.39 869.56 L1171.03 878.2 L1162.39 886.84 L1153.75 878.2 Z" fill="#db2777" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M1126.52 844.46 L1134.44 858.5 L1118.6 858.5 Z" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M1209.56 846.26 L1222.23 846.26 L1222.23 858.93 L1209.56 858.93 Z" fill="#d97706" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<circle cx="1109.12" cy="843.22" r="11" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+<path d="M1109.12 834.94 L1117.04 848.98 L1101.2 848.98 Z" fill="#db2777" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M1144.19 815.99 L1152.83 824.63 L1144.19 833.27 L1135.55 824.63 Z" fill="#0f766e" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<circle cx="1127.79" cy="809.1" r="11" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+<circle cx="1127.79" cy="809.1" r="7.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="1146.19" cy="793.51" r="11" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+<path d="M1146.19 784.87 L1154.83 793.51 L1146.19 802.15 L1137.55 793.51 Z" fill="#0f766e" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<circle cx="1152.12" cy="766.33" r="11" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+<circle cx="1152.12" cy="766.33" r="7.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="1381.07" cy="699.84" r="11" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+<path d="M1381.07 690.48 L1383.39 696.63 L1389.97 696.95 L1384.83 701.06 L1386.57 707.41 L1381.07 703.8 L1375.56 707.41 L1377.3 701.06 L1372.16 696.95 L1378.74 696.63 Z" fill="#64748b" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="1393.07" y="703.84" font-size="10" fill="#64748b" font-weight="700">B4</text>
+<text x="1164.12" y="770.33" font-size="10" fill="#1d4ed8" font-weight="700">1</text>
+<text x="1158.19" y="797.51" font-size="10" fill="#0f766e" font-weight="700">10</text>
+<text x="1139.79" y="813.1" font-size="10" fill="#1d4ed8" font-weight="700">2</text>
+<text x="1121.12" y="847.22" font-size="10" fill="#db2777" font-weight="700">5</text>
+<text x="1156.19" y="828.63" font-size="10" fill="#0f766e" font-weight="700">11</text>
+<text x="1227.89" y="856.6" font-size="10" fill="#d97706" font-weight="700">6</text>
+<text x="1138.52" y="856.74" font-size="10" fill="#7c3aed" font-weight="700">4</text>
+<text x="1174.39" y="882.2" font-size="10" fill="#db2777" font-weight="700">14</text>
+<text x="1150.8" y="900.35" font-size="10" fill="#0ea5e9" font-weight="700">3</text>
+<text x="1171.09" y="919.59" font-size="10" fill="#d97706" font-weight="700">7</text>
+<line x1="1065.33" y1="962" x2="1460" y2="962" stroke="#9ca3af" stroke-width="1.2"/>
+<line x1="1065.33" y1="662" x2="1065.33" y2="962" stroke="#9ca3af" stroke-width="1.2"/>
+<text x="28" y="1022" font-size="11" fill="#4b5563">• RTX 5060 Ti: expand_k 3.538× @ 17.6% strictly dominates escalate-BEAM 3.286× @ 73.8% (escalated 33/60 test kernels vs 10% on val → over-escalation)</text>
+<text x="28" y="1038" font-size="11" fill="#4b5563">• RTX 5060 Ti: expand_k 3.501× @ 16.0% strictly dominates escalate-BEAM 3.241× @ 58.4% (escalated 28/60 test kernels vs 5% on val → over-escalation)</text>
+<text x="28" y="1054" font-size="11" fill="#4b5563">• RTX 5060 Ti: Graph-JEPA K=4 + Sel. expand_k q95 3.501× @ 16.0% strictly dominates B2_AB2 K=8 3.486× @ 26.0% (+0.4% geomean, 38.7% less wall)</text>
+<text x="28" y="1070" font-size="11" fill="#4b5563">• RTX 5060 Ti: V2-B open-loop latent_rollout 2.970× @ 8.1% (159 s) vs B2_AB2 K=8 3.486× @ 26.0% → 3.22× less wall-clock</text>
+<text x="28" y="1086" font-size="11" fill="#4b5563">• Colab L4: Graph-JEPA K=4 + Sel. expand_k q95 2.624× @ 20.1% strictly dominates B2_AB2 K=8 2.406× @ 35.3% (+9.1% geomean, 43.1% less wall)</text>
+<text x="28" y="1102" font-size="11" fill="#4b5563">• Colab L4: V2-B open-loop latent_rollout 2.408× @ 11.2% (416 s) vs B2_AB2 K=8 2.406× @ 35.3% → 3.17× less wall-clock</text>
+<text x="28" y="1118" font-size="11" fill="#4b5563">• Colab A100: Graph-JEPA K=4 + Sel. expand_k q95 2.687× @ 25.0% strictly dominates B2_AB2 K=8 2.547× @ 47.7% (+5.5% geomean, 47.6% less wall)</text>
+<text x="28" y="1134" font-size="11" fill="#4b5563">• Colab A100: V2-B open-loop latent_rollout 2.594× @ 13.9% (378 s) vs B2_AB2 K=8 2.547× @ 47.7% → 3.44× less wall-clock</text>
+<text x="28" y="1168" font-size="10" fill="#6b7280">Source: runs/track_c/abstention_analysis.json; runs/v2/selective_{5060ti,l4,a100}/search_bench_*.json + v1 K=4 refs (via build_benchmarks.collect_v2); SHA-256 in figures_manifest.json</text>
+</svg>

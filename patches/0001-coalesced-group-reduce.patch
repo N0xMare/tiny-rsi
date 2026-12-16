@@ -1,0 +1,71 @@
+From 3ec15738ee92d8a3f1df53bb4caf5dc84a62762f Mon Sep 17 00:00:00 2001
+From: n0x <54751288+N0xMare@users.noreply.github.com>
+Date: Sun, 13 Dec 2026 12:00:00 +0000
+Subject: [PATCH] heuristic: group coalesced long reductions with 64/16/divisor
+ threads, skip matvec for small outputs
+
+Medium outputs (<= 32768) whose reduce (>= 256) is unit-stride in every buffer that references it, and is not an outer product,
+now use a grouped (LOCAL) reduce:
+64 threads (two full warps) when the axis is >= 1024, else 16, else its largest divisor in [8, 63] instead of not grouping at all.
+Small outputs (<= 2048) with a reduce >= 1024 skip the matvec path and group instead (16-row matvec blocks underfill the device).
+Outer product = no reduce input's index covers every range of the other reduce inputs (X[m,k]*W[n,k]: 2D GEMMs, conv weight grads,
+batched attention @ V). Those keep master's UPCAST+LOCAL register tiling; GEMV (W[n,k]*x[k]), softmax/norm reductions still group.
+No tensor core change, no precision change (same accumulate dtype); QCOM keeps its old 240 threshold and no medium-output grouping.
+---
+ tinygrad/codegen/opt/heuristic.py | 26 ++++++++++++++++++++------
+ 1 file changed, 20 insertions(+), 6 deletions(-)
+
+diff --git a/tinygrad/codegen/opt/heuristic.py b/tinygrad/codegen/opt/heuristic.py
+index e71c8f42a..2f1a3fc0c 100644
+--- a/tinygrad/codegen/opt/heuristic.py
++++ b/tinygrad/codegen/opt/heuristic.py
+@@ -57,13 +57,19 @@ def hand_coded_optimizations(k:Scheduler) -> Scheduler:
+         if unit_stride_axes_mul_4 and (axis:=unit_stride_axes_mul_4[0]) in k.upcastable_dims(reduce=None):
+           k.apply_opt(Opt(OptOps.SPLIT, axis, (4, AxisType.UPCAST)))
+ 
++  # group small outputs, or medium outputs whose reduce is long and coalesced (unit-stride in every buffer referencing the axis)
++  # and not an outer product (2D GEMM): its reduce inputs index different output axes and want the UPCAST+LOCAL register tiling below
++  out_sz, red_sz = prod(k.full_shape[i] for i in k.upcastable_dims()), prod(k.full_shape[i] for i in k.upcastable_dims(reduce=True))
++  small_out = resolve(out_sz <= (240 if k.ren.target.device == "QCOM" else 2048), False)
++
+   # should use matvec - TODO: adjust/tune based on the wide vs tall/large vs small mat
++  # NOTE: small outputs with a long reduce skip matvec and group instead, matvec blocks of 16 rows would underfill the device
+   MV_BLOCKSIZE, MV_THREADS_PER_ROW, MV_ROWS_PER_THREAD = getenv("MV_BLOCKSIZE", 4), getenv("MV_THREADS_PER_ROW", 8), getenv("MV_ROWS_PER_THREAD", 4)
+   if k.ren.has_local and getenv("MV",1) != 0 and (MV_BLOCKSIZE > 1 or MV_THREADS_PER_ROW > 1 or MV_ROWS_PER_THREAD > 1) and  \
+     k.reduceop is not None and k.reduceop.arg[0] is Ops.ADD and len(k.full_shape) >= 2 and k.ren.has_shared and \
+     (mulop:=k.reduceop.src[0]).op is Ops.MUL and mulop.src[0].op is Ops.INDEX and mulop.src[1].op is Ops.INDEX:
+     idx0, idx1 = mulop.src[0].src[1].get_idx(), mulop.src[1].src[1].get_idx()
+-    if reduce_axes:=k.axes_of(AxisType.WEAK, reduce=True):
++    if (reduce_axes:=k.axes_of(AxisType.WEAK, reduce=True)) and not (small_out and resolve(red_sz >= 64*16, False)):
+       first_reduce_rng = k.rngs[reduce_axes[0]]
+       if any(u is first_reduce_rng for u in idx0.split_uop(Ops.ADD)) and all(r in idx1.ranges for r in idx0.ranges):
+         for global_idx in k.axes_of(AxisType.GLOBAL):
+@@ -78,12 +84,20 @@ def hand_coded_optimizations(k:Scheduler) -> Scheduler:
+             return k
+ 
+   # are we grouping? (requires local shape support)
+-  if resolve(prod(k.full_shape[i] for i in k.upcastable_dims()) <= (240 if k.ren.target.device == "QCOM" else 2048), False):
++  if small_out or (k.ren.target.device != "QCOM" and resolve(out_sz <= 32768, False) and resolve(red_sz >= 256, False)):
+     for axis in k.axes_of(AxisType.WEAK, reduce=True)[:3]:
+-      try:
+-        k.apply_opt(Opt(OptOps.SPLIT, axis, (16, AxisType.LOCAL, True)))
+-        break
+-      except KernelOptError: pass
++      if not small_out and not ((idxs:=[idx for b in k.bufs if k.rngs[axis] in (idx:=b.src[1].get_idx()).ranges]) and
++                                all(any(u is k.rngs[axis] for u in idx.split_uop(Ops.ADD)) for idx in idxs) and
++                                any(all(r in i.ranges for j in idxs for r in j.ranges) for i in idxs)): continue
++      # long reductions use a 64-thread group (two full warps) instead of a half-warp, each thread still reduces >= 16 elements
++      # if 16 does not divide the axis, fall back to its largest divisor below 64 instead of not grouping at all
++      fallback = [x for x in range(63, 7, -1) if k.rngs[axis].src[0].divides(x) is not None][:1]
++      for amt in ([64] if resolve(k.full_shape[axis] >= 64*16, False) else []) + [16] + fallback:
++        try:
++          k.apply_opt(Opt(OptOps.SPLIT, axis, (amt, AxisType.LOCAL, True)))
++          break
++        except KernelOptError: pass
++      if k.group_for_reduces: break
+ 
+   # no more opt if we are grouping
+   if k.group_for_reduces: return k
+-- 
+2.56.0
+

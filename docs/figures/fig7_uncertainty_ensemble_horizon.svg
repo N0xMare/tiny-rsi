@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="908" viewBox="0 0 1480 908" role="img" aria-labelledby="t d" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">v2.1-H2 uncertainty: 5-seed deep ensemble vs 1x JEPA divergence, and matched-horizon calibration of selective escalation</title>
+<desc id="d">Offline AURC per uncertainty signal on test_ood and virgin OOD; live escalation-rate and wall-time sweep over divergence normalisations; live speedup vs wall-time scatter.</desc>
+<rect x="0" y="0" width="1480" height="908" fill="#ffffff"/>
+<text x="28" y="36" font-size="20" fill="#111827" font-weight="700">v2.1-H2 — 5× deep ensemble vs 1× JEPA divergence, and fixing the selective-escalation horizon mismatch</text>
+<text x="28" y="58" font-size="12.5" fill="#4b5563">A: area under the risk-coverage curve (regret, lower is better); τ / normalisation calibrated on val only. Cost = forward passes relative to one model.</text>
+<text x="28" y="75" font-size="12.5" fill="#4b5563">B, C: live RTX 5060 Ti (sm_120), same 60 OOD kernels; wall time as % of the BEAM=4 search wall time on the same kernels.</text>
+<text x="40" y="132" font-size="15" fill="#111827" font-weight="800">A</text>
+<text x="60" y="132" font-size="14.5" fill="#111827" font-weight="650">Offline selective-prediction AURC by signal</text>
+<line x1="330" y1="162" x2="330" y2="354" stroke="#e5e7eb" stroke-width="1"/>
+<text x="330" y="370" font-size="11" fill="#4b5563" text-anchor="middle">0.00</text>
+<line x1="500.37" y1="162" x2="500.37" y2="354" stroke="#e5e7eb" stroke-width="1"/>
+<text x="500.37" y="370" font-size="11" fill="#4b5563" text-anchor="middle">0.05</text>
+<line x1="670.74" y1="162" x2="670.74" y2="354" stroke="#e5e7eb" stroke-width="1"/>
+<text x="670.74" y="370" font-size="11" fill="#4b5563" text-anchor="middle">0.10</text>
+<text x="565" y="390" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="500">AURC (regret, ↓)</text>
+<text x="320" y="178" font-size="10.5" fill="#111827" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">div[jepa_ab2]@own  [1×]</text>
+<rect x="330" y="165" width="296.81" height="8.5" fill="#1d4ed8" rx="1.5"/>
+<text x="630.81" y="172.5" font-size="9" fill="#4b5563">0.0871</text>
+<rect x="330" y="175" width="217.34" height="8.5" fill="#0f766e" rx="1.5"/>
+<text x="551.34" y="182.5" font-size="9" fill="#4b5563">0.0638</text>
+<text x="320" y="202" font-size="10.5" fill="#111827" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">div[jepa_ab2]@ens  [1×]</text>
+<rect x="330" y="189" width="233.46" height="8.5" fill="#1d4ed8" rx="1.5"/>
+<text x="567.46" y="196.5" font-size="9" fill="#4b5563">0.0685</text>
+<rect x="330" y="199" width="196.63" height="8.5" fill="#0f766e" rx="1.5"/>
+<text x="530.63" y="206.5" font-size="9" fill="#4b5563">0.0577</text>
+<text x="320" y="226" font-size="10.5" fill="#111827" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">ens_std@ens  [5×]</text>
+<rect x="330" y="213" width="260.04" height="8.5" fill="#1d4ed8" rx="1.5"/>
+<text x="594.04" y="220.5" font-size="9" fill="#4b5563">0.0763</text>
+<rect x="330" y="223" width="199.69" height="8.5" fill="#0f766e" rx="1.5"/>
+<text x="533.69" y="230.5" font-size="9" fill="#4b5563">0.0586</text>
+<text x="320" y="250" font-size="10.5" fill="#111827" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">ens_kernel_mean_std@ens  [5×]</text>
+<rect x="330" y="237" width="250.72" height="8.5" fill="#1d4ed8" rx="1.5"/>
+<text x="584.72" y="244.5" font-size="9" fill="#4b5563">0.0736</text>
+<rect x="330" y="247" width="177.31" height="8.5" fill="#0f766e" rx="1.5"/>
+<text x="511.31" y="254.5" font-size="9" fill="#4b5563">0.0520</text>
+<text x="320" y="274" font-size="10.5" fill="#111827" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">z(div[jepa_ab2])+z(ens_std)@own  [6×]</text>
+<rect x="330" y="261" width="283.91" height="8.5" fill="#1d4ed8" rx="1.5"/>
+<text x="617.91" y="268.5" font-size="9" fill="#4b5563">0.0833</text>
+<rect x="330" y="271" width="224.45" height="8.5" fill="#0f766e" rx="1.5"/>
+<text x="558.45" y="278.5" font-size="9" fill="#4b5563">0.0659</text>
+<text x="320" y="298" font-size="10.5" fill="#111827" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">z(div[jepa_ab2])+z(ens_std)@ens  [6×]</text>
+<rect x="330" y="285" width="239.05" height="8.5" fill="#1d4ed8" rx="1.5"/>
+<text x="573.05" y="292.5" font-size="9" fill="#4b5563">0.0702</text>
+<rect x="330" y="295" width="189.43" height="8.5" fill="#0f766e" rx="1.5"/>
+<text x="523.43" y="302.5" font-size="9" fill="#4b5563">0.0556</text>
+<text x="320" y="322" font-size="10.5" fill="#111827" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">jepa_ens_div@ens  [3×]</text>
+<rect x="330" y="309" width="228.42" height="8.5" fill="#1d4ed8" rx="1.5"/>
+<text x="562.42" y="316.5" font-size="9" fill="#4b5563">0.0670</text>
+<rect x="330" y="319" width="199.58" height="8.5" fill="#0f766e" rx="1.5"/>
+<text x="533.58" y="326.5" font-size="9" fill="#4b5563">0.0586</text>
+<text x="320" y="346" font-size="10.5" fill="#111827" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">random@ens  [0×]</text>
+<rect x="330" y="333" width="385.25" height="8.5" fill="#1d4ed8" rx="1.5"/>
+<text x="719.25" y="340.5" font-size="9" fill="#4b5563">0.1131</text>
+<rect x="330" y="343" width="254.11" height="8.5" fill="#0f766e" rx="1.5"/>
+<text x="588.11" y="350.5" font-size="9" fill="#4b5563">0.0746</text>
+<line x1="330" y1="354" x2="800" y2="354" stroke="#9ca3af" stroke-width="1.2"/>
+<line x1="330" y1="162" x2="330" y2="354" stroke="#9ca3af" stroke-width="1.2"/>
+<rect x="330" y="397" width="14" height="10" fill="#1d4ed8" rx="2"/>
+<text x="351" y="406" font-size="11" fill="#111827">test_ood (n=881)</text>
+<rect x="462.44" y="397" width="14" height="10" fill="#0f766e" rx="2"/>
+<text x="483.44" y="406" font-size="11" fill="#111827">virgin_ood (n=240)</text>
+<text x="40" y="428" font-size="10.5" fill="#4b5563">JEPA divergence vs ensemble std Spearman ρ: test_ood 0.48–0.57, virgin 0.57–0.73</text>
+<text x="900" y="132" font-size="15" fill="#111827" font-weight="800">B</text>
+<text x="920" y="132" font-size="14.5" fill="#111827" font-weight="650">Live escalate_beam4 (q0.90): divergence normalisation sweep</text>
+<line x1="960" y1="362" x2="1420" y2="362" stroke="#e5e7eb" stroke-width="1"/>
+<text x="953" y="366" font-size="11" fill="#4b5563" text-anchor="end">0%</text>
+<line x1="960" y1="322" x2="1420" y2="322" stroke="#e5e7eb" stroke-width="1"/>
+<text x="953" y="326" font-size="11" fill="#4b5563" text-anchor="end">20%</text>
+<line x1="960" y1="282" x2="1420" y2="282" stroke="#e5e7eb" stroke-width="1"/>
+<text x="953" y="286" font-size="11" fill="#4b5563" text-anchor="end">40%</text>
+<line x1="960" y1="242" x2="1420" y2="242" stroke="#e5e7eb" stroke-width="1"/>
+<text x="953" y="246" font-size="11" fill="#4b5563" text-anchor="end">60%</text>
+<line x1="960" y1="202" x2="1420" y2="202" stroke="#e5e7eb" stroke-width="1"/>
+<text x="953" y="206" font-size="11" fill="#4b5563" text-anchor="end">80%</text>
+<line x1="960" y1="162" x2="1420" y2="162" stroke="#e5e7eb" stroke-width="1"/>
+<text x="953" y="166" font-size="11" fill="#4b5563" text-anchor="end">100%</text>
+<text x="912" y="262" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="500" transform="rotate(-90 912 262)">% (kernels escalated / wall)</text>
+<rect x="982" y="252" width="34" height="110" fill="#7c3aed" rx="1.5"/>
+<text x="1002.4" y="248" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 1002.4 248)">55.0%</text>
+<rect x="1019" y="214.32" width="34" height="147.68" fill="#d97706" rx="1.5"/>
+<text x="1039.4" y="210.32" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 1039.4 210.32)">73.8%</text>
+<text x="1017.5" y="378" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">raw div (v2)</text>
+<text x="1017.5" y="391" font-size="10" fill="#6b7280" text-anchor="middle">3.286× GM</text>
+<rect x="1097" y="272" width="34" height="90" fill="#7c3aed" rx="1.5"/>
+<text x="1117.4" y="268" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 1117.4 268)">45.0%</text>
+<rect x="1134" y="243.72" width="34" height="118.28" fill="#d97706" rx="1.5"/>
+<text x="1154.4" y="239.72" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 1154.4 239.72)">59.1%</text>
+<text x="1132.5" y="378" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">matched-H sqrt</text>
+<text x="1132.5" y="391" font-size="10" fill="#6b7280" text-anchor="middle">3.247× GM</text>
+<rect x="1212" y="298.67" width="34" height="63.33" fill="#7c3aed" rx="1.5"/>
+<text x="1232.4" y="294.67" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 1232.4 294.67)">31.7%</text>
+<rect x="1249" y="251.92" width="34" height="110.08" fill="#d97706" rx="1.5"/>
+<text x="1269.4" y="247.92" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 1269.4 247.92)">55.0%</text>
+<text x="1247.5" y="378" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">matched-H linear</text>
+<text x="1247.5" y="391" font-size="10" fill="#6b7280" text-anchor="middle">3.239× GM</text>
+<rect x="1327" y="345.33" width="34" height="16.67" fill="#7c3aed" rx="1.5"/>
+<text x="1347.4" y="341.33" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 1347.4 341.33)">8.3%</text>
+<rect x="1364" y="321.36" width="34" height="40.64" fill="#d97706" rx="1.5"/>
+<text x="1384.4" y="317.36" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 1384.4 317.36)">20.3%</text>
+<text x="1362.5" y="378" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">per-step div/H</text>
+<text x="1362.5" y="391" font-size="10" fill="#6b7280" text-anchor="middle">3.448× GM</text>
+<line x1="960" y1="362" x2="1420" y2="362" stroke="#9ca3af" stroke-width="1.2"/>
+<line x1="960" y1="162" x2="960" y2="362" stroke="#9ca3af" stroke-width="1.2"/>
+<rect x="960" y="405" width="14" height="10" fill="#7c3aed" rx="2"/>
+<text x="981" y="414" font-size="11" fill="#111827">kernels escalated to BEAM=4 (%)</text>
+<rect x="1184.4" y="405" width="14" height="10" fill="#d97706" rx="2"/>
+<text x="1205.4" y="414" font-size="11" fill="#111827">wall time, % of BEAM=4</text>
+<text x="40" y="478" font-size="15" fill="#111827" font-weight="800">C</text>
+<text x="60" y="478" font-size="14.5" fill="#111827" font-weight="650">Live speedup vs search wall time (RTX 5060 Ti, n=60)</text>
+<line x1="110" y1="768.35" x2="870" y2="768.35" stroke="#e5e7eb" stroke-width="1"/>
+<text x="103" y="772.35" font-size="11" fill="#4b5563" text-anchor="end">3.10×</text>
+<line x1="110" y1="716.19" x2="870" y2="716.19" stroke="#e5e7eb" stroke-width="1"/>
+<text x="103" y="720.19" font-size="11" fill="#4b5563" text-anchor="end">3.20×</text>
+<line x1="110" y1="664.02" x2="870" y2="664.02" stroke="#e5e7eb" stroke-width="1"/>
+<text x="103" y="668.02" font-size="11" fill="#4b5563" text-anchor="end">3.30×</text>
+<line x1="110" y1="611.85" x2="870" y2="611.85" stroke="#e5e7eb" stroke-width="1"/>
+<text x="103" y="615.85" font-size="11" fill="#4b5563" text-anchor="end">3.40×</text>
+<line x1="110" y1="559.68" x2="870" y2="559.68" stroke="#e5e7eb" stroke-width="1"/>
+<text x="103" y="563.68" font-size="11" fill="#4b5563" text-anchor="end">3.50×</text>
+<text x="62" y="658" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="500" transform="rotate(-90 62 658)">geomean speedup vs heuristic</text>
+<line x1="110" y1="508" x2="110" y2="808" stroke="#e5e7eb" stroke-width="1"/>
+<text x="110" y="824" font-size="11" fill="#4b5563" text-anchor="middle">0%</text>
+<line x1="300.6" y1="508" x2="300.6" y2="808" stroke="#e5e7eb" stroke-width="1"/>
+<text x="300.6" y="824" font-size="11" fill="#4b5563" text-anchor="middle">20%</text>
+<line x1="491.2" y1="508" x2="491.2" y2="808" stroke="#e5e7eb" stroke-width="1"/>
+<text x="491.2" y="824" font-size="11" fill="#4b5563" text-anchor="middle">40%</text>
+<line x1="681.8" y1="508" x2="681.8" y2="808" stroke="#e5e7eb" stroke-width="1"/>
+<text x="681.8" y="824" font-size="11" fill="#4b5563" text-anchor="middle">60%</text>
+<text x="490" y="844" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="500">search wall time, % of BEAM=4</text>
+<circle cx="227.57" cy="592" r="6.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="269.27" cy="665.59" r="6.5" fill="#64748b" stroke="#ffffff" stroke-width="1.4"/>
+<path d="M279.47 533.58 L290.91 533.58 L290.91 545.02 L279.47 545.02 Z" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M352.49 561.33 L363.93 561.33 L363.93 572.77 L352.49 572.77 Z" fill="#64748b" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M277.5 532.48 L284.65 545.15 L270.35 545.15 Z" fill="#0f766e" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M262.09 551.12 L269.89 558.92 L262.09 566.72 L254.29 558.92 Z" fill="#0f766e" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<circle cx="813.7" cy="671.56" r="6.5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4"/>
+<path d="M661.31 689.18 L672.75 689.18 L672.75 700.62 L661.31 700.62 Z" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M415.7 760.55 L427.14 760.55 L427.14 771.99 L415.7 771.99 Z" fill="#d97706" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M427.68 697.13 L434.83 709.8 L420.53 709.8 Z" fill="#d97706" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M406.35 715.95 L414.15 723.75 L406.35 731.55 L398.55 723.75 Z" fill="#d97706" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M634.55 688.03 L642.35 695.83 L634.55 703.63 L626.75 695.83 Z" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M673.63 684.27 L680.78 696.95 L666.48 696.95 Z" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M303.64 578.19 L305.74 583.74 L311.68 584.03 L307.04 587.74 L308.61 593.47 L303.64 590.21 L298.67 593.47 L300.24 587.74 L295.61 584.03 L301.54 583.74 Z" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="110" y1="808" x2="870" y2="808" stroke="#9ca3af" stroke-width="1.2"/>
+<line x1="110" y1="508" x2="110" y2="808" stroke="#9ca3af" stroke-width="1.2"/>
+<circle cx="947" cy="508.75" r="5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+<text x="961" y="512" font-size="10.5" fill="#111827">JEPA_AB2 K=4 (v1) — 3.438× @ 12.3%</text>
+<circle cx="947" cy="527.75" r="5" fill="#64748b" stroke="#ffffff" stroke-width="1.4"/>
+<text x="961" y="531" font-size="10.5" fill="#111827">B2_AB2 K=4 (v1) — 3.297× @ 16.7%</text>
+<path d="M942.6 542.35 L951.4 542.35 L951.4 551.15 L942.6 551.15 Z" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="961" y="550" font-size="10.5" fill="#111827">JEPA_AB2 K=8 (v2) — 3.539× @ 18.4%</text>
+<path d="M942.6 561.35 L951.4 561.35 L951.4 570.15 L942.6 570.15 Z" fill="#64748b" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="961" y="569" font-size="10.5" fill="#111827">B2_AB2 K=8 (v2) — 3.486× @ 26.0%</text>
+<path d="M947 579 L952.5 588.75 L941.5 588.75 Z" fill="#0f766e" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="961" y="588" font-size="10.5" fill="#111827">Selective-JEPA expand_k q0.90 (v2) — 3.538× @ 17.6%</text>
+<path d="M947 597.75 L953 603.75 L947 609.75 L941 603.75 Z" fill="#0f766e" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="961" y="607" font-size="10.5" fill="#111827">Selective-JEPA expand_k q0.95 (v2) — 3.501× @ 16.0%</text>
+<circle cx="947" cy="622.75" r="5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4"/>
+<text x="961" y="626" font-size="10.5" fill="#111827">Selective-JEPA escalate_beam4 q0.90 raw div (v2) — 3.286× @ 73.8%</text>
+<path d="M942.6 637.35 L951.4 637.35 L951.4 646.15 L942.6 646.15 Z" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="961" y="645" font-size="10.5" fill="#111827">Selective-JEPA escalate_beam4 q0.95 raw div (v2) — 3.241× @ 58.4%</text>
+<path d="M942.6 656.35 L951.4 656.35 L951.4 665.15 L942.6 665.15 Z" fill="#d97706" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="961" y="664" font-size="10.5" fill="#111827">B2 deep ensemble x5 K=4 — 3.104× @ 32.7%</text>
+<path d="M947 674 L952.5 683.75 L941.5 683.75 Z" fill="#d97706" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="961" y="683" font-size="10.5" fill="#111827">B2 deep ensemble x5 K=4 expand_k q0.90 — 3.222× @ 33.3%</text>
+<path d="M947 692.75 L953 698.75 L947 704.75 L941 698.75 Z" fill="#d97706" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="961" y="702" font-size="10.5" fill="#111827">B2 deep ensemble x5 K=4 expand_k q0.95 — 3.185× @ 31.1%</text>
+<path d="M947 711.75 L953 717.75 L947 723.75 L941 717.75 Z" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="961" y="721" font-size="10.5" fill="#111827">escalate_beam4 matched-horizon linear q0.90 — 3.239× @ 55.0%</text>
+<path d="M947 731 L952.5 740.75 L941.5 740.75 Z" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="961" y="740" font-size="10.5" fill="#111827">escalate_beam4 matched-horizon sqrt q0.90 — 3.247× @ 59.1%</text>
+<path d="M947 749.25 L948.62 753.53 L953.18 753.74 L949.62 756.6 L950.82 761.01 L947 758.5 L943.18 761.01 L944.38 756.6 L940.82 753.74 L945.38 753.53 Z" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="961" y="759" font-size="10.5" fill="#111827">escalate_beam4 per-step div/H q0.90 — 3.448× @ 20.3%</text>
+<text x="28" y="896" font-size="10" fill="#6b7280">Source: runs/v21/h2_ensemble/ensemble_uncertainty.json, runs/v21/h2_live/search_bench_*.json, runs/v2/selective_5060ti/, runs/phase2/search_ab2/; SHA-256 in figures_manifest.json</text>
+</svg>

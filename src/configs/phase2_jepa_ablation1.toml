@@ -1,0 +1,45 @@
+# Phase 2 JEPA Ablation Round 1A: root-anchored 1:1 critic weight + step-delta loss + balanced SIGReg/InvDyn + val_critic_pred selection.
+[model]
+kind = "jepa"
+name = "jepa_ab1"
+eval_mode = "latent"
+
+[model.params]
+d_model = 256
+z_dim = 256
+layers = 4
+heads = 8
+ffn_mult = 3
+dropout = 0.1
+d_action = 128
+pred_hidden = 1024
+pred_blocks = 2
+head_hidden = 512
+lambda_sig = 0.015
+lambda_inv = 0.15
+lambda_val = 2.0
+lambda_pred = 1.0
+lambda_critic_true = 1.0
+lambda_step_delta = 1.0
+terminal_critic_only = true
+invdyn_label_smoothing = 0.05
+sig_num_slices = 1024
+sig_n_points = 17
+huber_delta = 1.0
+
+[data]
+backend_mode = "cuda_nvrtc"
+
+[train]
+seed = 42
+epochs = 40
+batch_size = 64
+lr = 3e-4
+weight_decay = 0.05
+warmup_frac = 0.05
+grad_clip = 1.0
+max_h = 4
+root_only = true
+select_metric = "val_critic_pred"
+monitor_ood = true
+gpu_guard = true

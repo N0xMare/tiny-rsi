@@ -1,0 +1,40 @@
+# Phase 2 JEPA world model (Worker 4A). GraphEncoder + ActionEncoder + LatentPredictor (H=1..4) + SIGReg + InvDyn + Critic.
+[model]
+kind = "jepa"
+name = "jepa"
+eval_mode = "latent"            # critic on rolled-out z_hat (latent_rollout); "encoder" = critic on E(G_{t+1})
+
+[model.params]
+d_model = 256
+z_dim = 256
+layers = 4
+heads = 8
+ffn_mult = 3
+dropout = 0.0
+d_action = 128
+pred_hidden = 1024
+pred_blocks = 2
+head_hidden = 512
+lambda_sig = 0.05
+lambda_inv = 0.5
+lambda_val = 1.0
+lambda_pred = 1.0
+lambda_critic_true = 0.5
+sig_num_slices = 1024
+sig_n_points = 17
+huber_delta = 1.0
+
+[data]
+backend_mode = "cuda_nvrtc"
+
+[train]
+seed = 42
+epochs = 40
+batch_size = 64
+lr = 3e-4
+weight_decay = 0.05
+warmup_frac = 0.05
+grad_clip = 1.0
+max_h = 4
+monitor_ood = true              # OOD regret is logged only; checkpoint selection uses val loss
+gpu_guard = true

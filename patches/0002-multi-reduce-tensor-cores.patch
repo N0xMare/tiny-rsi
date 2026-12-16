@@ -1,0 +1,52 @@
+From 3fe15f3fa0c184b1108aebd4bcff581df59ccc45 Mon Sep 17 00:00:00 2001
+From: n0x <54751288+N0xMare@users.noreply.github.com>
+Date: Sun, 13 Dec 2026 12:00:00 +0000
+Subject: [PATCH] heuristic: multi-reduce tensor cores when >= 32 globals
+ remain on >= 1024 FMA TC tiles
+
+Kernels with multiple reduce axes (convs, batched K, fused SwiGLU) also try TC_OPT=0 tensor cores, kept only if the result still has
+>= 32 global work groups. Gated on hardware capability, not device name: any(prod(tc.dims) >= 1024 for tc in k.ren.tensor_cores) is
+true for NVIDIA sm_75+ (mma m16n8k8 = 1024, m16n8k16 = 2048 FMAs) and AMD RDNA3/RDNA4/CDNA (16x16x16 = 4096), false for Apple7+
+simdgroup_matrix (8x8x8 = 512) and renderers without tensor cores, which keep the old behaviour. TC dtypes are unchanged (TC_OPT=0
+still only matches direct loads), output dtype unchanged.
+---
+ tinygrad/codegen/opt/heuristic.py | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/tinygrad/codegen/opt/heuristic.py b/tinygrad/codegen/opt/heuristic.py
+index e71c8f42a..e7839a33b 100644
+--- a/tinygrad/codegen/opt/heuristic.py
++++ b/tinygrad/codegen/opt/heuristic.py
+@@ -19,14 +19,18 @@ def hand_coded_optimizations(k:Scheduler) -> Scheduler:
+     -1: iterates through all available tensor cores in order and uses the first one that matches the requirements (dims and dtypes)
+     [0-N]: uses only the n'th tensor core available; useful for search
+   TC_OPT -- controls which kinds of kernels may be eligible for tensor cores application (default 2 during BEAM, 0 otherwise)
+-    0: applies to only kernels with a single reduce axis and direct Ops.LOAD into Ops.MUL
++    0: applies to kernels with a single reduce axis, or multiple reduce axes if >= 32 globals remain (>= 1024 FMA tensor cores only)
+     1: allows kernels with multiple reduce axes and also multiplication of Ops.CAST'd buffers
+     2: allows kernels with M, N, K axes that are not multiples of the tensor core dimensions by applying padding those axes as needed
+   TC_MIN_GLOBALS -- do not upcast N when it would drop the specified global count
+   """
+-  # NOTE: unless TC_OPT is > 0, we only trigger tensor cores if there's only one reduce axis
+-  if USE_TC > 0 and (len(k.axes_of(reduce=True)) == 1 or (TC_OPT.value >= 1)):
++  # NOTE: on devices whose tensor core tile is >= 1024 FMAs (NVIDIA mma m16n8k8/k16, AMD WMMA/MFMA 16x16x16), kernels with multiple reduce axes
++  # (convs, batched K, fused SwiGLU) also try tensor cores without padding, kept only if >= 32 global work groups remain (unless TC_OPT >= 1).
++  # Apple7+ 8x8x8 simdgroup_matrix tiles (512 FMAs, incl. f32) regress multi-reduce convs, so they keep the single reduce axis rule.
++  ext_tc = any(prod(tc.dims) >= 1024 for tc in k.ren.tensor_cores)
++  if USE_TC > 0 and (len(k.axes_of(reduce=True)) == 1 or TC_OPT.value >= 1 or (ext_tc and len(k.axes_of(reduce=True)) >= 1)):
+     for axis in range(3):
++      min_globals = 32 if len(k.axes_of(reduce=True)) > 1 and TC_OPT.value < 1 else 0
+       tk = k.copy()
+       # check TC first and apply hand-coded opts if successful
+       try: rngs = tk.apply_opt(Opt(OptOps.TC, axis, (TC_SELECT.value, TC_OPT.value, USE_TC.value)))
+@@ -41,6 +45,7 @@ def hand_coded_optimizations(k:Scheduler) -> Scheduler:
+         for i in [1,0]:
+           if (size:=next(filter(lambda sz: rngs[i].src[0].divides(sz) is not None, [5,4,3,2]), None)) is not None: split(i, size, AxisType.UPCAST)
+         if (size:=next(filter(lambda sz: rngs[0].src[0].divides(sz) is not None, [4,2]), None)) is not None: split(0, size, AxisType.LOCAL)
++      if min_globals and not resolve(prod(tk.full_shape[i] for i in tk.axes_of(AxisType.GLOBAL)) >= min_globals, False): continue
+       return tk
+ 
+   # make a copy so it does not mutate the input
+-- 
+2.56.0
+

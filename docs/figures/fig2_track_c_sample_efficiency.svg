@@ -1,0 +1,401 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="860" viewBox="0 0 1400 860" role="img" aria-labelledby="t d" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">Track C: 3-seed label-efficiency and SSL representation structure</title>
+<desc id="d">Top-1 rollout regret and Spearman vs label budget on dev OOD and one-shot virgin OOD; frozen SSL probe validity AUROC / Spearman.</desc>
+<rect x="0" y="0" width="1400" height="860" fill="#ffffff"/>
+<text x="28" y="36" font-size="20" fill="#111827" font-weight="700">Track C — label efficiency of SSL-pretrained Graph-JEPA vs supervised B2_AB2 (mean ± std over 3 seeds)</text>
+<text x="28" y="58" font-size="12.5" fill="#4b5563">dev OOD = llama/whisper/moe_synth (test_ood) (n=881 kernels) · virgin OOD = vit + mamba_ssm (one-shot, ledgered) (n=240 kernels, one-shot ledger compliant: True)</text>
+<text x="28" y="75" font-size="12.5" fill="#4b5563">label budget = fraction of labelled training kernels (10%, 25%, 100%) · seeds 42, 43, 44 · regret = top-1 latent-rollout regret (lower is better) · Spearman = predicted vs measured speedup rank correlation</text>
+<circle cx="35" cy="110" r="5" fill="#0f766e" stroke="#ffffff" stroke-width="1.4"/>
+<text x="49" y="114" font-size="12" fill="#111827">JEPA SSL→finetune</text>
+<path d="M191.72 105.6 L200.52 105.6 L200.52 114.4 L191.72 114.4 Z" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="210.12" y="114" font-size="12" fill="#111827">JEPA scratch</text>
+<path d="M322.8 104 L328.8 110 L322.8 116 L316.8 110 Z" fill="#d97706" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="336.8" y="114" font-size="12" fill="#111827">B2_AB2 scratch (supervised)</text>
+<path d="M538.04 104.25 L543.54 114 L532.54 114 Z" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="552.04" y="114" font-size="12" fill="#111827">JEPA SSL frozen + linear probe</text>
+<text x="28" y="152" font-size="15" fill="#111827" font-weight="800">A</text>
+<text x="48" y="152" font-size="14.5" fill="#111827" font-weight="650">Sample efficiency: regret &amp; ranking quality vs label budget</text>
+<line x1="96" y1="432" x2="426" y2="432" stroke="#e5e7eb" stroke-width="1"/>
+<text x="89" y="436" font-size="11" fill="#4b5563" text-anchor="end">0.0</text>
+<line x1="96" y1="374.5" x2="426" y2="374.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="89" y="378.5" font-size="11" fill="#4b5563" text-anchor="end">0.1</text>
+<line x1="96" y1="317" x2="426" y2="317" stroke="#e5e7eb" stroke-width="1"/>
+<text x="89" y="321" font-size="11" fill="#4b5563" text-anchor="end">0.2</text>
+<line x1="96" y1="259.5" x2="426" y2="259.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="89" y="263.5" font-size="11" fill="#4b5563" text-anchor="end">0.3</text>
+<line x1="96" y1="202" x2="426" y2="202" stroke="#e5e7eb" stroke-width="1"/>
+<text x="89" y="206" font-size="11" fill="#4b5563" text-anchor="end">0.4</text>
+<text x="261" y="192" font-size="12.5" fill="#111827" text-anchor="middle" font-weight="650">dev OOD · top-1 regret ↓</text>
+<text x="151" y="449" font-size="11" fill="#4b5563" text-anchor="middle">10%</text>
+<text x="261" y="449" font-size="11" fill="#4b5563" text-anchor="middle">25%</text>
+<text x="371" y="449" font-size="11" fill="#4b5563" text-anchor="middle">100%</text>
+<text x="261" y="467" font-size="11" fill="#6b7280" text-anchor="middle">label budget (fraction of labelled train kernels)</text>
+<path d="M137.5 308.28 L247.5 317.4 L357.5 332.45" fill="none" stroke="#0f766e" stroke-width="2" stroke-linejoin="round"/>
+<line x1="137.5" y1="313.91" x2="137.5" y2="302.66" stroke="#0f766e" stroke-width="1.4"/>
+<line x1="134" y1="313.91" x2="141" y2="313.91" stroke="#0f766e" stroke-width="1.4"/>
+<line x1="134" y1="302.66" x2="141" y2="302.66" stroke="#0f766e" stroke-width="1.4"/>
+<circle cx="137.5" cy="308.28" r="4.6" fill="#0f766e" stroke="#ffffff" stroke-width="1.4"/>
+<line x1="247.5" y1="324.99" x2="247.5" y2="309.81" stroke="#0f766e" stroke-width="1.4"/>
+<line x1="244" y1="324.99" x2="251" y2="324.99" stroke="#0f766e" stroke-width="1.4"/>
+<line x1="244" y1="309.81" x2="251" y2="309.81" stroke="#0f766e" stroke-width="1.4"/>
+<circle cx="247.5" cy="317.4" r="4.6" fill="#0f766e" stroke="#ffffff" stroke-width="1.4"/>
+<line x1="357.5" y1="337.46" x2="357.5" y2="327.43" stroke="#0f766e" stroke-width="1.4"/>
+<line x1="354" y1="337.46" x2="361" y2="337.46" stroke="#0f766e" stroke-width="1.4"/>
+<line x1="354" y1="327.43" x2="361" y2="327.43" stroke="#0f766e" stroke-width="1.4"/>
+<circle cx="357.5" cy="332.45" r="4.6" fill="#0f766e" stroke="#ffffff" stroke-width="1.4"/>
+<path d="M146.5 315.77 L256.5 323.71 L366.5 344.92" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round"/>
+<line x1="146.5" y1="317.2" x2="146.5" y2="314.33" stroke="#1d4ed8" stroke-width="1.4"/>
+<line x1="143" y1="317.2" x2="150" y2="317.2" stroke="#1d4ed8" stroke-width="1.4"/>
+<line x1="143" y1="314.33" x2="150" y2="314.33" stroke="#1d4ed8" stroke-width="1.4"/>
+<path d="M142.45 311.72 L150.55 311.72 L150.55 319.82 L142.45 319.82 Z" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="256.5" y1="333.26" x2="256.5" y2="314.16" stroke="#1d4ed8" stroke-width="1.4"/>
+<line x1="253" y1="333.26" x2="260" y2="333.26" stroke="#1d4ed8" stroke-width="1.4"/>
+<line x1="253" y1="314.16" x2="260" y2="314.16" stroke="#1d4ed8" stroke-width="1.4"/>
+<path d="M252.45 319.66 L260.55 319.66 L260.55 327.76 L252.45 327.76 Z" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="366.5" y1="349.01" x2="366.5" y2="340.83" stroke="#1d4ed8" stroke-width="1.4"/>
+<line x1="363" y1="349.01" x2="370" y2="349.01" stroke="#1d4ed8" stroke-width="1.4"/>
+<line x1="363" y1="340.83" x2="370" y2="340.83" stroke="#1d4ed8" stroke-width="1.4"/>
+<path d="M362.45 340.87 L370.55 340.87 L370.55 348.97 L362.45 348.97 Z" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M155.5 306 L265.5 335.34 L375.5 358.17" fill="none" stroke="#d97706" stroke-width="2" stroke-linejoin="round"/>
+<line x1="155.5" y1="326.43" x2="155.5" y2="285.56" stroke="#d97706" stroke-width="1.4"/>
+<line x1="152" y1="326.43" x2="159" y2="326.43" stroke="#d97706" stroke-width="1.4"/>
+<line x1="152" y1="285.56" x2="159" y2="285.56" stroke="#d97706" stroke-width="1.4"/>
+<path d="M155.5 300.48 L161.02 306 L155.5 311.52 L149.98 306 Z" fill="#d97706" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="265.5" y1="341.85" x2="265.5" y2="328.83" stroke="#d97706" stroke-width="1.4"/>
+<line x1="262" y1="341.85" x2="269" y2="341.85" stroke="#d97706" stroke-width="1.4"/>
+<line x1="262" y1="328.83" x2="269" y2="328.83" stroke="#d97706" stroke-width="1.4"/>
+<path d="M265.5 329.82 L271.02 335.34 L265.5 340.86 L259.98 335.34 Z" fill="#d97706" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="375.5" y1="361.96" x2="375.5" y2="354.38" stroke="#d97706" stroke-width="1.4"/>
+<line x1="372" y1="361.96" x2="379" y2="361.96" stroke="#d97706" stroke-width="1.4"/>
+<line x1="372" y1="354.38" x2="379" y2="354.38" stroke="#d97706" stroke-width="1.4"/>
+<path d="M375.5 352.65 L381.02 358.17 L375.5 363.69 L369.98 358.17 Z" fill="#d97706" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M164.5 249.9 L274.5 262.89 L384.5 274.81" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round"/>
+<line x1="164.5" y1="264" x2="164.5" y2="235.8" stroke="#7c3aed" stroke-width="1.4"/>
+<line x1="161" y1="264" x2="168" y2="264" stroke="#7c3aed" stroke-width="1.4"/>
+<line x1="161" y1="235.8" x2="168" y2="235.8" stroke="#7c3aed" stroke-width="1.4"/>
+<path d="M164.5 244.61 L169.56 253.58 L159.44 253.58 Z" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="274.5" y1="276.74" x2="274.5" y2="249.03" stroke="#7c3aed" stroke-width="1.4"/>
+<line x1="271" y1="276.74" x2="278" y2="276.74" stroke="#7c3aed" stroke-width="1.4"/>
+<line x1="271" y1="249.03" x2="278" y2="249.03" stroke="#7c3aed" stroke-width="1.4"/>
+<path d="M274.5 257.6 L279.56 266.57 L269.44 266.57 Z" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="384.5" y1="275.88" x2="384.5" y2="273.74" stroke="#7c3aed" stroke-width="1.4"/>
+<line x1="381" y1="275.88" x2="388" y2="275.88" stroke="#7c3aed" stroke-width="1.4"/>
+<line x1="381" y1="273.74" x2="388" y2="273.74" stroke="#7c3aed" stroke-width="1.4"/>
+<path d="M384.5 269.52 L389.56 278.49 L379.44 278.49 Z" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="96" y1="432" x2="426" y2="432" stroke="#9ca3af" stroke-width="1.2"/>
+<line x1="96" y1="202" x2="96" y2="432" stroke="#9ca3af" stroke-width="1.2"/>
+<line x1="512" y1="432" x2="842" y2="432" stroke="#e5e7eb" stroke-width="1"/>
+<text x="505" y="436" font-size="11" fill="#4b5563" text-anchor="end">0.050</text>
+<line x1="512" y1="386" x2="842" y2="386" stroke="#e5e7eb" stroke-width="1"/>
+<text x="505" y="390" font-size="11" fill="#4b5563" text-anchor="end">0.075</text>
+<line x1="512" y1="340" x2="842" y2="340" stroke="#e5e7eb" stroke-width="1"/>
+<text x="505" y="344" font-size="11" fill="#4b5563" text-anchor="end">0.100</text>
+<line x1="512" y1="294" x2="842" y2="294" stroke="#e5e7eb" stroke-width="1"/>
+<text x="505" y="298" font-size="11" fill="#4b5563" text-anchor="end">0.125</text>
+<line x1="512" y1="248" x2="842" y2="248" stroke="#e5e7eb" stroke-width="1"/>
+<text x="505" y="252" font-size="11" fill="#4b5563" text-anchor="end">0.150</text>
+<line x1="512" y1="202" x2="842" y2="202" stroke="#e5e7eb" stroke-width="1"/>
+<text x="505" y="206" font-size="11" fill="#4b5563" text-anchor="end">0.175</text>
+<text x="677" y="192" font-size="12.5" fill="#111827" text-anchor="middle" font-weight="650">virgin OOD · top-1 regret ↓</text>
+<text x="567" y="449" font-size="11" fill="#4b5563" text-anchor="middle">10%</text>
+<text x="677" y="449" font-size="11" fill="#4b5563" text-anchor="middle">25%</text>
+<text x="787" y="449" font-size="11" fill="#4b5563" text-anchor="middle">100%</text>
+<text x="677" y="467" font-size="11" fill="#6b7280" text-anchor="middle">label budget (fraction of labelled train kernels)</text>
+<path d="M553.5 326.43 L663.5 345.98 L773.5 363.2" fill="none" stroke="#0f766e" stroke-width="2" stroke-linejoin="round"/>
+<line x1="553.5" y1="336.57" x2="553.5" y2="316.3" stroke="#0f766e" stroke-width="1.4"/>
+<line x1="550" y1="336.57" x2="557" y2="336.57" stroke="#0f766e" stroke-width="1.4"/>
+<line x1="550" y1="316.3" x2="557" y2="316.3" stroke="#0f766e" stroke-width="1.4"/>
+<circle cx="553.5" cy="326.43" r="4.6" fill="#0f766e" stroke="#ffffff" stroke-width="1.4"/>
+<line x1="663.5" y1="363.12" x2="663.5" y2="328.84" stroke="#0f766e" stroke-width="1.4"/>
+<line x1="660" y1="363.12" x2="667" y2="363.12" stroke="#0f766e" stroke-width="1.4"/>
+<line x1="660" y1="328.84" x2="667" y2="328.84" stroke="#0f766e" stroke-width="1.4"/>
+<circle cx="663.5" cy="345.98" r="4.6" fill="#0f766e" stroke="#ffffff" stroke-width="1.4"/>
+<line x1="773.5" y1="373.12" x2="773.5" y2="353.28" stroke="#0f766e" stroke-width="1.4"/>
+<line x1="770" y1="373.12" x2="777" y2="373.12" stroke="#0f766e" stroke-width="1.4"/>
+<line x1="770" y1="353.28" x2="777" y2="353.28" stroke="#0f766e" stroke-width="1.4"/>
+<circle cx="773.5" cy="363.2" r="4.6" fill="#0f766e" stroke="#ffffff" stroke-width="1.4"/>
+<path d="M562.5 328.59 L672.5 355.78 L782.5 362.77" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round"/>
+<line x1="562.5" y1="335.62" x2="562.5" y2="321.56" stroke="#1d4ed8" stroke-width="1.4"/>
+<line x1="559" y1="335.62" x2="566" y2="335.62" stroke="#1d4ed8" stroke-width="1.4"/>
+<line x1="559" y1="321.56" x2="566" y2="321.56" stroke="#1d4ed8" stroke-width="1.4"/>
+<path d="M558.45 324.54 L566.55 324.54 L566.55 332.64 L558.45 332.64 Z" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="672.5" y1="383.04" x2="672.5" y2="328.52" stroke="#1d4ed8" stroke-width="1.4"/>
+<line x1="669" y1="383.04" x2="676" y2="383.04" stroke="#1d4ed8" stroke-width="1.4"/>
+<line x1="669" y1="328.52" x2="676" y2="328.52" stroke="#1d4ed8" stroke-width="1.4"/>
+<path d="M668.45 351.73 L676.55 351.73 L676.55 359.83 L668.45 359.83 Z" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="782.5" y1="376.26" x2="782.5" y2="349.28" stroke="#1d4ed8" stroke-width="1.4"/>
+<line x1="779" y1="376.26" x2="786" y2="376.26" stroke="#1d4ed8" stroke-width="1.4"/>
+<line x1="779" y1="349.28" x2="786" y2="349.28" stroke="#1d4ed8" stroke-width="1.4"/>
+<path d="M778.45 358.72 L786.55 358.72 L786.55 366.82 L778.45 366.82 Z" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M571.5 308.83 L681.5 360.36 L791.5 392.2" fill="none" stroke="#d97706" stroke-width="2" stroke-linejoin="round"/>
+<line x1="571.5" y1="327.42" x2="571.5" y2="290.24" stroke="#d97706" stroke-width="1.4"/>
+<line x1="568" y1="327.42" x2="575" y2="327.42" stroke="#d97706" stroke-width="1.4"/>
+<line x1="568" y1="290.24" x2="575" y2="290.24" stroke="#d97706" stroke-width="1.4"/>
+<path d="M571.5 303.31 L577.02 308.83 L571.5 314.35 L565.98 308.83 Z" fill="#d97706" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="681.5" y1="366.73" x2="681.5" y2="353.99" stroke="#d97706" stroke-width="1.4"/>
+<line x1="678" y1="366.73" x2="685" y2="366.73" stroke="#d97706" stroke-width="1.4"/>
+<line x1="678" y1="353.99" x2="685" y2="353.99" stroke="#d97706" stroke-width="1.4"/>
+<path d="M681.5 354.84 L687.02 360.36 L681.5 365.88 L675.98 360.36 Z" fill="#d97706" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="791.5" y1="399.58" x2="791.5" y2="384.82" stroke="#d97706" stroke-width="1.4"/>
+<line x1="788" y1="399.58" x2="795" y2="399.58" stroke="#d97706" stroke-width="1.4"/>
+<line x1="788" y1="384.82" x2="795" y2="384.82" stroke="#d97706" stroke-width="1.4"/>
+<path d="M791.5 386.68 L797.02 392.2 L791.5 397.72 L785.98 392.2 Z" fill="#d97706" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M580.5 244.56 L690.5 316.68 L800.5 262.11" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round"/>
+<line x1="580.5" y1="263.13" x2="580.5" y2="225.99" stroke="#7c3aed" stroke-width="1.4"/>
+<line x1="577" y1="263.13" x2="584" y2="263.13" stroke="#7c3aed" stroke-width="1.4"/>
+<line x1="577" y1="225.99" x2="584" y2="225.99" stroke="#7c3aed" stroke-width="1.4"/>
+<path d="M580.5 239.27 L585.56 248.24 L575.44 248.24 Z" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="690.5" y1="323.96" x2="690.5" y2="309.41" stroke="#7c3aed" stroke-width="1.4"/>
+<line x1="687" y1="323.96" x2="694" y2="323.96" stroke="#7c3aed" stroke-width="1.4"/>
+<line x1="687" y1="309.41" x2="694" y2="309.41" stroke="#7c3aed" stroke-width="1.4"/>
+<path d="M690.5 311.39 L695.56 320.36 L685.44 320.36 Z" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="800.5" y1="279.81" x2="800.5" y2="244.41" stroke="#7c3aed" stroke-width="1.4"/>
+<line x1="797" y1="279.81" x2="804" y2="279.81" stroke="#7c3aed" stroke-width="1.4"/>
+<line x1="797" y1="244.41" x2="804" y2="244.41" stroke="#7c3aed" stroke-width="1.4"/>
+<path d="M800.5 256.82 L805.56 265.79 L795.44 265.79 Z" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="512" y1="432" x2="842" y2="432" stroke="#9ca3af" stroke-width="1.2"/>
+<line x1="512" y1="202" x2="512" y2="432" stroke="#9ca3af" stroke-width="1.2"/>
+<line x1="96" y1="754" x2="426" y2="754" stroke="#e5e7eb" stroke-width="1"/>
+<text x="89" y="758" font-size="11" fill="#4b5563" text-anchor="end">0.50</text>
+<line x1="96" y1="715.67" x2="426" y2="715.67" stroke="#e5e7eb" stroke-width="1"/>
+<text x="89" y="719.67" font-size="11" fill="#4b5563" text-anchor="end">0.55</text>
+<line x1="96" y1="677.33" x2="426" y2="677.33" stroke="#e5e7eb" stroke-width="1"/>
+<text x="89" y="681.33" font-size="11" fill="#4b5563" text-anchor="end">0.60</text>
+<line x1="96" y1="639" x2="426" y2="639" stroke="#e5e7eb" stroke-width="1"/>
+<text x="89" y="643" font-size="11" fill="#4b5563" text-anchor="end">0.65</text>
+<line x1="96" y1="600.67" x2="426" y2="600.67" stroke="#e5e7eb" stroke-width="1"/>
+<text x="89" y="604.67" font-size="11" fill="#4b5563" text-anchor="end">0.70</text>
+<line x1="96" y1="562.33" x2="426" y2="562.33" stroke="#e5e7eb" stroke-width="1"/>
+<text x="89" y="566.33" font-size="11" fill="#4b5563" text-anchor="end">0.75</text>
+<line x1="96" y1="524" x2="426" y2="524" stroke="#e5e7eb" stroke-width="1"/>
+<text x="89" y="528" font-size="11" fill="#4b5563" text-anchor="end">0.80</text>
+<text x="261" y="514" font-size="12.5" fill="#111827" text-anchor="middle" font-weight="650">dev OOD · Spearman ρ ↑</text>
+<text x="151" y="771" font-size="11" fill="#4b5563" text-anchor="middle">10%</text>
+<text x="261" y="771" font-size="11" fill="#4b5563" text-anchor="middle">25%</text>
+<text x="371" y="771" font-size="11" fill="#4b5563" text-anchor="middle">100%</text>
+<text x="261" y="789" font-size="11" fill="#6b7280" text-anchor="middle">label budget (fraction of labelled train kernels)</text>
+<path d="M137.5 604.77 L247.5 597.92 L357.5 576.12" fill="none" stroke="#0f766e" stroke-width="2" stroke-linejoin="round"/>
+<line x1="137.5" y1="615.54" x2="137.5" y2="594" stroke="#0f766e" stroke-width="1.4"/>
+<line x1="134" y1="615.54" x2="141" y2="615.54" stroke="#0f766e" stroke-width="1.4"/>
+<line x1="134" y1="594" x2="141" y2="594" stroke="#0f766e" stroke-width="1.4"/>
+<circle cx="137.5" cy="604.77" r="4.6" fill="#0f766e" stroke="#ffffff" stroke-width="1.4"/>
+<line x1="247.5" y1="616.96" x2="247.5" y2="578.87" stroke="#0f766e" stroke-width="1.4"/>
+<line x1="244" y1="616.96" x2="251" y2="616.96" stroke="#0f766e" stroke-width="1.4"/>
+<line x1="244" y1="578.87" x2="251" y2="578.87" stroke="#0f766e" stroke-width="1.4"/>
+<circle cx="247.5" cy="597.92" r="4.6" fill="#0f766e" stroke="#ffffff" stroke-width="1.4"/>
+<line x1="357.5" y1="578.31" x2="357.5" y2="573.93" stroke="#0f766e" stroke-width="1.4"/>
+<line x1="354" y1="578.31" x2="361" y2="578.31" stroke="#0f766e" stroke-width="1.4"/>
+<line x1="354" y1="573.93" x2="361" y2="573.93" stroke="#0f766e" stroke-width="1.4"/>
+<circle cx="357.5" cy="576.12" r="4.6" fill="#0f766e" stroke="#ffffff" stroke-width="1.4"/>
+<path d="M146.5 620.32 L256.5 601.13 L366.5 593.5" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round"/>
+<line x1="146.5" y1="624.1" x2="146.5" y2="616.53" stroke="#1d4ed8" stroke-width="1.4"/>
+<line x1="143" y1="624.1" x2="150" y2="624.1" stroke="#1d4ed8" stroke-width="1.4"/>
+<line x1="143" y1="616.53" x2="150" y2="616.53" stroke="#1d4ed8" stroke-width="1.4"/>
+<path d="M142.45 616.27 L150.55 616.27 L150.55 624.36 L142.45 624.36 Z" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="256.5" y1="611.92" x2="256.5" y2="590.33" stroke="#1d4ed8" stroke-width="1.4"/>
+<line x1="253" y1="611.92" x2="260" y2="611.92" stroke="#1d4ed8" stroke-width="1.4"/>
+<line x1="253" y1="590.33" x2="260" y2="590.33" stroke="#1d4ed8" stroke-width="1.4"/>
+<path d="M252.45 597.08 L260.55 597.08 L260.55 605.17 L252.45 605.17 Z" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="366.5" y1="594.2" x2="366.5" y2="592.8" stroke="#1d4ed8" stroke-width="1.4"/>
+<line x1="363" y1="594.2" x2="370" y2="594.2" stroke="#1d4ed8" stroke-width="1.4"/>
+<line x1="363" y1="592.8" x2="370" y2="592.8" stroke="#1d4ed8" stroke-width="1.4"/>
+<path d="M362.45 589.45 L370.55 589.45 L370.55 597.55 L362.45 597.55 Z" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M155.5 597.29 L265.5 597.09 L375.5 590.28" fill="none" stroke="#d97706" stroke-width="2" stroke-linejoin="round"/>
+<line x1="155.5" y1="615.42" x2="155.5" y2="579.17" stroke="#d97706" stroke-width="1.4"/>
+<line x1="152" y1="615.42" x2="159" y2="615.42" stroke="#d97706" stroke-width="1.4"/>
+<line x1="152" y1="579.17" x2="159" y2="579.17" stroke="#d97706" stroke-width="1.4"/>
+<path d="M155.5 591.77 L161.02 597.29 L155.5 602.81 L149.98 597.29 Z" fill="#d97706" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="265.5" y1="619.26" x2="265.5" y2="574.92" stroke="#d97706" stroke-width="1.4"/>
+<line x1="262" y1="619.26" x2="269" y2="619.26" stroke="#d97706" stroke-width="1.4"/>
+<line x1="262" y1="574.92" x2="269" y2="574.92" stroke="#d97706" stroke-width="1.4"/>
+<path d="M265.5 591.57 L271.02 597.09 L265.5 602.61 L259.98 597.09 Z" fill="#d97706" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="375.5" y1="594.1" x2="375.5" y2="586.46" stroke="#d97706" stroke-width="1.4"/>
+<line x1="372" y1="594.1" x2="379" y2="594.1" stroke="#d97706" stroke-width="1.4"/>
+<line x1="372" y1="586.46" x2="379" y2="586.46" stroke="#d97706" stroke-width="1.4"/>
+<path d="M375.5 584.76 L381.02 590.28 L375.5 595.8 L369.98 590.28 Z" fill="#d97706" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M164.5 688.48 L274.5 653.57 L384.5 623.49" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round"/>
+<line x1="164.5" y1="700.93" x2="164.5" y2="676.03" stroke="#7c3aed" stroke-width="1.4"/>
+<line x1="161" y1="700.93" x2="168" y2="700.93" stroke="#7c3aed" stroke-width="1.4"/>
+<line x1="161" y1="676.03" x2="168" y2="676.03" stroke="#7c3aed" stroke-width="1.4"/>
+<path d="M164.5 683.19 L169.56 692.16 L159.44 692.16 Z" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="274.5" y1="679.8" x2="274.5" y2="627.34" stroke="#7c3aed" stroke-width="1.4"/>
+<line x1="271" y1="679.8" x2="278" y2="679.8" stroke="#7c3aed" stroke-width="1.4"/>
+<line x1="271" y1="627.34" x2="278" y2="627.34" stroke="#7c3aed" stroke-width="1.4"/>
+<path d="M274.5 648.28 L279.56 657.25 L269.44 657.25 Z" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="384.5" y1="626.33" x2="384.5" y2="620.66" stroke="#7c3aed" stroke-width="1.4"/>
+<line x1="381" y1="626.33" x2="388" y2="626.33" stroke="#7c3aed" stroke-width="1.4"/>
+<line x1="381" y1="620.66" x2="388" y2="620.66" stroke="#7c3aed" stroke-width="1.4"/>
+<path d="M384.5 618.2 L389.56 627.17 L379.44 627.17 Z" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="96" y1="754" x2="426" y2="754" stroke="#9ca3af" stroke-width="1.2"/>
+<line x1="96" y1="524" x2="96" y2="754" stroke="#9ca3af" stroke-width="1.2"/>
+<line x1="512" y1="754" x2="842" y2="754" stroke="#e5e7eb" stroke-width="1"/>
+<text x="505" y="758" font-size="11" fill="#4b5563" text-anchor="end">0.5</text>
+<line x1="512" y1="708" x2="842" y2="708" stroke="#e5e7eb" stroke-width="1"/>
+<text x="505" y="712" font-size="11" fill="#4b5563" text-anchor="end">0.6</text>
+<line x1="512" y1="662" x2="842" y2="662" stroke="#e5e7eb" stroke-width="1"/>
+<text x="505" y="666" font-size="11" fill="#4b5563" text-anchor="end">0.7</text>
+<line x1="512" y1="616" x2="842" y2="616" stroke="#e5e7eb" stroke-width="1"/>
+<text x="505" y="620" font-size="11" fill="#4b5563" text-anchor="end">0.8</text>
+<line x1="512" y1="570" x2="842" y2="570" stroke="#e5e7eb" stroke-width="1"/>
+<text x="505" y="574" font-size="11" fill="#4b5563" text-anchor="end">0.9</text>
+<line x1="512" y1="524" x2="842" y2="524" stroke="#e5e7eb" stroke-width="1"/>
+<text x="505" y="528" font-size="11" fill="#4b5563" text-anchor="end">1.0</text>
+<text x="677" y="514" font-size="12.5" fill="#111827" text-anchor="middle" font-weight="650">virgin OOD · Spearman ρ ↑</text>
+<text x="567" y="771" font-size="11" fill="#4b5563" text-anchor="middle">10%</text>
+<text x="677" y="771" font-size="11" fill="#4b5563" text-anchor="middle">25%</text>
+<text x="787" y="771" font-size="11" fill="#4b5563" text-anchor="middle">100%</text>
+<text x="677" y="789" font-size="11" fill="#6b7280" text-anchor="middle">label budget (fraction of labelled train kernels)</text>
+<path d="M553.5 606.07 L663.5 597.73 L773.5 575.08" fill="none" stroke="#0f766e" stroke-width="2" stroke-linejoin="round"/>
+<line x1="553.5" y1="612.9" x2="553.5" y2="599.25" stroke="#0f766e" stroke-width="1.4"/>
+<line x1="550" y1="612.9" x2="557" y2="612.9" stroke="#0f766e" stroke-width="1.4"/>
+<line x1="550" y1="599.25" x2="557" y2="599.25" stroke="#0f766e" stroke-width="1.4"/>
+<circle cx="553.5" cy="606.07" r="4.6" fill="#0f766e" stroke="#ffffff" stroke-width="1.4"/>
+<line x1="663.5" y1="616.85" x2="663.5" y2="578.62" stroke="#0f766e" stroke-width="1.4"/>
+<line x1="660" y1="616.85" x2="667" y2="616.85" stroke="#0f766e" stroke-width="1.4"/>
+<line x1="660" y1="578.62" x2="667" y2="578.62" stroke="#0f766e" stroke-width="1.4"/>
+<circle cx="663.5" cy="597.73" r="4.6" fill="#0f766e" stroke="#ffffff" stroke-width="1.4"/>
+<line x1="773.5" y1="581.97" x2="773.5" y2="568.19" stroke="#0f766e" stroke-width="1.4"/>
+<line x1="770" y1="581.97" x2="777" y2="581.97" stroke="#0f766e" stroke-width="1.4"/>
+<line x1="770" y1="568.19" x2="777" y2="568.19" stroke="#0f766e" stroke-width="1.4"/>
+<circle cx="773.5" cy="575.08" r="4.6" fill="#0f766e" stroke="#ffffff" stroke-width="1.4"/>
+<path d="M562.5 608.09 L672.5 594.54 L782.5 573.45" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round"/>
+<line x1="562.5" y1="610.2" x2="562.5" y2="605.97" stroke="#1d4ed8" stroke-width="1.4"/>
+<line x1="559" y1="610.2" x2="566" y2="610.2" stroke="#1d4ed8" stroke-width="1.4"/>
+<line x1="559" y1="605.97" x2="566" y2="605.97" stroke="#1d4ed8" stroke-width="1.4"/>
+<path d="M558.45 604.04 L566.55 604.04 L566.55 612.13 L558.45 612.13 Z" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="672.5" y1="610.01" x2="672.5" y2="579.08" stroke="#1d4ed8" stroke-width="1.4"/>
+<line x1="669" y1="610.01" x2="676" y2="610.01" stroke="#1d4ed8" stroke-width="1.4"/>
+<line x1="669" y1="579.08" x2="676" y2="579.08" stroke="#1d4ed8" stroke-width="1.4"/>
+<path d="M668.45 590.5 L676.55 590.5 L676.55 598.59 L668.45 598.59 Z" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="782.5" y1="574.11" x2="782.5" y2="572.8" stroke="#1d4ed8" stroke-width="1.4"/>
+<line x1="779" y1="574.11" x2="786" y2="574.11" stroke="#1d4ed8" stroke-width="1.4"/>
+<line x1="779" y1="572.8" x2="786" y2="572.8" stroke="#1d4ed8" stroke-width="1.4"/>
+<path d="M778.45 569.41 L786.55 569.41 L786.55 577.5 L778.45 577.5 Z" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M571.5 596.16 L681.5 588.1 L791.5 564.99" fill="none" stroke="#d97706" stroke-width="2" stroke-linejoin="round"/>
+<line x1="571.5" y1="605.7" x2="571.5" y2="586.62" stroke="#d97706" stroke-width="1.4"/>
+<line x1="568" y1="605.7" x2="575" y2="605.7" stroke="#d97706" stroke-width="1.4"/>
+<line x1="568" y1="586.62" x2="575" y2="586.62" stroke="#d97706" stroke-width="1.4"/>
+<path d="M571.5 590.64 L577.02 596.16 L571.5 601.68 L565.98 596.16 Z" fill="#d97706" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="681.5" y1="592.48" x2="681.5" y2="583.73" stroke="#d97706" stroke-width="1.4"/>
+<line x1="678" y1="592.48" x2="685" y2="592.48" stroke="#d97706" stroke-width="1.4"/>
+<line x1="678" y1="583.73" x2="685" y2="583.73" stroke="#d97706" stroke-width="1.4"/>
+<path d="M681.5 582.58 L687.02 588.1 L681.5 593.62 L675.98 588.1 Z" fill="#d97706" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="791.5" y1="568.14" x2="791.5" y2="561.84" stroke="#d97706" stroke-width="1.4"/>
+<line x1="788" y1="568.14" x2="795" y2="568.14" stroke="#d97706" stroke-width="1.4"/>
+<line x1="788" y1="561.84" x2="795" y2="561.84" stroke="#d97706" stroke-width="1.4"/>
+<path d="M791.5 559.47 L797.02 564.99 L791.5 570.51 L785.98 564.99 Z" fill="#d97706" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M580.5 683.82 L690.5 670.09 L800.5 655.46" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round"/>
+<line x1="580.5" y1="711.57" x2="580.5" y2="656.07" stroke="#7c3aed" stroke-width="1.4"/>
+<line x1="577" y1="711.57" x2="584" y2="711.57" stroke="#7c3aed" stroke-width="1.4"/>
+<line x1="577" y1="656.07" x2="584" y2="656.07" stroke="#7c3aed" stroke-width="1.4"/>
+<path d="M580.5 678.53 L585.56 687.5 L575.44 687.5 Z" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="690.5" y1="691.72" x2="690.5" y2="648.46" stroke="#7c3aed" stroke-width="1.4"/>
+<line x1="687" y1="691.72" x2="694" y2="691.72" stroke="#7c3aed" stroke-width="1.4"/>
+<line x1="687" y1="648.46" x2="694" y2="648.46" stroke="#7c3aed" stroke-width="1.4"/>
+<path d="M690.5 664.8 L695.56 673.77 L685.44 673.77 Z" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="800.5" y1="660.83" x2="800.5" y2="650.08" stroke="#7c3aed" stroke-width="1.4"/>
+<line x1="797" y1="660.83" x2="804" y2="660.83" stroke="#7c3aed" stroke-width="1.4"/>
+<line x1="797" y1="650.08" x2="804" y2="650.08" stroke="#7c3aed" stroke-width="1.4"/>
+<path d="M800.5 650.17 L805.56 659.14 L795.44 659.14 Z" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="512" y1="754" x2="842" y2="754" stroke="#9ca3af" stroke-width="1.2"/>
+<line x1="512" y1="524" x2="512" y2="754" stroke="#9ca3af" stroke-width="1.2"/>
+<text x="888" y="152" font-size="15" fill="#111827" font-weight="800">B</text>
+<text x="908" y="152" font-size="14.5" fill="#111827" font-weight="650">Frozen SSL encoder + linear probe</text>
+<text x="908" y="169" font-size="11.5" fill="#6b7280">SSL backbone saw zero timing labels</text>
+<line x1="938" y1="432" x2="1360" y2="432" stroke="#e5e7eb" stroke-width="1"/>
+<text x="931" y="436" font-size="11" fill="#4b5563" text-anchor="end">0.50</text>
+<line x1="938" y1="386" x2="1360" y2="386" stroke="#e5e7eb" stroke-width="1"/>
+<text x="931" y="390" font-size="11" fill="#4b5563" text-anchor="end">0.60</text>
+<line x1="938" y1="340" x2="1360" y2="340" stroke="#e5e7eb" stroke-width="1"/>
+<text x="931" y="344" font-size="11" fill="#4b5563" text-anchor="end">0.70</text>
+<line x1="938" y1="294" x2="1360" y2="294" stroke="#e5e7eb" stroke-width="1"/>
+<text x="931" y="298" font-size="11" fill="#4b5563" text-anchor="end">0.80</text>
+<line x1="938" y1="248" x2="1360" y2="248" stroke="#e5e7eb" stroke-width="1"/>
+<text x="931" y="252" font-size="11" fill="#4b5563" text-anchor="end">0.90</text>
+<line x1="938" y1="202" x2="1360" y2="202" stroke="#e5e7eb" stroke-width="1"/>
+<text x="931" y="206" font-size="11" fill="#4b5563" text-anchor="end">1.00</text>
+<text x="890" y="317" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="500" transform="rotate(-90 890 317)">AUROC</text>
+<text x="1149" y="192" font-size="12.5" fill="#111827" text-anchor="middle" font-weight="650">schedule-validity AUROC ↑</text>
+<rect x="975.33" y="256.11" width="30" height="175.89" fill="#7c3aed" rx="2"/>
+<line x1="990.33" y1="282.73" x2="990.33" y2="229.5" stroke="#111827" stroke-width="1.1"/>
+<text x="990.33" y="425" font-size="9.5" fill="#ffffff" text-anchor="middle" font-weight="700">0.88</text>
+<path d="M990.33 235.73 L995.37 240.77 L990.33 245.81 L985.29 240.77 Z" fill="#d97706" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>
+<rect x="1011.33" y="289.87" width="30" height="142.13" fill="#0ea5e9" rx="2"/>
+<line x1="1026.33" y1="323.79" x2="1026.33" y2="255.96" stroke="#111827" stroke-width="1.1"/>
+<text x="1026.33" y="425" font-size="9.5" fill="#ffffff" text-anchor="middle" font-weight="700">0.81</text>
+<path d="M1026.33 297.41 L1031.37 302.45 L1026.33 307.49 L1021.29 302.45 Z" fill="#d97706" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="1008.33" y="449" font-size="11" fill="#4b5563" text-anchor="middle">10%</text>
+<rect x="1116" y="232.45" width="30" height="199.55" fill="#7c3aed" rx="2"/>
+<line x1="1131" y1="233.11" x2="1131" y2="231.79" stroke="#111827" stroke-width="1.1"/>
+<text x="1131" y="425" font-size="9.5" fill="#ffffff" text-anchor="middle" font-weight="700">0.93</text>
+<path d="M1131 220.26 L1136.04 225.3 L1131 230.34 L1125.96 225.3 Z" fill="#d97706" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>
+<rect x="1152" y="282.85" width="30" height="149.15" fill="#0ea5e9" rx="2"/>
+<line x1="1167" y1="295.84" x2="1167" y2="269.86" stroke="#111827" stroke-width="1.1"/>
+<text x="1167" y="425" font-size="9.5" fill="#ffffff" text-anchor="middle" font-weight="700">0.82</text>
+<path d="M1167 239.75 L1172.04 244.79 L1167 249.83 L1161.96 244.79 Z" fill="#d97706" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="1149" y="449" font-size="11" fill="#4b5563" text-anchor="middle">25%</text>
+<rect x="1256.67" y="221.15" width="30" height="210.85" fill="#7c3aed" rx="2"/>
+<line x1="1271.67" y1="223.26" x2="1271.67" y2="219.04" stroke="#111827" stroke-width="1.1"/>
+<text x="1271.67" y="425" font-size="9.5" fill="#ffffff" text-anchor="middle" font-weight="700">0.96</text>
+<path d="M1271.67 227.97 L1276.71 233.01 L1271.67 238.05 L1266.63 233.01 Z" fill="#d97706" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>
+<rect x="1292.67" y="250.43" width="30" height="181.57" fill="#0ea5e9" rx="2"/>
+<line x1="1307.67" y1="255.76" x2="1307.67" y2="245.1" stroke="#111827" stroke-width="1.1"/>
+<text x="1307.67" y="425" font-size="9.5" fill="#ffffff" text-anchor="middle" font-weight="700">0.89</text>
+<path d="M1307.67 235.41 L1312.71 240.45 L1307.67 245.49 L1302.63 240.45 Z" fill="#d97706" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="1289.67" y="449" font-size="11" fill="#4b5563" text-anchor="middle">100%</text>
+<text x="1149" y="467" font-size="11" fill="#6b7280" text-anchor="middle">label budget</text>
+<line x1="938" y1="432" x2="1360" y2="432" stroke="#9ca3af" stroke-width="1.2"/>
+<line x1="938" y1="202" x2="938" y2="432" stroke="#9ca3af" stroke-width="1.2"/>
+<line x1="938" y1="754" x2="1360" y2="754" stroke="#e5e7eb" stroke-width="1"/>
+<text x="931" y="758" font-size="11" fill="#4b5563" text-anchor="end">0.00</text>
+<line x1="938" y1="708" x2="1360" y2="708" stroke="#e5e7eb" stroke-width="1"/>
+<text x="931" y="712" font-size="11" fill="#4b5563" text-anchor="end">0.20</text>
+<line x1="938" y1="662" x2="1360" y2="662" stroke="#e5e7eb" stroke-width="1"/>
+<text x="931" y="666" font-size="11" fill="#4b5563" text-anchor="end">0.40</text>
+<line x1="938" y1="616" x2="1360" y2="616" stroke="#e5e7eb" stroke-width="1"/>
+<text x="931" y="620" font-size="11" fill="#4b5563" text-anchor="end">0.60</text>
+<line x1="938" y1="570" x2="1360" y2="570" stroke="#e5e7eb" stroke-width="1"/>
+<text x="931" y="574" font-size="11" fill="#4b5563" text-anchor="end">0.80</text>
+<line x1="938" y1="524" x2="1360" y2="524" stroke="#e5e7eb" stroke-width="1"/>
+<text x="931" y="528" font-size="11" fill="#4b5563" text-anchor="end">1.00</text>
+<text x="890" y="639" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="500" transform="rotate(-90 890 639)">Spearman ρ</text>
+<text x="1149" y="514" font-size="12.5" fill="#111827" text-anchor="middle" font-weight="650">speedup-rank Spearman ρ ↑</text>
+<rect x="975.33" y="619.34" width="30" height="134.66" fill="#7c3aed" rx="2"/>
+<line x1="990.33" y1="623.08" x2="990.33" y2="615.61" stroke="#111827" stroke-width="1.1"/>
+<text x="990.33" y="747" font-size="9.5" fill="#ffffff" text-anchor="middle" font-weight="700">0.59</text>
+<path d="M990.33 586.95 L995.37 591.99 L990.33 597.03 L985.29 591.99 Z" fill="#d97706" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>
+<rect x="1011.33" y="603.91" width="30" height="150.09" fill="#0ea5e9" rx="2"/>
+<line x1="1026.33" y1="617.78" x2="1026.33" y2="590.03" stroke="#111827" stroke-width="1.1"/>
+<text x="1026.33" y="747" font-size="9.5" fill="#ffffff" text-anchor="middle" font-weight="700">0.65</text>
+<path d="M1026.33 555.04 L1031.37 560.08 L1026.33 565.12 L1021.29 560.08 Z" fill="#d97706" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="1008.33" y="771" font-size="11" fill="#4b5563" text-anchor="middle">10%</text>
+<rect x="1116" y="608.87" width="30" height="145.13" fill="#7c3aed" rx="2"/>
+<line x1="1131" y1="616.74" x2="1131" y2="601" stroke="#111827" stroke-width="1.1"/>
+<text x="1131" y="747" font-size="9.5" fill="#ffffff" text-anchor="middle" font-weight="700">0.63</text>
+<path d="M1131 586.89 L1136.04 591.93 L1131 596.97 L1125.96 591.93 Z" fill="#d97706" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>
+<rect x="1152" y="597.04" width="30" height="156.96" fill="#0ea5e9" rx="2"/>
+<line x1="1167" y1="607.86" x2="1167" y2="586.23" stroke="#111827" stroke-width="1.1"/>
+<text x="1167" y="747" font-size="9.5" fill="#ffffff" text-anchor="middle" font-weight="700">0.68</text>
+<path d="M1167 551.01 L1172.04 556.05 L1167 561.09 L1161.96 556.05 Z" fill="#d97706" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="1149" y="771" font-size="11" fill="#4b5563" text-anchor="middle">25%</text>
+<rect x="1256.67" y="599.85" width="30" height="154.15" fill="#7c3aed" rx="2"/>
+<line x1="1271.67" y1="600.7" x2="1271.67" y2="599" stroke="#111827" stroke-width="1.1"/>
+<text x="1271.67" y="747" font-size="9.5" fill="#ffffff" text-anchor="middle" font-weight="700">0.67</text>
+<path d="M1271.67 584.84 L1276.71 589.88 L1271.67 594.92 L1266.63 589.88 Z" fill="#d97706" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>
+<rect x="1292.67" y="589.73" width="30" height="164.27" fill="#0ea5e9" rx="2"/>
+<line x1="1307.67" y1="592.42" x2="1307.67" y2="587.04" stroke="#111827" stroke-width="1.1"/>
+<text x="1307.67" y="747" font-size="9.5" fill="#ffffff" text-anchor="middle" font-weight="700">0.71</text>
+<path d="M1307.67 539.46 L1312.71 544.5 L1307.67 549.54 L1302.63 544.5 Z" fill="#d97706" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="1289.67" y="771" font-size="11" fill="#4b5563" text-anchor="middle">100%</text>
+<text x="1149" y="789" font-size="11" fill="#6b7280" text-anchor="middle">label budget</text>
+<line x1="938" y1="754" x2="1360" y2="754" stroke="#9ca3af" stroke-width="1.2"/>
+<line x1="938" y1="524" x2="938" y2="754" stroke="#9ca3af" stroke-width="1.2"/>
+<rect x="938" y="805" width="14" height="10" fill="#7c3aed" rx="2"/>
+<text x="959" y="814" font-size="11" fill="#111827">SSL probe · dev OOD</text>
+<rect x="1087.52" y="805" width="14" height="10" fill="#0ea5e9" rx="2"/>
+<text x="1108.52" y="814" font-size="11" fill="#111827">SSL probe · virgin OOD</text>
+<path d="M945 824.5 L951 830.5 L945 836.5 L939 830.5 Z" fill="#d97706" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="959" y="834" font-size="11" fill="#111827">B2_AB2 scratch (same split)</text>
+<text x="28" y="824" font-size="11" fill="#4b5563">SSL stage 1: 368,600 unlabeled transitions · 2,372 kernels · 8 disjoint families · effective rank 140.5 · InvDyn op acc 0.977 · probe trainable params 526,594</text>
+<text x="28" y="844" font-size="10" fill="#6b7280">Source: src/runs/track_c/consolidated/track_c_summary.json (cells, sample_efficiency_table, ssl_stage1); SHA-256 in figures_manifest.json</text>
+</svg>

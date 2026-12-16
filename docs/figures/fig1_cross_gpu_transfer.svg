@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="650" viewBox="0 0 1360 650" role="img" aria-labelledby="t d" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">Cross-GPU and cross-vendor zero-shot transfer of Graph-JEPA schedule search</title>
+<desc id="d">Geomean speedup vs tinygrad heuristic and bad-candidate rate per hardware target, computed from search_bench JSONs.</desc>
+<rect x="0" y="0" width="1360" height="650" fill="#ffffff"/>
+<text x="28" y="36" font-size="20" fill="#111827" font-weight="700">Cross-GPU &amp; cross-vendor transfer of a single Graph-JEPA world model (trained on RTX 5060 Ti only)</text>
+<text x="28" y="58" font-size="12.5" fill="#4b5563">Same 40/60 frozen OOD kernels per target · top-K=4 calibrated encoder scoring · restricted OptOps {TC, SPLIT, PADTO, SWAP} · geomean speedup vs tinygrad heuristic.py over n kernels</text>
+<text x="28" y="75" font-size="12.5" fill="#4b5563">BEAM=4 bar = geomean over its own clock-drift-valid kernels only (count under each target; A100 BEAM=4 lost most runs to Colab clock drift &gt; 3 %).</text>
+<text x="28" y="92" font-size="12.5" fill="#4b5563">Wall-time badge = total search wall-time as % of BEAM=4 wall-time on the same kernels; L2 flushed (96 MiB) and clock-drift &gt; 3 % rejected per timed candidate.</text>
+<rect x="28" y="121" width="14" height="11" fill="#1d4ed8" rx="2"/>
+<text x="49" y="131" font-size="12" fill="#111827">Graph-JEPA (jepa_ab2 encoder K=4)</text>
+<rect x="287.16" y="121" width="14" height="11" fill="#d97706" rx="2"/>
+<text x="308.16" y="131" font-size="12" fill="#111827">B2_AB2 supervised (K=4)</text>
+<rect x="476.72" y="121" width="14" height="11" fill="#64748b" rx="2"/>
+<text x="497.72" y="131" font-size="12" fill="#111827">BEAM=4 (tinygrad stock search)</text>
+<text x="28" y="171" font-size="15" fill="#111827" font-weight="800">A</text>
+<text x="48" y="171" font-size="14.5" fill="#111827" font-weight="650">Geomean speedup vs heuristic.py</text>
+<line x1="92" y1="529" x2="702" y2="529" stroke="#e5e7eb" stroke-width="1"/>
+<text x="85" y="533" font-size="11" fill="#4b5563" text-anchor="end">0×</text>
+<line x1="92" y1="463" x2="702" y2="463" stroke="#e5e7eb" stroke-width="1"/>
+<text x="85" y="467" font-size="11" fill="#4b5563" text-anchor="end">1×</text>
+<line x1="92" y1="397" x2="702" y2="397" stroke="#e5e7eb" stroke-width="1"/>
+<text x="85" y="401" font-size="11" fill="#4b5563" text-anchor="end">2×</text>
+<line x1="92" y1="331" x2="702" y2="331" stroke="#e5e7eb" stroke-width="1"/>
+<text x="85" y="335" font-size="11" fill="#4b5563" text-anchor="end">3×</text>
+<line x1="92" y1="265" x2="702" y2="265" stroke="#e5e7eb" stroke-width="1"/>
+<text x="85" y="269" font-size="11" fill="#4b5563" text-anchor="end">4×</text>
+<line x1="92" y1="199" x2="702" y2="199" stroke="#e5e7eb" stroke-width="1"/>
+<text x="85" y="203" font-size="11" fill="#4b5563" text-anchor="end">5×</text>
+<text x="44" y="364" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="500" transform="rotate(-90 44 364)">geomean speedup vs heuristic (×)</text>
+<line x1="92" y1="463" x2="702" y2="463" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="707" y="467" font-size="10.5" fill="#6b7280">heuristic</text>
+<rect x="107.79" y="302.09" width="36.31" height="226.91" fill="#1d4ed8" rx="2"/>
+<text x="125.94" y="296.09" font-size="11.5" fill="#111827" text-anchor="middle" font-weight="650">3.44×</text>
+<rect x="105.79" y="537" width="40.31" height="18" fill="#f3f4f6" rx="9" stroke="#e5e7eb" stroke-width="1"/>
+<text x="125.94" y="550" font-size="10.5" fill="#4b5563" text-anchor="middle" font-weight="600">12%</text>
+<rect x="150.1" y="311.4" width="36.31" height="217.6" fill="#d97706" rx="2"/>
+<text x="168.25" y="305.4" font-size="11.5" fill="#111827" text-anchor="middle" font-weight="650">3.30×</text>
+<rect x="148.1" y="537" width="40.31" height="18" fill="#f3f4f6" rx="9" stroke="#e5e7eb" stroke-width="1"/>
+<text x="168.25" y="550" font-size="10.5" fill="#4b5563" text-anchor="middle" font-weight="600">17%</text>
+<rect x="192.4" y="328.54" width="36.31" height="200.46" fill="#64748b" rx="2"/>
+<text x="210.56" y="322.54" font-size="11.5" fill="#111827" text-anchor="middle" font-weight="650">3.04×</text>
+<rect x="190.4" y="537" width="40.31" height="18" fill="#f3f4f6" rx="9" stroke="#e5e7eb" stroke-width="1"/>
+<text x="210.56" y="550" font-size="10.5" fill="#4b5563" text-anchor="middle" font-weight="600">100%</text>
+<text x="168.25" y="575" font-size="12" fill="#111827" text-anchor="middle" font-weight="650">GeForce RTX 5060 Ti</text>
+<text x="168.25" y="591" font-size="10.5" fill="#6b7280" text-anchor="middle">sm_120 · n=60</text>
+<text x="168.25" y="605" font-size="10.5" fill="#6b7280" text-anchor="middle">BEAM=4 valid 58/60</text>
+<rect x="260.29" y="355.68" width="36.31" height="173.32" fill="#1d4ed8" rx="2"/>
+<text x="278.44" y="349.68" font-size="11.5" fill="#111827" text-anchor="middle" font-weight="650">2.63×</text>
+<rect x="258.29" y="537" width="40.31" height="18" fill="#f3f4f6" rx="9" stroke="#e5e7eb" stroke-width="1"/>
+<text x="278.44" y="550" font-size="10.5" fill="#4b5563" text-anchor="middle" font-weight="600">15%</text>
+<rect x="302.6" y="380.77" width="36.31" height="148.23" fill="#d97706" rx="2"/>
+<text x="320.75" y="374.77" font-size="11.5" fill="#111827" text-anchor="middle" font-weight="650">2.25×</text>
+<rect x="300.6" y="537" width="40.31" height="18" fill="#f3f4f6" rx="9" stroke="#e5e7eb" stroke-width="1"/>
+<text x="320.75" y="550" font-size="10.5" fill="#4b5563" text-anchor="middle" font-weight="600">22%</text>
+<rect x="344.9" y="343.71" width="36.31" height="185.29" fill="#64748b" rx="2"/>
+<text x="363.06" y="337.71" font-size="11.5" fill="#111827" text-anchor="middle" font-weight="650">2.81×</text>
+<rect x="342.9" y="537" width="40.31" height="18" fill="#f3f4f6" rx="9" stroke="#e5e7eb" stroke-width="1"/>
+<text x="363.06" y="550" font-size="10.5" fill="#4b5563" text-anchor="middle" font-weight="600">100%</text>
+<text x="320.75" y="575" font-size="12" fill="#111827" text-anchor="middle" font-weight="650">NVIDIA L4</text>
+<text x="320.75" y="591" font-size="10.5" fill="#6b7280" text-anchor="middle">sm_89 · n=60</text>
+<text x="320.75" y="605" font-size="10.5" fill="#6b7280" text-anchor="middle">BEAM=4 valid 57/60</text>
+<rect x="412.79" y="346.54" width="36.31" height="182.46" fill="#1d4ed8" rx="2"/>
+<text x="430.94" y="340.54" font-size="11.5" fill="#111827" text-anchor="middle" font-weight="650">2.76×</text>
+<rect x="410.79" y="537" width="40.31" height="18" fill="#f3f4f6" rx="9" stroke="#e5e7eb" stroke-width="1"/>
+<text x="430.94" y="550" font-size="10.5" fill="#4b5563" text-anchor="middle" font-weight="600">20%</text>
+<rect x="455.1" y="381.69" width="36.31" height="147.31" fill="#d97706" rx="2"/>
+<text x="473.25" y="375.69" font-size="11.5" fill="#111827" text-anchor="middle" font-weight="650">2.23×</text>
+<rect x="453.1" y="537" width="40.31" height="18" fill="#f3f4f6" rx="9" stroke="#e5e7eb" stroke-width="1"/>
+<text x="473.25" y="550" font-size="10.5" fill="#4b5563" text-anchor="middle" font-weight="600">30%</text>
+<rect x="497.4" y="310.49" width="36.31" height="218.51" fill="#64748b" rx="2"/>
+<text x="515.56" y="304.49" font-size="11.5" fill="#111827" text-anchor="middle" font-weight="650">3.31×</text>
+<rect x="495.4" y="537" width="40.31" height="18" fill="#f3f4f6" rx="9" stroke="#e5e7eb" stroke-width="1"/>
+<text x="515.56" y="550" font-size="10.5" fill="#4b5563" text-anchor="middle" font-weight="600">100%</text>
+<text x="473.25" y="575" font-size="12" fill="#111827" text-anchor="middle" font-weight="650">NVIDIA A100-SXM4-40GB</text>
+<text x="473.25" y="591" font-size="10.5" fill="#6b7280" text-anchor="middle">sm_80 · n=60</text>
+<text x="473.25" y="605" font-size="10.5" fill="#6b7280" text-anchor="middle">BEAM=4 valid 21/60</text>
+<rect x="565.29" y="394.71" width="36.31" height="134.29" fill="#1d4ed8" rx="2"/>
+<text x="583.44" y="388.71" font-size="11.5" fill="#111827" text-anchor="middle" font-weight="650">2.03×</text>
+<rect x="563.29" y="537" width="40.31" height="18" fill="#f3f4f6" rx="9" stroke="#e5e7eb" stroke-width="1"/>
+<text x="583.44" y="550" font-size="10.5" fill="#4b5563" text-anchor="middle" font-weight="600">15%</text>
+<rect x="607.6" y="415.01" width="36.31" height="113.99" fill="#d97706" rx="2"/>
+<text x="625.75" y="409.01" font-size="11.5" fill="#111827" text-anchor="middle" font-weight="650">1.73×</text>
+<rect x="605.6" y="537" width="40.31" height="18" fill="#f3f4f6" rx="9" stroke="#e5e7eb" stroke-width="1"/>
+<text x="625.75" y="550" font-size="10.5" fill="#4b5563" text-anchor="middle" font-weight="600">21%</text>
+<rect x="649.9" y="406.94" width="36.31" height="122.06" fill="#64748b" rx="2"/>
+<text x="668.06" y="400.94" font-size="11.5" fill="#111827" text-anchor="middle" font-weight="650">1.85×</text>
+<rect x="647.9" y="537" width="40.31" height="18" fill="#f3f4f6" rx="9" stroke="#e5e7eb" stroke-width="1"/>
+<text x="668.06" y="550" font-size="10.5" fill="#4b5563" text-anchor="middle" font-weight="600">100%</text>
+<text x="625.75" y="575" font-size="12" fill="#111827" text-anchor="middle" font-weight="650">Apple M1 Max</text>
+<text x="625.75" y="591" font-size="10.5" fill="#6b7280" text-anchor="middle">METAL · n=40</text>
+<text x="625.75" y="605" font-size="10.5" fill="#6b7280" text-anchor="middle">BEAM=4 valid 33/40</text>
+<text x="84" y="550" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="600">wall %</text>
+<line x1="92" y1="529" x2="702" y2="529" stroke="#9ca3af" stroke-width="1.2"/>
+<line x1="92" y1="199" x2="92" y2="529" stroke="#9ca3af" stroke-width="1.2"/>
+<text x="818" y="171" font-size="15" fill="#111827" font-weight="800">B</text>
+<text x="838" y="171" font-size="14.5" fill="#111827" font-weight="650">Bad-candidate rate</text>
+<text x="838" y="188" font-size="11.5" fill="#6b7280">timed candidate &lt; 0.90× heuristic, invalid, or untimed</text>
+<line x1="880" y1="529" x2="1330" y2="529" stroke="#e5e7eb" stroke-width="1"/>
+<text x="873" y="533" font-size="11" fill="#4b5563" text-anchor="end">0%</text>
+<line x1="880" y1="419" x2="1330" y2="419" stroke="#e5e7eb" stroke-width="1"/>
+<text x="873" y="423" font-size="11" fill="#4b5563" text-anchor="end">20%</text>
+<line x1="880" y1="309" x2="1330" y2="309" stroke="#e5e7eb" stroke-width="1"/>
+<text x="873" y="313" font-size="11" fill="#4b5563" text-anchor="end">40%</text>
+<line x1="880" y1="199" x2="1330" y2="199" stroke="#e5e7eb" stroke-width="1"/>
+<text x="873" y="203" font-size="11" fill="#4b5563" text-anchor="end">60%</text>
+<text x="832" y="364" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="500" transform="rotate(-90 832 364)">n_bad / n_timed  (%)</text>
+<rect x="897.09" y="471.71" width="35.16" height="57.29" fill="#1d4ed8" rx="2"/>
+<text x="914.67" y="452.71" font-size="11" fill="#111827" text-anchor="middle" font-weight="650">10.4%</text>
+<text x="914.67" y="465.71" font-size="9.5" fill="#6b7280" text-anchor="middle">25/240</text>
+<rect x="940.25" y="448.79" width="35.16" height="80.21" fill="#d97706" rx="2"/>
+<text x="957.83" y="429.79" font-size="11" fill="#111827" text-anchor="middle" font-weight="650">14.6%</text>
+<text x="957.83" y="442.79" font-size="9.5" fill="#6b7280" text-anchor="middle">35/240</text>
+<text x="936.25" y="547" font-size="11.5" fill="#111827" text-anchor="middle" font-weight="650">GeForce RTX 5060 Ti</text>
+<text x="936.25" y="562" font-size="10.5" fill="#6b7280" text-anchor="middle">sm_120</text>
+<rect x="1009.59" y="430.46" width="35.16" height="98.54" fill="#1d4ed8" rx="2"/>
+<text x="1027.17" y="411.46" font-size="11" fill="#111827" text-anchor="middle" font-weight="650">17.9%</text>
+<text x="1027.17" y="424.46" font-size="9.5" fill="#6b7280" text-anchor="middle">43/240</text>
+<rect x="1052.75" y="393.79" width="35.16" height="135.21" fill="#d97706" rx="2"/>
+<text x="1070.33" y="374.79" font-size="11" fill="#111827" text-anchor="middle" font-weight="650">24.6%</text>
+<text x="1070.33" y="387.79" font-size="9.5" fill="#6b7280" text-anchor="middle">59/240</text>
+<text x="1048.75" y="547" font-size="11.5" fill="#111827" text-anchor="middle" font-weight="650">L4</text>
+<text x="1048.75" y="562" font-size="10.5" fill="#6b7280" text-anchor="middle">sm_89</text>
+<rect x="1122.09" y="345.67" width="35.16" height="183.33" fill="#1d4ed8" rx="2"/>
+<text x="1139.67" y="326.67" font-size="11" fill="#111827" text-anchor="middle" font-weight="650">33.3%</text>
+<text x="1139.67" y="339.67" font-size="9.5" fill="#6b7280" text-anchor="middle">80/240</text>
+<rect x="1165.25" y="288.38" width="35.16" height="240.62" fill="#d97706" rx="2"/>
+<text x="1182.83" y="269.38" font-size="11" fill="#111827" text-anchor="middle" font-weight="650">43.8%</text>
+<text x="1182.83" y="282.38" font-size="9.5" fill="#6b7280" text-anchor="middle">105/240</text>
+<text x="1161.25" y="547" font-size="11.5" fill="#111827" text-anchor="middle" font-weight="650">A100-SXM4-40GB</text>
+<text x="1161.25" y="562" font-size="10.5" fill="#6b7280" text-anchor="middle">sm_80</text>
+<rect x="1234.59" y="398.38" width="35.16" height="130.62" fill="#1d4ed8" rx="2"/>
+<text x="1252.17" y="379.38" font-size="11" fill="#111827" text-anchor="middle" font-weight="650">23.8%</text>
+<text x="1252.17" y="392.38" font-size="9.5" fill="#6b7280" text-anchor="middle">38/160</text>
+<rect x="1277.75" y="339.94" width="35.16" height="189.06" fill="#d97706" rx="2"/>
+<text x="1295.33" y="320.94" font-size="11" fill="#111827" text-anchor="middle" font-weight="650">34.4%</text>
+<text x="1295.33" y="333.94" font-size="9.5" fill="#6b7280" text-anchor="middle">55/160</text>
+<text x="1273.75" y="547" font-size="11.5" fill="#111827" text-anchor="middle" font-weight="650">Apple M1 Max</text>
+<text x="1273.75" y="562" font-size="10.5" fill="#6b7280" text-anchor="middle">METAL</text>
+<line x1="880" y1="529" x2="1330" y2="529" stroke="#9ca3af" stroke-width="1.2"/>
+<line x1="880" y1="199" x2="880" y2="529" stroke="#9ca3af" stroke-width="1.2"/>
+<text x="28" y="634" font-size="10" fill="#6b7280">Source: src/runs/{phase2/search_ab2, phase3/l4, phase3/a100, v2/metal_transfer}/search_bench_*.json (recomputed; audit cross-checks + SHA-256 in docs/figures/figures_manifest.json)</text>
+</svg>

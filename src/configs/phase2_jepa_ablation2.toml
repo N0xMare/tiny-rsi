@@ -1,0 +1,51 @@
+# Phase 2 JEPA Ablation Round 2 (C): Ablation 1 recipe + within-kernel pairwise delta loss (lambda_rank, kernel-grouped batches of
+# 4 sibling chains/kernel -> cancels the per-kernel heuristic_us constant bias at every horizon incl. H=1) + invalid-row BCE weight
+# + per-kernel z_0 dedup for SIGReg + val_critic_rank selection. Symmetric to phase2_supervised_ab2.toml (B2). monitor_ood = false:
+# test_ood is never evaluated/logged during training (selection on VAL only).
+[model]
+kind = "jepa"
+name = "jepa_ab2"
+eval_mode = "latent"
+
+[model.params]
+d_model = 256
+z_dim = 256
+layers = 4
+heads = 8
+ffn_mult = 3
+dropout = 0.1
+d_action = 128
+pred_hidden = 1024
+pred_blocks = 2
+head_hidden = 512
+lambda_sig = 0.015
+lambda_inv = 0.15
+invdyn_label_smoothing = 0.05
+lambda_pred = 1.0
+lambda_val = 2.0
+lambda_critic_true = 1.0
+lambda_step_delta = 0.5
+lambda_rank = 1.0
+valid_neg_weight = 5.0
+terminal_critic_only = true
+sig_num_slices = 1024
+sig_n_points = 17
+huber_delta = 1.0
+
+[data]
+backend_mode = "cuda_nvrtc"
+
+[train]
+seed = 42
+epochs = 40
+batch_size = 64
+kernel_group_size = 4
+lr = 3e-4
+weight_decay = 0.05
+warmup_frac = 0.05
+grad_clip = 1.0
+max_h = 4
+root_only = true
+select_metric = "val_critic_rank"
+monitor_ood = false
+gpu_guard = true

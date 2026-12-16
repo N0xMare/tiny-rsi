@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="924" viewBox="0 0 1480 924" role="img" aria-labelledby="t d" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">v2.1-H1 causal isolation: SIGReg x world model x InvDyn, live cross-GPU transfer on L4 and A100</title>
+<desc id="d">Grouped bars of live geomean speedup and bad-candidate rate per causal cell on Colab L4 and A100, plus offline test_ood / virgin regret per cell.</desc>
+<rect x="0" y="0" width="1480" height="924" fill="#ffffff"/>
+<text x="28" y="36" font-size="20" fill="#111827" font-weight="700">v2.1-H1 — Causal isolation of SIGReg × world model × InvDyn (weights trained on sm_120 only, zero target-GPU training)</text>
+<text x="28" y="58" font-size="12.5" fill="#4b5563">Live: n=60 held-out OOD kernels per cell on Colab L4 and Colab A100, encoder_score K=4 calibrated, BEAM=4 reference; geomean of speedup vs tinygrad heuristic.</text>
+<text x="28" y="75" font-size="12.5" fill="#4b5563">★ inside a bar = full JEPA_AB2 is faster than that ablation by paired Wilcoxon (p&lt;0.05) on the same kernels. Offline: median [IQR] over seeds, regret@H4 (lower is better).</text>
+<text x="40" y="132" font-size="15" fill="#111827" font-weight="800">A</text>
+<text x="60" y="132" font-size="14.5" fill="#111827" font-weight="650">Live geomean speedup vs heuristic (n=60)</text>
+<line x1="110" y1="422" x2="750" y2="422" stroke="#e5e7eb" stroke-width="1"/>
+<text x="103" y="426" font-size="11" fill="#4b5563" text-anchor="end">1×</text>
+<line x1="110" y1="364.53" x2="750" y2="364.53" stroke="#e5e7eb" stroke-width="1"/>
+<text x="103" y="368.53" font-size="11" fill="#4b5563" text-anchor="end">1.5×</text>
+<line x1="110" y1="307.06" x2="750" y2="307.06" stroke="#e5e7eb" stroke-width="1"/>
+<text x="103" y="311.06" font-size="11" fill="#4b5563" text-anchor="end">2×</text>
+<line x1="110" y1="249.59" x2="750" y2="249.59" stroke="#e5e7eb" stroke-width="1"/>
+<text x="103" y="253.59" font-size="11" fill="#4b5563" text-anchor="end">2.5×</text>
+<line x1="110" y1="192.12" x2="750" y2="192.12" stroke="#e5e7eb" stroke-width="1"/>
+<text x="103" y="196.12" font-size="11" fill="#4b5563" text-anchor="end">3×</text>
+<text x="62" y="292" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="500" transform="rotate(-90 62 292)">geomean speedup vs heuristic</text>
+<rect x="138.5" y="235.1" width="34" height="186.9" fill="#1d4ed8" rx="1.5"/>
+<text x="158.9" y="231.1" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 158.9 231.1)">2.63×</text>
+<rect x="175.5" y="219.19" width="34" height="202.81" fill="#d97706" rx="1.5"/>
+<text x="195.9" y="215.19" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 195.9 215.19)">2.76×</text>
+<text x="174" y="438" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">Full JEPA_AB2</text>
+<text x="174" y="451" font-size="10" fill="#6b7280" text-anchor="middle">SIGReg ✓ · WM ✓</text>
+<rect x="266.5" y="278.79" width="34" height="143.21" fill="#1d4ed8" rx="1.5"/>
+<text x="286.9" y="274.79" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 286.9 274.79)">2.25×</text>
+<text x="283.5" y="416" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="800">★</text>
+<rect x="303.5" y="280.39" width="34" height="141.61" fill="#d97706" rx="1.5"/>
+<text x="323.9" y="276.39" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 323.9 276.39)">2.23×</text>
+<text x="320.5" y="416" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="800">★</text>
+<text x="302" y="438" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">B2_scratch</text>
+<text x="302" y="451" font-size="10" fill="#6b7280" text-anchor="middle">SIGReg ✗ · WM ✗</text>
+<rect x="394.5" y="284.79" width="34" height="137.21" fill="#1d4ed8" rx="1.5"/>
+<text x="414.9" y="280.79" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 414.9 280.79)">2.19×</text>
+<rect x="431.5" y="265.1" width="34" height="156.9" fill="#d97706" rx="1.5"/>
+<text x="451.9" y="261.1" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 451.9 261.1)">2.37×</text>
+<text x="430" y="438" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">B2+SIGReg</text>
+<text x="430" y="451" font-size="10" fill="#6b7280" text-anchor="middle">SIGReg ✓ · WM ✗</text>
+<rect x="522.5" y="268.66" width="34" height="153.34" fill="#1d4ed8" rx="1.5"/>
+<text x="542.9" y="264.66" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 542.9 264.66)">2.33×</text>
+<rect x="559.5" y="223.7" width="34" height="198.3" fill="#d97706" rx="1.5"/>
+<text x="579.9" y="219.7" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 579.9 219.7)">2.73×</text>
+<text x="558" y="438" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">JEPA-InvDyn</text>
+<text x="558" y="451" font-size="10" fill="#6b7280" text-anchor="middle">SIGReg ✓ · WM ✓</text>
+<rect x="650.5" y="279.12" width="34" height="142.88" fill="#1d4ed8" rx="1.5"/>
+<text x="670.9" y="275.12" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 670.9 275.12)">2.24×</text>
+<text x="667.5" y="416" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="800">★</text>
+<rect x="687.5" y="270.15" width="34" height="151.85" fill="#d97706" rx="1.5"/>
+<text x="707.9" y="266.15" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 707.9 266.15)">2.32×</text>
+<text x="704.5" y="416" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="800">★</text>
+<text x="686" y="438" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">JEPA-SIGReg</text>
+<text x="686" y="451" font-size="10" fill="#6b7280" text-anchor="middle">SIGReg ✗ · WM ✓</text>
+<line x1="110" y1="422" x2="750" y2="422" stroke="#9ca3af" stroke-width="1.2"/>
+<line x1="110" y1="162" x2="110" y2="422" stroke="#9ca3af" stroke-width="1.2"/>
+<text x="800" y="132" font-size="15" fill="#111827" font-weight="800">B</text>
+<text x="820" y="132" font-size="14.5" fill="#111827" font-weight="650">Live bad-candidate rate (timed, num-ok, slower than heuristic)</text>
+<line x1="860" y1="422" x2="1420" y2="422" stroke="#e5e7eb" stroke-width="1"/>
+<text x="853" y="426" font-size="11" fill="#4b5563" text-anchor="end">0%</text>
+<line x1="860" y1="346.99" x2="1420" y2="346.99" stroke="#e5e7eb" stroke-width="1"/>
+<text x="853" y="350.99" font-size="11" fill="#4b5563" text-anchor="end">10%</text>
+<line x1="860" y1="271.99" x2="1420" y2="271.99" stroke="#e5e7eb" stroke-width="1"/>
+<text x="853" y="275.99" font-size="11" fill="#4b5563" text-anchor="end">20%</text>
+<line x1="860" y1="196.98" x2="1420" y2="196.98" stroke="#e5e7eb" stroke-width="1"/>
+<text x="853" y="200.98" font-size="11" fill="#4b5563" text-anchor="end">30%</text>
+<text x="812" y="292" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="500" transform="rotate(-90 812 292)">bad candidates (% of num-ok timed)</text>
+<rect x="880.5" y="324.3" width="34" height="97.7" fill="#1d4ed8" rx="1.5"/>
+<text x="900.9" y="320.3" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 900.9 320.3)">13.0%</text>
+<rect x="917.5" y="311.7" width="34" height="110.3" fill="#d97706" rx="1.5"/>
+<text x="937.9" y="307.7" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 937.9 307.7)">14.7%</text>
+<text x="916" y="438" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">Full JEPA_AB2</text>
+<text x="916" y="451" font-size="10" fill="#6b7280" text-anchor="middle">SIGReg ✓ · WM ✓</text>
+<rect x="992.5" y="299.61" width="34" height="122.39" fill="#1d4ed8" rx="1.5"/>
+<text x="1012.9" y="295.61" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 1012.9 295.61)">16.3%</text>
+<rect x="1029.5" y="214" width="34" height="208" fill="#d97706" rx="1.5"/>
+<text x="1049.9" y="210" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 1049.9 210)">27.7%</text>
+<text x="1028" y="438" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">B2_scratch</text>
+<text x="1028" y="451" font-size="10" fill="#6b7280" text-anchor="middle">SIGReg ✗ · WM ✗</text>
+<rect x="1104.5" y="304.9" width="34" height="117.1" fill="#1d4ed8" rx="1.5"/>
+<text x="1124.9" y="300.9" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 1124.9 300.9)">15.6%</text>
+<rect x="1141.5" y="257.43" width="34" height="164.57" fill="#d97706" rx="1.5"/>
+<text x="1161.9" y="253.43" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 1161.9 253.43)">21.9%</text>
+<text x="1140" y="438" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">B2+SIGReg</text>
+<text x="1140" y="451" font-size="10" fill="#6b7280" text-anchor="middle">SIGReg ✓ · WM ✗</text>
+<rect x="1216.5" y="311.7" width="34" height="110.3" fill="#1d4ed8" rx="1.5"/>
+<text x="1236.9" y="307.7" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 1236.9 307.7)">14.7%</text>
+<rect x="1253.5" y="286.48" width="34" height="135.52" fill="#d97706" rx="1.5"/>
+<text x="1273.9" y="282.48" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 1273.9 282.48)">18.1%</text>
+<text x="1252" y="438" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">JEPA-InvDyn</text>
+<text x="1252" y="451" font-size="10" fill="#6b7280" text-anchor="middle">SIGReg ✓ · WM ✓</text>
+<rect x="1328.5" y="299.09" width="34" height="122.91" fill="#1d4ed8" rx="1.5"/>
+<text x="1348.9" y="295.09" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 1348.9 295.09)">16.4%</text>
+<rect x="1365.5" y="286.48" width="34" height="135.52" fill="#d97706" rx="1.5"/>
+<text x="1385.9" y="282.48" font-size="9.5" fill="#111827" font-weight="600" transform="rotate(-90 1385.9 282.48)">18.1%</text>
+<text x="1364" y="438" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">JEPA-SIGReg</text>
+<text x="1364" y="451" font-size="10" fill="#6b7280" text-anchor="middle">SIGReg ✗ · WM ✓</text>
+<line x1="860" y1="422" x2="1420" y2="422" stroke="#9ca3af" stroke-width="1.2"/>
+<line x1="860" y1="162" x2="860" y2="422" stroke="#9ca3af" stroke-width="1.2"/>
+<rect x="110" y="464.5" width="14" height="10.5" fill="#1d4ed8" rx="2"/>
+<text x="131" y="474" font-size="11.5" fill="#111827">Colab L4 (sm_89)</text>
+<rect x="249.45" y="464.5" width="14" height="10.5" fill="#d97706" rx="2"/>
+<text x="270.45" y="474" font-size="11.5" fill="#111827">Colab A100 (sm_80)</text>
+<text x="420" y="474" font-size="11" fill="#4b5563">Colab L4: SIGReg effect within JEPA 1.171× vs within B2 0.977×; world-model effect with SIGReg 1.197× vs without 0.999×</text>
+<text x="420" y="491" font-size="11" fill="#4b5563">Colab A100: SIGReg effect within JEPA 1.191× vs within B2 1.060×; world-model effect with SIGReg 1.169× vs without 1.040×</text>
+<text x="40" y="548" font-size="15" fill="#111827" font-weight="800">C</text>
+<text x="60" y="548" font-size="14.5" fill="#111827" font-weight="650">Offline regret@H4 per causal cell (sm_120 checkpoints; median [IQR] over available seeds)</text>
+<line x1="110" y1="774.73" x2="1350" y2="774.73" stroke="#e5e7eb" stroke-width="1"/>
+<text x="103" y="778.73" font-size="11" fill="#4b5563" text-anchor="end">0.05</text>
+<line x1="110" y1="699.61" x2="1350" y2="699.61" stroke="#e5e7eb" stroke-width="1"/>
+<text x="103" y="703.61" font-size="11" fill="#4b5563" text-anchor="end">0.10</text>
+<line x1="110" y1="624.48" x2="1350" y2="624.48" stroke="#e5e7eb" stroke-width="1"/>
+<text x="103" y="628.48" font-size="11" fill="#4b5563" text-anchor="end">0.15</text>
+<text x="62" y="678" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="500" transform="rotate(-90 62 678)">regret@H4 (↓)</text>
+<line x1="211" y1="661.97" x2="211" y2="652.06" stroke="#1d4ed8" stroke-width="2.2"/>
+<circle cx="211" cy="657.24" r="5.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+<text x="220" y="661.24" font-size="9.5" fill="#4b5563">0.128</text>
+<line x1="257" y1="744.67" x2="257" y2="738.86" stroke="#0f766e" stroke-width="2.2"/>
+<path d="M257 733.76 L263.6 740.36 L257 746.96 L250.4 740.36 Z" fill="#0f766e" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="266" y="744.36" font-size="9.5" fill="#4b5563">0.073</text>
+<text x="234" y="794" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">B2_AB2_scratch</text>
+<text x="234" y="807" font-size="10" fill="#6b7280" text-anchor="middle">n_seeds=3 · eff. rank 52.4</text>
+<line x1="459" y1="628.21" x2="459" y2="617.8" stroke="#1d4ed8" stroke-width="2.2"/>
+<circle cx="459" cy="625.08" r="5.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+<text x="468" y="629.08" font-size="9.5" fill="#4b5563">0.150</text>
+<line x1="505" y1="722.68" x2="505" y2="712.05" stroke="#0f766e" stroke-width="2.2"/>
+<path d="M505 708.27 L511.6 714.87 L505 721.47 L498.4 714.87 Z" fill="#0f766e" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="514" y="718.87" font-size="9.5" fill="#4b5563">0.090</text>
+<text x="482" y="794" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">JEPA_scratch</text>
+<text x="482" y="807" font-size="10" fill="#6b7280" text-anchor="middle">n_seeds=3 · eff. rank 53.5</text>
+<line x1="707" y1="635.52" x2="707" y2="611.33" stroke="#1d4ed8" stroke-width="2.2"/>
+<circle cx="707" cy="628.67" r="5.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+<text x="716" y="632.67" font-size="9.5" fill="#4b5563">0.147</text>
+<line x1="753" y1="733.8" x2="753" y2="721.79" stroke="#0f766e" stroke-width="2.2"/>
+<path d="M753 724.79 L759.6 731.39 L753 737.99 L746.4 731.39 Z" fill="#0f766e" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="762" y="735.39" font-size="9.5" fill="#4b5563">0.079</text>
+<text x="730" y="794" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">B2_AB2_SIGReg</text>
+<text x="730" y="807" font-size="10" fill="#6b7280" text-anchor="middle">n_seeds=3 · eff. rank 138.8</text>
+<line x1="955" y1="631.4" x2="955" y2="622.84" stroke="#1d4ed8" stroke-width="2.2"/>
+<circle cx="955" cy="628.3" r="5.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+<text x="964" y="632.3" font-size="9.5" fill="#4b5563">0.147</text>
+<line x1="1001" y1="724.15" x2="1001" y2="715.48" stroke="#0f766e" stroke-width="2.2"/>
+<path d="M1001 717.51 L1007.6 724.11 L1001 730.71 L994.4 724.11 Z" fill="#0f766e" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="1010" y="728.11" font-size="9.5" fill="#4b5563">0.084</text>
+<text x="978" y="794" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">JEPA_noInvDyn</text>
+<text x="978" y="807" font-size="10" fill="#6b7280" text-anchor="middle">n_seeds=3 · eff. rank 54.6</text>
+<line x1="1203" y1="617.19" x2="1203" y2="612.93" stroke="#1d4ed8" stroke-width="2.2"/>
+<circle cx="1203" cy="613.96" r="5.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+<text x="1212" y="617.96" font-size="9.5" fill="#4b5563">0.157</text>
+<line x1="1249" y1="731.57" x2="1249" y2="721.14" stroke="#0f766e" stroke-width="2.2"/>
+<path d="M1249 718.52 L1255.6 725.12 L1249 731.72 L1242.4 725.12 Z" fill="#0f766e" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="1258" y="729.12" font-size="9.5" fill="#4b5563">0.083</text>
+<text x="1226" y="794" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="650">JEPA_noSIGReg</text>
+<text x="1226" y="807" font-size="10" fill="#6b7280" text-anchor="middle">n_seeds=3 · eff. rank 64.3</text>
+<line x1="110" y1="778" x2="1350" y2="778" stroke="#9ca3af" stroke-width="1.2"/>
+<line x1="110" y1="578" x2="110" y2="778" stroke="#9ca3af" stroke-width="1.2"/>
+<circle cx="117" cy="832.25" r="5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+<text x="131" y="836" font-size="11.5" fill="#111827">test_ood (n=881) median, IQR whisker</text>
+<path d="M373.17 826.25 L379.17 832.25 L373.17 838.25 L367.17 832.25 Z" fill="#0f766e" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="387.17" y="836" font-size="11.5" fill="#111827">one-shot virgin OOD (n=240) median, IQR whisker</text>
+<text x="28" y="866" font-size="10.5" fill="#4b5563">Not shown: Colab T4 (sm_75) BEAM=4 reference stopped at 17/60 kernels with 16/17 rejected for clock drift &gt;3%; H100 allocation failed with HTTP 503 on 7/7 attempts. No claims for either.</text>
+<text x="28" y="882" font-size="10.5" fill="#4b5563">Full JEPA_AB2 / B2_scratch live cells reuse the Phase-3 checkpoints; ablation cells are v2.1 retrains with identical recipe. One training run per live cell.</text>
+<text x="28" y="912" font-size="10" fill="#6b7280">Source: runs/phase3/{l4,a100}/search_bench_*.json, runs/v21/live_transfer/{l4,a100,t4}/, runs/v21/causal/results/, runs/track_c/g4_f100/; SHA-256 in figures_manifest.json</text>
+</svg>

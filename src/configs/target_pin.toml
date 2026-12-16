@@ -1,0 +1,5 @@
+# Pin for the tinygrad target repo cloned into ../tinygrad-target/ (pinned by Worker 1B).
+[target]
+repo = "https://github.com/tinygrad/tinygrad.git"
+pinned_sha = "d9597fdd7bdf485cd24957164503076a3d83be30"  # 2026-12-11T12:25:39-05:00 "bool in memory is uint8 [pr] (#19827)" (tinygrad 0.14.0)
+backend_mode = "cuda_nvrtc"   # locked after Gate 0: DEV=CUDA (NVRTC) beats PTX (1.063x med / 2.0x p90) & supports bf16 TCs on sm_120
